@@ -34,7 +34,7 @@ You can now execute the request and the results will be returned as a JSON objec
 
 Here is a full example of using the API with RestSharp
 
-    `
+    
     var client = new RestClient();
     client.BaseUrl = "http://api.adzerk.net/v1/23/";
     client.AddDefaultHeader("X-Adzerk-ApiKey", "0223F375AE09CA4E55A82FFA241A23282485");
@@ -44,4 +44,4 @@ Here is a full example of using the API with RestSharp
     request.Resource = "report";
     request.AddParameter("criteria", "{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day']}");
     RestResponse response = client.Execute(request);
-    `
+    
