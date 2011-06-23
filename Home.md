@@ -1,1 +1,3 @@
-Welcome to the adzerk-api wiki!
+Welcome to the documentation for the Adzerk API.
+
+[[Getting started with the Adzerk API]]
