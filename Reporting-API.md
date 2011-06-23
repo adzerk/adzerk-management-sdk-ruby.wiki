@@ -7,8 +7,7 @@
 
 **Parameters**
 
-Name: critiera
-Type: object
+You can specify the criteria for the report using an object title "criteria".
 
 Properties:
 
