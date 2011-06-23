@@ -27,6 +27,6 @@ Properties:
 
 Here is a sample criteria object that will generate a daily report for the Advertiser with an id of 12 grouped by campaign:
 
-`{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Critiera': [{'brandId': 12}]}`
+`{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Criteria': [{'brandId': 12}]}`
 
 Here is the result of that report in JSON:
