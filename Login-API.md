@@ -10,7 +10,6 @@
 Here is the result of that call in JSON:
 
 ## Create login
-***
 
 **POST http://api.adzerk.net/v1/23/login**
 
