@@ -7,7 +7,7 @@
 
 **Parameters**
 
-You can specify the criteria for the report using an object title "criteria".
+You can specify the criteria for the report using an object titled "criteria".
 
 Properties:
 
@@ -15,7 +15,7 @@ Properties:
 
 **EndDate** - Date - The end date for the report
 
-**GroupBy** - List of strings - The values to group the report on. The possible values here are day, week, month, brandId (Advertiser), campaignId (Campaign), optionId (Flight), creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
+**GroupBy** - List of strings - The values to group the report on. The possible values here are day, week, month, advertiserId, campaignId, flightId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
 
 **Top30Countries** - Boolean - If set to true only returns data from the top 30 countries as calculated by total network traffic.
 
@@ -23,10 +23,10 @@ Properties:
 
 **IsTotal** - Boolean - Set to true if you want to receive a single total.
 
-**Criteria** - List of Crit objects - An unlimited number of criteria that can be applied to a report. The possible terms are brandId, campaignId, optionId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
+**Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a report. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
 Here is a sample criteria object that will generate a daily report for the Advertiser with an id of 12 grouped by campaign:
 
-`{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Criteria': [{'brandId': 12}]}`
+`{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
 
 Here is the result of that report in JSON:
