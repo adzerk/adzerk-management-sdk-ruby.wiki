@@ -28,15 +28,25 @@ Properties:
 
 **PublisherAccountId** - integer - (optional) - The Id for the publisher account you want linked to this site. This field is optional. Only set it if you know for certain what publisher account should be linked. It can be obtained using the Publisher endpoints. If you try to set the id to a publisher account not linked to your network, it will not be set.
 
-The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
+The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
 `{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
 
 ## Update Login
 ***
 
-**PUT http://api.adzerk.net/v1/23/login**
+**PUT http://api.adzerk.net/v1/23/site**
 
 **Parameters**
 
+You should submit the properties below wrapped in a 'site' object. For example, the following could be used to update a site:
+
+`PUT site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
+
 Properties:
+
+See the properties in the Create section above.
+
+The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+
+`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
