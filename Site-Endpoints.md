@@ -3,7 +3,7 @@
 ## List Sites
 ***
 
-**GET http://api.adzerk.net/v1/23/site**
+**GET http://api.adzerk.net/v1/site**
 
 Here is the result of that call in JSON:
 
@@ -12,7 +12,7 @@ Here is the result of that call in JSON:
 ## Create Site
 ***
 
-**POST http://api.adzerk.net/v1/23/site**
+**POST http://api.adzerk.net/v1/site**
 
 **Parameters**
 
@@ -35,7 +35,7 @@ The result will include the unique site ID that can be used to update or remove 
 ## Update Site
 ***
 
-**PUT http://api.adzerk.net/v1/23/site/12345**
+**PUT http://api.adzerk.net/v1/site/12345**
 
 **Parameters**
 
@@ -54,7 +54,7 @@ The result will include the unique site ID that can be used to update or remove 
 ## Get Site
 ***
 
-**GET http://api.adzerk.net/v1/23/site/12345**
+**GET http://api.adzerk.net/v1/site/12345**
 
 **Parameters**
 
