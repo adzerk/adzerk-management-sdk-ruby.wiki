@@ -5,18 +5,20 @@
 
 **GET http://api.adzerk.net/v1/23/site**
 
-**Parameters**
-
 Here is the result of that call in JSON:
 
 `{"PageNumber":1,"PageSize":10,"TotalPages":1,"TotalItems":2,"Items":[{"Id":1234,"Title":"Test Site","Url":"http://adzerk.com","PublisherAccountId":123},{"Id":2345,"Title":"Test iPhone App","Url":"http://demo.adzerk.net","PublisherAccountId":234}`
 
-## Create login
+## Create site
 ***
 
-**POST http://api.adzerk.net/v1/23/login**
+**POST http://api.adzerk.net/v1/23/site**
 
 **Parameters**
+
+You should post the properties below wrapped in a 'site' object. For example, the following could be used to create a new site:
+
+`POST site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
 
 Properties:
 
@@ -27,6 +29,8 @@ Properties:
 **PublisherAccountId** - integer - (optional) - The Id for the publisher account you want linked to this site. This field is optional. Only set it if you know for certain what publisher account should be linked. It can be obtained using the Publisher endpoints. If you try to set the id to a publisher account not linked to your network, it will not be set.
 
 The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
+
+`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
 
 ## Update Login
 ***
