@@ -3,63 +3,180 @@
 ## List Publishers
 ***
 
-**GET http://api.adzerk.net/v1/23/publisher**
+**GET http://api.adzerk.net/v1/publisher**
 
 Here is the result of that call in JSON:
 
-`{"PageNumber":1,"PageSize":10,"TotalPages":1,"TotalItems":2,"Items":[{"Id":1234,"Title":"Test Site","Url":"http://adzerk.com","PublisherAccountId":123},{"Id":2345,"Title":"Test iPhone App","Url":"http://demo.adzerk.net","PublisherAccountId":234}`
+    {
+      "PageNumber":1,
+      "PageSize":10,
+      "TotalPages":1,
+      "TotalItems":1,
+      "Items:[{
+        "Id":123,
+        "FirstName":"John",
+        "LastName":"Doe",
+        "Address":{
+          "Id":123,
+          "Line1":"123 What St",
+          "City":"Durham",
+          "StateProvince":"NC",
+          "PostalCode":"27701",
+          "Country":"USA"
+        },
+        "PaypalEmail":"test@adzerk.com",
+        "PaymentOption":"Paypal"
+      }]
+    }
 
 ## Create Publisher
 ***
 
-**POST http://api.adzerk.net/v1/23/publisher**
+**POST http://api.adzerk.net/v1/publisher**
 
 **Parameters**
 
-You should post the properties below wrapped in a 'site' object. For example, the following could be used to create a new site:
+You should post the properties below wrapped in a 'publisher' object. For example, the following could be used to create a new publisher:
 
-`site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
+    "publisher":{  
+      "FirstName":"John",  
+      "LastName":"Doe",
+      "CompanyName":"Test",
+      "Address":{
+        "Id":123,
+        "Line1":"100 What St.",
+        "Line2":"Apt. 123",
+        "City":"Durham",
+        "StateProvince":"NC",
+        "PostalCode":"27701",   
+        "Country":"USA"
+       },
+      "PaypalEmail":"test@adzerk.com",
+      "PaymentOption":"1"
+    }
 
 Properties:
 
-**Title** - string - The name used to describe the site.
+**FirstName** - string - The first name of the publisher.
 
-**Url** - string - The address link to the new site.
+**LastName** - string - The last name of the publisher.
 
-**PublisherAccountId** - integer - (optional) - The Id for the publisher account you want linked to this site. This field is optional. Only set it if you know for certain what publisher account should be linked. It can be obtained using the Publisher endpoints. If you try to set the id to a publisher account not linked to your network, it will not be set.
+**CompanyName** - string - (optional) - The name of the publisher's company.
 
-The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+**PaypalEmail** - string - The paypal email address that's used to pay the publisher.
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+**PaymentOption** - integer - The method that you want to use to pay your publishers. Should either be submitted as '1' for Paypal or '0' for check.
+
+**Address** - address object - The address should be nested within the publisher object. Those fields are listed below:
+
+**Line1** - string - The first address line.
+
+**Line2** - string - The second address line.
+
+**City** - string - The city for the publisher's address.
+
+**StateProvince** - string - The state/province initial for the publisher's address.
+
+**Country** - string - The country initial for the publisher's address.
+
+**Postal Code** - string - The postal code for the publisher's address.
+
+The result will include the unique publisher ID that can be used to update or remove the publisher in the future. Here is a sample result:
+
+    {
+      "Id":123,  
+      "FirstName":"John",  
+      "LastName":"Doe",
+      "CompanyName":"Test",
+      "Address":{
+        "Id":123,
+        "Line1":"100 What St.",
+        "Line2":"Apt. 123",
+        "City":"Durham",
+        "StateProvince":"NC",
+        "PostalCode":"27701",   
+        "Country":"USA"
+       },
+      "PaypalEmail":"test@adzerk.com",
+      "PaymentOption":"1"
+    }
 
 ## Update Publisher
 ***
 
-**PUT http://api.adzerk.net/v1/23/publisher/12345**
+**PUT http://api.adzerk.net/v1/publisher/12345**
 
 **Parameters**
 
-You should submit the properties below wrapped in a 'site' object. For example, the following could be used to update a site:
+You should submit the properties below wrapped in a 'publisher' object. For example, the following could be used to update a publisher:
 
-`site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
+    {
+      "Id":123,  
+      "FirstName":"John",  
+      "LastName":"Doe",
+      "CompanyName":"Test",
+      "Address":{
+        "Id":123,
+        "Line1":"100 What St.",
+        "Line2":"Apt. 123",
+        "City":"Durham",
+        "StateProvince":"NC",
+        "PostalCode":"27701",   
+        "Country":"USA"
+       },
+      "PaypalEmail":"test@adzerk.com",
+      "PaymentOption":"1"
+    }
 
 Properties:
 
 See the properties in the Create section above.
 
-The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+The result will include the unique publisher ID that can be used to update or remove the publisher in the future. Here is a sample result:
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+    {
+      "Id":123,  
+      "FirstName":"John",  
+      "LastName":"Doe",
+      "CompanyName":"Test",
+      "Address":{
+        "Id":123,
+        "Line1":"100 What St.",
+        "Line2":"Apt. 123",
+        "City":"Durham",
+        "StateProvince":"NC",
+        "PostalCode":"27701",   
+        "Country":"USA"
+       },
+      "PaypalEmail":"test@adzerk.com",
+      "PaymentOption":"1"
+    }
 
 ## Get Publisher
 ***
 
-**GET http://api.adzerk.net/v1/23/publisher/12345**
+**GET http://api.adzerk.net/v1/publisher/12345**
 
 **Parameters**
 
-No parameters are needed. As long as the URL has the site Id and it belongs to your network, you'll receive the site object you requested.
+No parameters are needed. As long as the URL has the publisher Id and it belongs to your network, you'll receive the publisher object you requested.
 
-The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+The result will include the unique publisher ID that can be used to update or remove the publisher in the future. Here is a sample result:
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+    {
+      "Id":123,  
+      "FirstName":"John",  
+      "LastName":"Doe",
+      "CompanyName":"Test",
+      "Address":{
+        "Id":123,
+        "Line1":"100 What St.",
+        "Line2":"Apt. 123",
+        "City":"Durham",
+        "StateProvince":"NC",
+        "PostalCode":"27701",   
+        "Country":"USA"
+       },
+      "PaypalEmail":"test@adzerk.com",
+      "PaymentOption":"1"
+    }
