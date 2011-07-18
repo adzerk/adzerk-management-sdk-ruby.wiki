@@ -7,7 +7,24 @@
 
 Here is the result of that call in JSON:
 
-`{"PageNumber":1,"PageSize":10,"TotalPages":1,"TotalItems":2,"Items":[{"Id":1234,"Title":"Test Site","Url":"http://adzerk.com","PublisherAccountId":123},{"Id":2345,"Title":"Test iPhone App","Url":"http://demo.adzerk.net","PublisherAccountId":234}`
+    {
+      "PageNumber":1,
+      "PageSize":10,
+      "TotalPages":1,
+      "TotalItems":2,
+      "Items":[{
+        "Id":1234,
+        "Title":"Test Site",
+        "Url":"http://adzerk.com",
+        "PublisherAccountId":123
+      },
+      {
+        "Id":2345,
+        "Title":"Test iPhone App",
+        "Url":"http://demo.adzerk.net",
+        "PublisherAccountId":234
+      }]
+    }
 
 ## Create Site
 ***
@@ -18,7 +35,10 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'site' object. For example, the following could be used to create a new site:
 
-`site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
+site:{
+    "Url":"http://www.adzerk.com",
+    "Title":"Test Site"
+}
 
 Properties:
 
@@ -30,7 +50,12 @@ Properties:
 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+{
+    "Id":1234,
+    "Title":"Test Site",
+    "Url":"http://www.adzerk.com",
+    "PublisherAccountId":123
+}
 
 ## Update Site
 ***
@@ -41,7 +66,10 @@ The result will include the unique site ID that can be used to update or remove 
 
 You should submit the properties below wrapped in a 'site' object. For example, the following could be used to update a site:
 
-`site:{"Url":"http://www.adzerk.com","Title":"Test Site"}`
+site:{
+    "Url":"http://www.adzerk.com",
+    "Title":"Test Site"
+}
 
 Properties:
 
@@ -49,7 +77,12 @@ See the properties in the Create section above.
 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+{
+    "Id":1234,
+    "Title":"Test Site",
+    "Url":"http://www.adzerk.com",
+    "PublisherAccountId":123
+}
 
 ## Get Site
 ***
@@ -62,4 +95,9 @@ No parameters are needed. As long as the URL has the site Id and it belongs to y
 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
-`{"Id":1234,"Title":"Test Site","Url":"http://www.adzerk.com","PublisherAccountId":123}`
+{
+    "Id":1234,
+    "Title":"Test Site",
+    "Url":"http://www.adzerk.com",
+    "PublisherAccountId":123
+}
