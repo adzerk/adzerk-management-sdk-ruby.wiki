@@ -8,3 +8,4 @@ Welcome to the documentation for the Adzerk API.
 [[Reporting API]]  
 [[Publisher Endpoints]]  
 [[Site Endpoints]]  
+[[Channel Endpoints]]  
