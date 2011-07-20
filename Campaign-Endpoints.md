@@ -26,7 +26,7 @@ Here is the result of that call in JSON:
 
 **Parameters**
 
-You should post the properties below wrapped in a 'campaign' object. For example, the following could be used to create a new site:
+You should post the properties below wrapped in a 'campaign' object. For example, the following could be used to create a new campaign:
 
     "campaign":{
       "EndDate":"12/31/2011",
