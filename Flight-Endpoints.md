@@ -8,7 +8,7 @@
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":14,
+      "TotalPages":1,
       "Items":[{
         "Id":1234,
         "StartDate":"\/Date(1293858000000-0500)\/",
