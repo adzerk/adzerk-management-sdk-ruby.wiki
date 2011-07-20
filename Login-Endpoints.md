@@ -3,16 +3,27 @@
 ## List logins
 ***
 
-**GET http://api.adzerk.net/v1/23/login**
-
-**Parameters**
+**GET http://api.adzerk.net/v1/login**
 
 Here is the result of that call in JSON:
+
+    {
+      "PageNumber":1,
+      "PageSize":10,
+      "TotalPages":1,
+      "TotalItems":1,
+      "Items":[{
+        "Id":1234,
+        "Email":"test@adzerk.com",
+        "Password":"somehashedpassword",
+        "Name":"John Doe"
+      }]
+    }
 
 ## Create login
 ***
 
-**POST http://api.adzerk.net/v1/23/login**
+**POST http://api.adzerk.net/v1/login**
 
 **Parameters**
 
@@ -27,11 +38,47 @@ _this will be changing to use a salt very soon_
 
 The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
 
+    {
+        "Id":1234,
+        "Email":"test@adzerk.com",
+        "Password":"somehashedpassword",
+        "Name":"John Doe"
+      }
+
 ## Update Login
 ***
 
-**PUT http://api.adzerk.net/v1/23/login**
+**PUT http://api.adzerk.net/v1/login**
 
 **Parameters**
 
 Properties:
+
+See the properties in the Create section above.
+
+The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
+
+    {
+      "Id":1234,
+      "Email":"test@adzerk.com",
+      "Password":"somehashedpassword",
+      "Name":"John Doe"
+    }
+
+## Get Login
+***
+
+**GET http://api.adzerk.net/v1/login/12345**
+
+**Parameters**
+
+No parameters are needed. As long as the URL has the login Id and it belongs to your network, you'll receive the login object you requested.
+
+The result will include the unique login ID that can be used to update the login in the future. Here is a sample result:
+
+    {
+      "Id":1234,
+      "Email":"test@adzerk.com",
+      "Password":"somehashedpassword",
+      "Name":"John Doe"
+    }
