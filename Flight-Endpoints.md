@@ -82,9 +82,9 @@ Properties:
 
 **ChannelId** - integer - The Id of the channel you want to add this flight to.
 
-**IsDeleted** - string - Indicates that the flight is deleted.
+**IsDeleted** - boolean - Indicates that the flight is deleted.
 
-**IsActive** - string - Indicates that the flight is active.
+**IsActive** - boolean - Indicates that the flight is active.
 
 
 
