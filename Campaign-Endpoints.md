@@ -13,9 +13,11 @@ Here is the result of that call in JSON:
         "EndDate":"/Date(1285473600000-0400)/",
         "BrandId":391,
         "Name":"New Campaign",
-        "Id":820,"IsDeleted":false,
+        "Id":820,
+        "IsDeleted":false,
         "StartDate":"/Date(1282881600000-0400)/",
-        "Price":0,"IsActive":true
+        "Price":0,
+        "IsActive":true
       }]
     }
 
