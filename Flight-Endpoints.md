@@ -60,7 +60,31 @@ You should post the properties below wrapped in a 'flight' object. For example, 
 
 Properties:
 
-**Name** - string - The name used to describe the campaign.
+**Name** - string - The name used to describe the flight.
+
+**StartDate** - date - The start date for the flight.
+
+**EndDate** - date - The end date for the flight.
+
+**Price** - float/decimal - The price for the flight.
+
+**OptionType** - integer - The type of flight. "1" is for CPM, and "2" indicates a Remainder campaign.
+
+**Impressions** - integer - The number of impressions for this flight.
+
+**IsUnlimited** - boolean - Indicates that the flight needs no impressions. This overrides the Impressions property.
+
+**IsFullSpeed** - boolean - Indicates that the flight runs at full speed. It will serve out as fast as possible.
+
+**Keywords** - string - Keywords used for targeting.
+
+**CampaignId** - integer - The Id of the campaign you want to add this flight to.
+
+**ChannelId** - integer - The Id of the channel you want to add this flight to.
+
+**IsDeleted** - string - Indicates that the flight is deleted.
+
+**IsActive** - string - Indicates that the flight is active.
 
 
 
