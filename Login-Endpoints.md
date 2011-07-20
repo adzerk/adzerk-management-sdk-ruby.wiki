@@ -27,6 +27,8 @@ Here is the result of that call in JSON:
 
 **Parameters**
 
+You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
+
 Properties:
 
 **Email** - string - The email used to login and used for alerts and notifications.
@@ -51,6 +53,8 @@ The result will include the unique login ID that can be used to update or remove
 **PUT http://api.adzerk.net/v1/login**
 
 **Parameters**
+
+You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
 Properties:
 
