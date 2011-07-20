@@ -96,6 +96,7 @@ The result will include the unique flight ID that can be used to update or remov
 You should submit the properties below wrapped in a 'flight' object. For example, the following could be used to update a flight:
 
     "flight":{
+      "Id":1234,
       "StartDate":"1/1/2011",
       "EndDate":"12/31/2011",
       "NoEndDate":false,
