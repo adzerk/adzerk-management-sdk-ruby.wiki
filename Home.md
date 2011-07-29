@@ -13,3 +13,4 @@ Welcome to the documentation for the Adzerk API.
 [[Campaign Endpoints]]  
 [[Flight Endpoints]]  
 [[Creative Endpoints]]  
+[[Creative Flight Map Endpoints]]  
