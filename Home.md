@@ -12,3 +12,4 @@ Welcome to the documentation for the Adzerk API.
 [[Channel Endpoints]]  
 [[Campaign Endpoints]]  
 [[Flight Endpoints]]  
+[[Creative Endpoints]]  
