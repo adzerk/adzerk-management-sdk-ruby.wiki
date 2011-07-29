@@ -1,160 +1,155 @@
-# Creative Endpoints
+# Campaign Endpoints
 
-## List Creatives
+## List Campaigns
 ***
 
-**GET http://api.adzerk.net/v1/creative**
+**GET http://api.adzerk.net/v1/campaign**
 
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":1,
+      "TotalPages":13,
       "Items":[{
-        "BrandId":123,
-        "Body":"Test",
-        "SiteId":123,
-        "Url":"http://test.com/",
-        "Title":"Test",
-        "IsSync":false,
-        "Id":1234,
+        "EndDate":"/Date(1285473600000-0400)/",
+        "BrandId":391,
+        "Name":"New Campaign",
+        "Id":820,
         "IsDeleted":false,
-        "AdTypeId":2,
-        "Alt":"Test",
-        "IsActive":true,
-        "ImageName":"longstring.jpg"
+        "StartDate":"/Date(1282881600000-0400)/",
+        "Price":0,
+        "IsActive":true
       }]
     }
 
-## Create Creative
+## Create Campaign
 ***
 
-**POST http://api.adzerk.net/v1/creative**
+**POST http://api.adzerk.net/v1/campaign**
 
 **Parameters**
 
-You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
+You should post the properties below wrapped in a 'campaign' object. For example, the following could be used to create a new campaign:
 
-    "creative":{
+    "campaign":{
+      "EndDate":"12/31/2011",
       "BrandId":123,
-      "Body":"Test",
-      "SiteId":1234,
-      "Url":"http://adzerk.com",
-      "Title":"Test creative",
-      "IsSync":false,
+      "Name":"Test",
+      "Flights":[{
+        "EndDate":"12/31/2011",
+        "ChannelId":1234,
+        "Keywords":"test, test2",
+        "Name":"Test Flight",
+        "IsDeleted":false,
+        "StartDate":"1/1/2011",
+        "Price":"5.00",
+        "Impressions":10000,
+        "NoEndDate":false
+      }],
       "IsDeleted":false,
-      "AdTypeId":1,
-      "Alt":"test",
-      "IsActive":true,
-      "ImageName":"longstring.jpg"
+      "StartDate":"1/1/2011",
+      "Price":"10.00",
+      "IsActive":false
     }
 
 Properties:
 
-**Title** - string - A short description of the creative.
+**Name** - string - The name used to describe the campaign.
 
-**ImageName** - string - The file name as it's stored in our database. If you use this endpoint without posting using multipart, then this will result in a null value. You can always upload a creative via the management application if you can't get this working.
+**StartDate** - json date - The start date for the campaign.
 
-**Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad.
+**EndDate** - json date - The end date for the campaign.
 
-**BrandId** - integer - The advertiser id. You can obtain this using the Advertiser endpoint.
+**BrandId** - integer - The advertiser id for the campaign.
 
-**IsActive** - boolean - True or false value that should indicate whether the Creative should be shown.
+**IsActive** - boolean - True or false value that should indicate whether the campaign should serve ads.
 
-**AdTypeId** - integer - The price at which the Creative was purchased.
+**IsDeleted** - boolean - True or false value that should indicate whether the campaign should be deleted.
 
-**SiteId** - integer - The site id that can be obtained when using the Site Endpoint.
+**Price** - float/decimal - The price at which the campaign was purchased.
 
-**Alt** - string - The text that's displayed when you hover over an ad.
+**Flights** - array of flight objects - You can either pass in an array of flights or none at all. The properties for this object can be found in the [[Flight Endpoints]] documentation.
 
-**IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
-
-**IsSync** - boolean - True or false value that should indicate whether the ad is served synchronously. Default is false.
-
-The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
+The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
-      "Id":1234,
-      "Title":"Test creative",
-      "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
-      "Body":"Test",
+      "Id":1194,
+      "Name":"Test",
+      "StartDate":"\/Date(1293858000000-0500)\/",
+      "EndDate":"\/Date(1325307600000-0500)\/",
+      "IsActive":false,
+      "Price":10.00,
       "BrandId":123,
-      "IsActive":true,
-      "AdTypeId":1,
-      "SiteId":1234,
-      "Alt":"test",
-      "IsDeleted":false,
-      "IsSync":false
+      "Flights":[],
+      "IsDeleted":false
     }
 
-## Update Creative
+## Update Campaign
 ***
 
-**PUT http://api.adzerk.net/v1/creative/12345**
+**PUT http://api.adzerk.net/v1/campaign/12345**
 
 **Parameters**
 
-You should submit the properties below wrapped in a 'creative' object. For example, the following could be used to update a creative:
+You should submit the properties below wrapped in a 'campaign' object. For example, the following could be used to update a campaign:
 
-    "creative":{
-      "Id":123
+    "campaign":{
+      "EndDate":"12/31/2011",
       "BrandId":123,
-      "Body":"Test",
-      "SiteId":1234,
-      "Url":"http://adzerk.com",
-      "Title":"Test creative",
-      "IsSync":false,
+      "Name":"Test",
+      "Flights":[{
+        "EndDate":"12/31/2011",
+        "ChannelId":1234,
+        "Keywords":"test, test2",
+        "Name":"Test Flight",
+        "IsDeleted":false,
+        "StartDate":"1/1/2011",
+        "Price":"5.00",
+        "Impressions":10000,
+        "NoEndDate":false
+      }],
       "IsDeleted":false,
-      "AdTypeId":1,
-      "Alt":"test",
-      "IsActive":true,
-      "ImageName":"longstring.jpg"
+      "StartDate":"1/1/2011",
+      "Price":"10.00",
+      "IsActive":false
     }
-    
-    
+
 Properties:
 
 See the properties in the Create section above.
 
-The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
+The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
-      "Id":1234,
-      "Title":"Test creative",
-      "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
-      "Body":"Test",
+      "Id":1194,
+      "Name":"Test",
+      "StartDate":"\/Date(1293858000000-0500)\/",
+      "EndDate":"\/Date(1325307600000-0500)\/",
+      "IsActive":false,
+      "Price":10.00,
       "BrandId":123,
-      "IsActive":true,
-      "AdTypeId":1,
-      "SiteId":1234,
-      "Alt":"test",
-      "IsDeleted":false,
-      "IsSync":false
+      "Flights":[],
+      "IsDeleted":false
     }
 
-## Get Creative
+## Get Campaign
 ***
 
-**GET http://api.adzerk.net/v1/creative/12345**
+**GET http://api.adzerk.net/v1/campaign/12345**
 
 **Parameters**
 
-No parameters are needed. As long as the URL has the creative Id and it belongs to your network, you'll receive the creative object you requested.
+No parameters are needed. As long as the URL has the campaign Id and it belongs to your network, you'll receive the campaign object you requested.
 
-The result will include the unique creative ID that can be used to update or remove the site in the future. Here is a sample result:
+The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
     {
-      "Id":1234,
-      "Title":"Test creative",
-      "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
-      "Body":"Test",
+      "Id":1194,
+      "Name":"Test",
+      "StartDate":"\/Date(1293858000000-0500)\/",
+      "EndDate":"\/Date(1325307600000-0500)\/",
+      "IsActive":false,
+      "Price":10.00,
       "BrandId":123,
-      "IsActive":true,
-      "AdTypeId":1,
-      "SiteId":1234,
-      "Alt":"test",
-      "IsDeleted":false,
-      "IsSync":false
+      "Flights":[],
+      "IsDeleted":false
     }
