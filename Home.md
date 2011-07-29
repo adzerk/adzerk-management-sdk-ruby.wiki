@@ -6,6 +6,7 @@ Welcome to the documentation for the Adzerk API.
 
 [[Login Endpoints]]  
 [[Reporting API]]  
+[[Advertiser Endpoints]]  
 [[Publisher Endpoints]]  
 [[Site Endpoints]]  
 [[Channel Endpoints]]  
