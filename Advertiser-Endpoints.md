@@ -8,7 +8,7 @@
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":3,
+      "TotalPages":1,
       "Items":[{
         "Title":"Test advertiser",
         "Id":123,
@@ -81,7 +81,7 @@ The result will include the unique advertiser ID that can be used to update or r
 ## Get Advertiser
 ***
 
-**GET http://api.adzerk.net/v1/Advertiser/123**
+**GET http://api.adzerk.net/v1/advertiser/123**
 
 **Parameters**
 
