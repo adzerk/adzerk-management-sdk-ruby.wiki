@@ -1,3 +1,5 @@
+You'll want to use these endpoints if you need to map a flight to a creative.
+
 # Creative Endpoints
 
 ## List Creatives
