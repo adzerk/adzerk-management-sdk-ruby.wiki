@@ -56,13 +56,13 @@ Properties:
 
 **Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad.
 
-**BrandId** - integer - The advertiser id. You can obtain this using the Advertiser endpoint.
+**BrandId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]].
 
 **IsActive** - boolean - True or false value that should indicate whether the Creative should be shown.
 
 **AdTypeId** - integer - The price at which the Creative was purchased.
 
-**SiteId** - integer - The site id that can be obtained when using the Site Endpoint.
+**SiteId** - integer - The site id that can be obtained when using the [[Site Endpoints]].
 
 **Alt** - string - The text that's displayed when you hover over an ad.
 
