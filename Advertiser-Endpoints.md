@@ -36,9 +36,9 @@ Properties:
 
 **Title** - string - The name used to describe the advertiser.
 
-**IsDeleted** - boolean - The property that determines if the advertiser is deleted.
+**IsDeleted** - boolean - (optional) - The property that determines if the advertiser is deleted.
 
-**IsActive** - boolean - The property that determines if the advertiser is running.
+**IsActive** - boolean - (optional) - The property that determines if the advertiser is running.
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
