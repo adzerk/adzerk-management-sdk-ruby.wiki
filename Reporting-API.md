@@ -30,6 +30,7 @@ Here is a sample criteria object that will generate a daily report for the Adver
 `{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
 
 Here is the result of that report in JSON:
+
     {
       "StartDate":"\/Date(1234567800000+0000)\/",
       "EndDate":"\/Date(1234567800000+0000)\/",
