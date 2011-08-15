@@ -3,7 +3,7 @@
 ## Create a report
 ***
 
-**POST http://api.adzerk.net/v1/23/report**
+**POST http://api.adzerk.net/v1/report**
 
 **Parameters**
 
@@ -30,3 +30,46 @@ Here is a sample criteria object that will generate a daily report for the Adver
 `{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
 
 Here is the result of that report in JSON:
+    {
+      "StartDate":"\/Date(1234567800000+0000)\/",
+      "EndDate":"\/Date(1234567800000+0000)\/",
+      "Criteria":[],
+      "LoginId":0,
+      "Records"[{
+        "Impressions":123456,
+        "Clicks":1234,
+        "Date":"\/Date(1234567800000)\/",
+        "FirstDate":"\/Date(1234567800000)\/",
+        "LastDate":"\/Date(1234567800000)\/",
+        "CTR":0.1234567,
+        "Details":[{
+          "Impressions":123456,
+          "Clicks":1234,
+          "Date":"\/Date(1234567800000)\/",
+          "FirstDate":"\/Date(-1234567800000+0000)\/",
+          "LastDate":"\/Date(-1234567800000+0000)\/",
+          "CTR":0.1234567,
+          "Details":[],
+          "Grouping":{
+            "OptionId":0,
+            "BrandId":0,
+            "CampaignId":0,
+            "SiteId":0,
+            "ZoneId":0,
+            "CreativeId":0,
+            "AdTypeId":0,
+            "ChannelId":0,
+            "Date":12345,
+            "DateType":"month",
+            "MetroCode":0
+          }
+        }],
+        "DateType":"month"
+      }],
+      "OptionRecords":[],
+      "IsTotal":false,
+      "Grouping":["month"],
+      "TotalImpressions":123456,
+      "TotalClicks":1234,
+      "TotalCTR":0.1234567
+    }
