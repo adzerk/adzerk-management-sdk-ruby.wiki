@@ -14,4 +14,4 @@ Welcome to the documentation for the Adzerk API.
 [[Flight Endpoints]]  
 [[Creative Endpoints]]  
 [[Creative Flight Map Endpoints]]  
-[[Upload Creative Image]]  
+[[Upload a Creative Image]]  
