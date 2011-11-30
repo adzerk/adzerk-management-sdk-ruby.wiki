@@ -100,11 +100,14 @@ Properties:
 
 **IsActive** - boolean - Indicates that the flight is active.
 
-**GeoTargeting** - a List of GeoTargeting objects
+**GeoTargeting** - a List of GeoTargeting objects:
 
 -- The following identifiers can be accessed by using your API key in a get request to [http://http://api.adzerk.net/v1/countries](http://http://api.adzerk.net/v1/countries) or [http://http://api.adzerk.net/v1/regions/{regionCode}](http://http://api.adzerk.net/v1/regions/{regionCode}/)
+
 -- **CountryCode** - string - The 2-3 character string that denotes the country you want to target
+
 -- **Region** - string - The 2-3 character string that denotes the region (or state) that you want to target
+
 -- **MetroCode** - integer - The 3 digit number that denotes the metropolitan area you want to target
 
 
