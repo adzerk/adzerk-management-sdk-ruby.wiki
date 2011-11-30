@@ -15,7 +15,7 @@ Here is the result of that call in JSON:
       "Items":[{
         "Id":1234,
         "Email":"test@adzerk.com",
-        "Password":"somehashedpassword",
+        "Password":"",
         "Name":"John Doe"
       }]
     }
@@ -45,7 +45,7 @@ The result will include the unique login ID that can be used to update or remove
         "Email":"test@adzerk.com",
         "Password":"somehashedpassword",
         "Name":"John Doe"
-      }
+    }
 
 ## Update Login
 ***
@@ -83,6 +83,6 @@ The result will include the unique login ID that can be used to update the login
     {
       "Id":1234,
       "Email":"test@adzerk.com",
-      "Password":"somehashedpassword",
+      "Password":"",
       "Name":"John Doe"
     }
