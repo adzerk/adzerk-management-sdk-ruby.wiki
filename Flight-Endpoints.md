@@ -21,6 +21,7 @@ Here is the result of that call in JSON:
         "IsNoDuplicates":false,
         "IsFullSpeed":false,
         "Keywords":"test, test2",
+        "UserAgentKeywords":"",
         "Name":"Test",
         "IsFreqCap":false,
         "CampaignId":1234,
@@ -50,6 +51,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "IsNoDuplicates":false,
       "IsFullSpeed":false,
       "Keywords":"test, test2",
+      "UserAgentKeywords":"",
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
@@ -78,6 +80,8 @@ Properties:
 
 **Keywords** - string - Keywords used for targeting.
 
+**User Agent Keywords** - string - Keywords used to target individual browsers
+
 **CampaignId** - integer - The Id of the campaign you want to add this flight to.
 
 **ChannelId** - integer - The Id of the channel you want to add this flight to.
@@ -102,6 +106,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsNoDuplicates":false,
       "IsFullSpeed":false,
       "Keywords":"test, test2",
+      "UserAgentKeywords":"",
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
@@ -131,6 +136,7 @@ You should submit the properties below wrapped in a 'flight' object. For example
       "IsNoDuplicates":false,
       "IsFullSpeed":false,
       "Keywords":"test, test2",
+      "UserAgentKeywords":"",
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
@@ -157,6 +163,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsNoDuplicates":false,
       "IsFullSpeed":false,
       "Keywords":"test, test2",
+      "UserAgentKeywords":"",
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
@@ -188,6 +195,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsNoDuplicates":false,
       "IsFullSpeed":false,
       "Keywords":"test, test2",
+      "UserAgentKeywords":"",
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
