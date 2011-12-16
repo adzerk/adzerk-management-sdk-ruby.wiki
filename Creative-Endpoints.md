@@ -10,7 +10,7 @@ Here is the result of that call in JSON:
     {
       "TotalPages":1,
       "Items":[{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://test.com/",
@@ -35,7 +35,7 @@ Here is the result of that call in JSON:
 You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
 
     "creative":{
-      "BrandId":123,
+      "AdvertiserId":123,
       "Body":"Test",
       "SiteId":1234,
       "Url":"http://adzerk.com",
@@ -58,7 +58,7 @@ Properties:
 
 **Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad.
 
-**BrandId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]].
+**AdvertiserId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]].
 
 **IsActive** - boolean - True or false value that should indicate whether the Creative should be shown.
 
@@ -80,7 +80,7 @@ The result will include the unique creative ID that can be used to update or rem
       "ImageName":"somelongstring.jpg",
       "Url":"http://adzerk.com",
       "Body":"Test",
-      "BrandId":123,
+      "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
       "SiteId":1234,
@@ -100,7 +100,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
 
     "creative":{
       "Id":123
-      "BrandId":123,
+      "AdvertiserId":123,
       "Body":"Test",
       "SiteId":1234,
       "Url":"http://adzerk.com",
@@ -126,7 +126,7 @@ The result will include the unique creative ID that can be used to update or rem
       "ImageName":"somelongstring.jpg",
       "Url":"http://adzerk.com",
       "Body":"Test",
-      "BrandId":123,
+      "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
       "SiteId":1234,
@@ -152,7 +152,7 @@ The result will include the unique creative ID that can be used to update or rem
       "ImageName":"somelongstring.jpg",
       "Url":"http://adzerk.com",
       "Body":"Test",
-      "BrandId":123,
+      "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
       "SiteId":1234,
