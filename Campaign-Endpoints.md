@@ -57,7 +57,7 @@ Properties:
 
 **StartDate** - json date - The start date for the campaign.
 
-**EndDate** - json date - The end date for the campaign.
+**EndDate** - json date (optional) - The end date for the campaign.
 
 **BrandId** - integer - The advertiser id for the campaign.
 
