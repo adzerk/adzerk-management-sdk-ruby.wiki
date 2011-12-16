@@ -11,7 +11,7 @@ Here is the result of that call in JSON:
       "TotalPages":13,
       "Items":[{
         "EndDate":"/Date(1285473600000-0400)/",
-        "BrandId":391,
+        "AdvertiserId":391,
         "Name":"New Campaign",
         "Id":820,
         "IsDeleted":false,
@@ -32,7 +32,7 @@ You should post the properties below wrapped in a 'campaign' object. For example
 
     "campaign":{
       "EndDate":"12/31/2011",
-      "BrandId":123,
+      "AdvertiserId":123,
       "Name":"Test",
       "Flights":[{
         "EndDate":"12/31/2011",
@@ -59,7 +59,7 @@ Properties:
 
 **EndDate** - json date (optional) - The end date for the campaign.
 
-**BrandId** - integer - The advertiser id for the campaign.
+**AdvertiserId** - integer - The advertiser id for the campaign.
 
 **IsActive** - boolean - True or false value that should indicate whether the campaign should serve ads.
 
@@ -78,7 +78,7 @@ The result will include the unique campaign ID that can be used to update or rem
       "EndDate":"\/Date(1325307600000-0500)\/",
       "IsActive":false,
       "Price":10.00,
-      "BrandId":123,
+      "AdvertiserId":123,
       "Flights":[],
       "IsDeleted":false
     }
@@ -94,7 +94,7 @@ You should submit the properties below wrapped in a 'campaign' object. For examp
 
     "campaign":{
       "EndDate":"12/31/2011",
-      "BrandId":123,
+      "AdvertiserId":123,
       "Name":"Test",
       "Flights":[{
         "EndDate":"12/31/2011",
@@ -126,7 +126,7 @@ The result will include the unique campaign ID that can be used to update or rem
       "EndDate":"\/Date(1325307600000-0500)\/",
       "IsActive":false,
       "Price":10.00,
-      "BrandId":123,
+      "AdvertiserId":123,
       "Flights":[],
       "IsDeleted":false
     }
@@ -149,7 +149,7 @@ The result will include the unique site ID that can be used to update or remove 
       "EndDate":"\/Date(1325307600000-0500)\/",
       "IsActive":false,
       "Price":10.00,
-      "BrandId":123,
+      "AdvertiserId":123,
       "Flights":[],
       "IsDeleted":false
     }
