@@ -54,6 +54,8 @@ Properties:
 
 **ImageName** - string - The file name as it's stored in our database. If you use this endpoint without posting using multipart, then this will result in a null value. You can always upload a creative via the management application if you can't get this working.
 
+**Url** - string (optional) - This field is the url that you want your ad to redirect to.
+
 **Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad.
 
 **BrandId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]].
