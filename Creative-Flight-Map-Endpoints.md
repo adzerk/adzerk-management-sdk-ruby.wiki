@@ -86,7 +86,7 @@ You should post the properties below wrapped in a 'creative' object. For example
 
 Properties:
 
-**AdFormatId** - integer - The id found using [[Ad Types]] you want to display.
+**AdFormatId** - integer (optional) - Set this to '1' if the creative is an html or javascript creative.
 
 **ChannelId** - integer - The id found using [[Channel Endpoints]]
 
