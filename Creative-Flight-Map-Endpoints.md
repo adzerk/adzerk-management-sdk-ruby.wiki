@@ -23,7 +23,7 @@ Here is the result of that call in JSON:
         "Percentage":0,
         "Iframe":false,
         "Creative":{
-          "BrandId":123,
+          "AdvertiserId":123,
           "Body":"Test",
           "SiteId":123,
           "Url":"http://adzerk.com",
@@ -64,7 +64,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "Percentage":0,
       "Iframe":false,
       "Creative":{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://adzerk.com",
@@ -124,7 +124,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Percentage":0,
       "Iframe":false,
       "Creative":{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://adzerk.com",
@@ -165,7 +165,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Percentage":0,
       "Iframe":false,
       "Creative":{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://adzerk.com",
@@ -204,7 +204,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Percentage":0,
       "Iframe":false,
       "Creative":{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://adzerk.com",
@@ -247,7 +247,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Percentage":0,
       "Iframe":false,
       "Creative":{
-        "BrandId":123,
+        "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
         "Url":"http://adzerk.com",
