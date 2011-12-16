@@ -95,3 +95,27 @@ The result will include the unique advertiser ID that can be used to update or r
       "IsActive":true,
       "IsDeleted":false
     }
+
+
+## Search Advertiser
+***
+
+**GET http://api.adzerk.net/v1/advertiser/search**
+
+**Parameters**
+
+You'll need to pass in a single JSON object with a key of "advertiserName". The value should be the term you want to search for. An example is provided below:
+
+    "advertiserName":"Test Advertiser"
+
+Here is the result of that call in JSON:
+
+    {
+      "TotalPages":1,
+      "Items":[{
+        "Title":"Test advertiser",
+        "Id":123,
+        "IsDeleted":false,
+        "IsActive":true
+      }]
+    }
