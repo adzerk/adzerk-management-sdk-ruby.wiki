@@ -14,7 +14,6 @@ Here is the result of that call in JSON:
       "Items":[{
         "Id":12345,
         "AdFormatId":0,
-        "ChannelId":123,
         "SizeOverride":false,
         "CampaignId":123,
         "MapId":123,
@@ -55,7 +54,6 @@ You should post the properties below wrapped in a 'creative' object. For example
 
     "creative":{
       "AdFormatId":0,
-      "ChannelId":123,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -88,8 +86,6 @@ Properties:
 
 **AdFormatId** - integer (optional) - Set this to '1' if the creative is an html or javascript creative.
 
-**ChannelId** - integer - The id found using [[Channel Endpoints]]
-
 **SizeOverride** - boolean - True or false value used to determine if the size needs to be overridden. Default is false.
 
 **CampaignId** - integer - The id found using [[Campaign Endpoints]].
@@ -115,7 +111,6 @@ The result will include the unique creative ID that can be used to update or rem
     {
       "Id":12345,
       "AdFormatId":0,
-      "ChannelId":123,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -156,7 +151,6 @@ You should submit the properties below wrapped in a 'creative' object. For examp
     "creative":{
       "Id":12345,
       "AdFormatId":0,
-      "ChannelId":123,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -195,7 +189,6 @@ The result will include the unique creative ID that can be used to update or rem
     {
       "Id":12345,
       "AdFormatId":0,
-      "ChannelId":123,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -238,7 +231,6 @@ The result will include the unique creative ID that can be used to update or rem
     {
       "Id":12345,
       "AdFormatId":0,
-      "ChannelId":123,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
