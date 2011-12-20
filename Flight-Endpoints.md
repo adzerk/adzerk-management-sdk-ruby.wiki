@@ -25,7 +25,7 @@ Here is the result of that call in JSON:
         "Name":"Test",
         "IsFreqCap":false,
         "CampaignId":1234,
-        "ChannelId":1234,
+        "PriorityId":1234,
         "IsDeleted":false,
         "IsActive":true,
         "GeoTargeting":[{
@@ -60,7 +60,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
-      "ChannelId":1234,
+      "PriorityId":1234,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -94,7 +94,7 @@ Properties:
 
 **CampaignId** - integer - The Id of the campaign you want to add this flight to.
 
-**ChannelId** - integer - The Id of the channel you want to add this flight to.
+**PriorityId** - integer - The Id of the priority you want to add this flight to. Can be created using [[Priority Endpoint]].
 
 **IsDeleted** - boolean - Indicates that the flight is deleted.
 
@@ -130,7 +130,7 @@ The result will include the unique flight ID that can be used to update or remov
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
-      "ChannelId":1234,
+      "PriorityId":1234,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -165,7 +165,7 @@ You should submit the properties below wrapped in a 'flight' object. For example
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
-      "ChannelId":1234,
+      "PriorityId":1234,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -197,7 +197,7 @@ The result will include the unique flight ID that can be used to update or remov
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
-      "ChannelId":1234,
+      "PriorityId":1234,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -234,7 +234,7 @@ The result will include the unique flight ID that can be used to update or remov
       "Name":"Test",
       "IsFreqCap":false,
       "CampaignId":1234,
-      "ChannelId":1234,
+      "PriorityId":1234,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
