@@ -82,6 +82,28 @@ You should post the properties below wrapped in a 'creative' object. For example
       "Impressions":100000
     }
 
+Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
+
+    "creative":{
+      "AdFormatId":0,
+      "SizeOverride":false,
+      "CampaignId":123,
+      "MapId":123,
+      "PublisherAccountId":123,
+      "IsDeleted":false,
+      "Percentage":0,
+      "Iframe":false,
+      "Creative":{
+        "Id":12345
+      },
+      "DistributionType":0,
+      "IsActive":true,
+      "ZoneId":0,
+      "FlightId":1234,
+      "Impressions":100000
+    }
+
+
 Properties:
 
 **AdFormatId** - integer (optional) - Set this to '1' if the creative is an html or javascript creative.
@@ -178,7 +200,29 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "FlightId":1234,
       "Impressions":100000
     }
-    
+   
+Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
+
+    "creative":{
+      "Id":12345,
+      "AdFormatId":0,
+      "SizeOverride":false,
+      "CampaignId":123,
+      "MapId":123,
+      "PublisherAccountId":123,
+      "IsDeleted":false,
+      "Percentage":0,
+      "Iframe":false,
+      "Creative":{
+        "Id":12345
+      },
+      "DistributionType":0,
+      "IsActive":true,
+      "ZoneId":0,
+      "FlightId":1234,
+      "Impressions":100000
+    }
+
     
 Properties:
 
