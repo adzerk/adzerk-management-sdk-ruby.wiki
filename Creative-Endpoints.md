@@ -44,15 +44,14 @@ You should post the properties below wrapped in a 'creative' object. For example
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
-      "IsActive":true,
-      "ImageName":"longstring.jpg"
+      "IsActive":true
     }
 
 Properties:
 
 **Title** - string - A short description of the creative.
 
-**ImageName** - string - The file name as it's stored in our database. If you use this endpoint without posting using multipart, then this will result in a null value. You can always upload a creative via the management application if you can't get this working.
+**ImageName** - string (optional) - The file name as it's stored in our database. It's not needed to create a creative, but it will be passed back to you in the result view. If you manually enter a string in, it will result in a null string.
 
 **Url** - string (optional) - This field is the url that you want your ad to redirect to.
 
@@ -109,8 +108,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
-      "IsActive":true,
-      "ImageName":"longstring.jpg"
+      "IsActive":true
     }
     
     
