@@ -9,7 +9,7 @@ Welcome to the documentation for the Adzerk API.
 [[Advertiser Endpoints]]  
 [[Publisher Endpoints]]  
 [[Site Endpoints]]  
-[[Channel Endpoints]] 
+[[Channel Endpoints]]  
 [[Priority Endpoint]]   
 [[Campaign Endpoints]]  
 [[Flight Endpoints]]  
