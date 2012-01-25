@@ -55,7 +55,7 @@ Properties:
 
 **Url** - string (optional) - This field is the url that you want your ad to redirect to.
 
-**Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad.
+**Body** - string - This field is needed if your ad requires text. It's the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad. In the UI, it's referenced as "Text".
 
 **AdvertiserId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]].
 
