@@ -3,7 +3,7 @@
 ## List Creatives
 ***
 
-**GET http://api.adzerk.net/v1/advertiser/1234/creative**
+**GET http://api.adzerk.net/v1/advertiser/1234/creatives**
 
 Here is the result of that call in JSON:
 
