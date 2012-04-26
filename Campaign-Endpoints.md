@@ -93,6 +93,7 @@ The result will include the unique campaign ID that can be used to update or rem
 You should submit the properties below wrapped in a 'campaign' object. For example, the following could be used to update a campaign:
 
     "campaign":{
+      "Id":1234,
       "EndDate":"12/31/2011",
       "AdvertiserId":123,
       "Name":"Test",
@@ -120,7 +121,7 @@ See the properties in the Create section above.
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
-      "Id":1194,
+      "Id":1234,
       "Name":"Test",
       "StartDate":"\/Date(1293858000000-0500)\/",
       "EndDate":"\/Date(1325307600000-0500)\/",
@@ -143,7 +144,7 @@ No parameters are needed. As long as the URL has the campaign Id and it belongs 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
     {
-      "Id":1194,
+      "Id":1234,
       "Name":"Test",
       "StartDate":"\/Date(1293858000000-0500)\/",
       "EndDate":"\/Date(1325307600000-0500)\/",
