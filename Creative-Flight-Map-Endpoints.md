@@ -128,6 +128,10 @@ Properties:
 
 **Impressions** - integer - The number of impressions that you want this create to run at.
 
+**SiteId** - integer (optional) - The ID of a site in your network. This is for creative site targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual site. You can create it in the [[Site Endpoints]].
+
+**ZoneId** - integer (optional) - The ID of a zone in your network. This is for creative zone targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual zone.
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
