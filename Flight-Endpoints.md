@@ -136,9 +136,9 @@ A good way to understand frequency capping is to use the following sentence:
     
     Or Display this flight 3 times per 6 hours.
   
-**DayPartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
+**DatePartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
 
-**DayPartingEndTime** - string (optional) - An 8 character string that indicates when Day Parting should end. It should use the format of HH:MM:SS, or 21:00:00.
+**DatePartingEndTime** - string (optional) - An 8 character string that indicates when Day Parting should end. It should use the format of HH:MM:SS, or 21:00:00.
 
 **IsSunday** - boolean (optional) - If you choose to only show your flight on Sunday, this value should be true.
 
