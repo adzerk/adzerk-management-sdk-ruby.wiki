@@ -100,6 +100,61 @@ Properties:
 
 **IsActive** - boolean - Indicates that the flight is active.
 
+**GoalType** - integer (optional) - This is an enum value that indicates which goal you wish to use for this flight. Key follows:
+
+    1 = Impressions
+    2 = Percentage
+    3 = Click
+    4 = Even
+    5 = View Conversions
+    6 = Click Conversions
+    7 = Any Conversions
+    
+**RateType** - integer (optional) - This is an enum value that indicates which rate you wish to use for this flight. Key follows:
+
+    1 = Flat
+    2 = CPM
+    3 = CPC
+    4 = CPA View
+    5 = CPA Click
+    6 = CPA Both
+
+**IsFreqCap** - boolean (optional) - Indicates that frequency capping should be enabled. If false or null, then the values for FreqCap, FreqCapDuration, and FreqCapType are ignored.
+
+**FreqCap** - integer (optional) - The number of times that you would like the frequency cap to occur.
+
+**FreqCapDuration** - integer (optional) - How often the frequrecy cap should occur.
+
+**FreqCapType** - integer (optional) - This is an enum value to indicate which unit of time you would like frequency capping to occur. Key follows:
+
+    1 = Hour.
+    2 = Day.
+    
+A good way to understand frequency capping is to use the following sentence:
+
+    Display this flight {{FreqCap}} times per {{FreqCapDuration}} {{FreqCapType}}.
+    
+    Or Display this flight 3 times per 6 hours.
+  
+**DayPartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
+
+**DayPartingEndTime** - string (optional) - An 8 character string that indicates when Day Parting should end. It should use the format of HH:MM:SS, or 21:00:00.
+
+**IsSunday** - boolean (optional) - If you choose to only show your flight on Sunday, this value should be true.
+
+**IsMonday** - boolean (optional) - If you choose to only show your flight on Monday, this value should be true.
+
+**IsTuesday** - boolean (optional) - If you choose to only show your flight on Tuesday, this value should be true.
+
+**IsWednesday** - boolean (optional) - If you choose to only show your flight on Wednesday, this value should be true.
+
+**IsThursday** - boolean (optional) - If you choose to only show your flight on Thursday, this value should be true.
+
+**IsFriday** - boolean (optional) - If you choose to only show your flight on Friday, this value should be true.
+
+**IsSaturday** - boolean (optional) - If you choose to only show your flight on Saturday, this value should be true.
+  
+
 **GeoTargeting** - a List of GeoTargeting objects:
 
 -- The following identifiers can be accessed by using your API key in a get request to [http://http://api.adzerk.net/v1/countries](http://http://api.adzerk.net/v1/countries) or [http://http://api.adzerk.net/v1/regions/{regionCode}](http://http://api.adzerk.net/v1/regions/{regionCode}/)
