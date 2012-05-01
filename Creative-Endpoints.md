@@ -21,7 +21,7 @@ Here is the result of that call in JSON:
         "AdTypeId":2,
         "Alt":"Test",
         "IsActive":true,
-        "ScriptBody":"<html><html>",
+        "ScriptBody":"<html></html>",
         "IsHTMLJS":true,
         "ImageName":""
       }]
