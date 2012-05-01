@@ -21,7 +21,9 @@ Here is the result of that call in JSON:
         "AdTypeId":2,
         "Alt":"Test",
         "IsActive":true,
-        "ImageName":"longstring.jpg"
+        "ScriptBody":"<html><html>",
+        "IsHTMLJS":true,
+        "ImageName":""
       }]
     }
 
@@ -70,6 +72,10 @@ Properties:
 **IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
 
 **IsSync** - boolean - True or false value that should indicate whether the ad is served synchronously. Default is false.
+
+**IsHTMLJS** - boolean (optional) - True or false value that should indicate whether or not you want to override the image with an HTML or Javascript ad. If this value is true, the ScriptBody field should have a value.
+
+**ScriptBody** - string (optional) - If the IsHTMLJS field is provided and is true, then this field needs to be filled in with a HTML/Javascipt ad.
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
