@@ -33,7 +33,9 @@ Here is the result of that call in JSON:
           "AdTypeId":1,
           "Alt":"test",
           "IsActive":true,
-          "ImageName":"longstring.jpg"
+          "ImageName":"longstring.jpg",
+          "IsHTMLJS":true,
+          "ScriptBody":"<html></html>"
         },
         "DistributionType":0,
         "IsActive":true,
@@ -105,8 +107,6 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
 
 Properties:
-
-**AdFormatId** - integer (optional) - Set this to '1' if the creative is an html or javascript creative.
 
 **SizeOverride** - boolean - True or false value used to determine if the size needs to be overridden. Default is false.
 
