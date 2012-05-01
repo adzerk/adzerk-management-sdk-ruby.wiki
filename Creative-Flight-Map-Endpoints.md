@@ -13,7 +13,6 @@ Here is the result of that call in JSON:
       "TotalPages":1,
       "Items":[{
         "Id":12345,
-        "AdFormatId":0,
         "SizeOverride":false,
         "CampaignId":123,
         "MapId":123,
@@ -55,7 +54,6 @@ Here is the result of that call in JSON:
 You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
 
     "creative":{
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -87,7 +85,6 @@ You should post the properties below wrapped in a 'creative' object. For example
 Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
 
     "creative":{
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -136,7 +133,6 @@ The result will include the unique creative ID that can be used to update or rem
 
     {
       "Id":12345,
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -176,7 +172,6 @@ You should submit the properties below wrapped in a 'creative' object. For examp
 
     "creative":{
       "Id":12345,
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -209,7 +204,6 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
     "creative":{
       "Id":12345,
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -236,7 +230,6 @@ The result will include the unique creative ID that can be used to update or rem
 
     {
       "Id":12345,
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
@@ -278,7 +271,6 @@ The result will include the unique creative ID that can be used to update or rem
 
     {
       "Id":12345,
-      "AdFormatId":0,
       "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
