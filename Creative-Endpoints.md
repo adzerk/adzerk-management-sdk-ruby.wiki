@@ -12,7 +12,6 @@ Here is the result of that call in JSON:
       "Items":[{
         "AdvertiserId":123,
         "Body":"Test",
-        "SiteId":123,
         "Url":"http://test.com/",
         "Title":"Test",
         "IsSync":false,
@@ -39,7 +38,6 @@ You should post the properties below wrapped in a 'creative' object. For example
     "creative":{
       "AdvertiserId":123,
       "Body":"Test",
-      "SiteId":1234,
       "Url":"http://adzerk.com",
       "Title":"Test creative",
       "IsSync":false,
@@ -65,8 +63,6 @@ Properties:
 
 **AdTypeId** - integer - The price at which the Creative was purchased.
 
-**SiteId** - integer - The site id that can be obtained when using the [[Site Endpoints]].
-
 **Alt** - string - The text that's displayed when you hover over an ad.
 
 **IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
@@ -88,7 +84,6 @@ The result will include the unique creative ID that can be used to update or rem
       "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
-      "SiteId":1234,
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false
@@ -107,7 +102,6 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Id":123
       "AdvertiserId":123,
       "Body":"Test",
-      "SiteId":1234,
       "Url":"http://adzerk.com",
       "Title":"Test creative",
       "IsSync":false,
@@ -133,7 +127,6 @@ The result will include the unique creative ID that can be used to update or rem
       "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
-      "SiteId":1234,
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false
@@ -148,7 +141,7 @@ The result will include the unique creative ID that can be used to update or rem
 
 No parameters are needed. As long as the URL has the creative Id and it belongs to your network, you'll receive the creative object you requested.
 
-The result will include the unique creative ID that can be used to update or remove the site in the future. Here is a sample result:
+The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
       "Id":1234,
@@ -159,7 +152,6 @@ The result will include the unique creative ID that can be used to update or rem
       "AdvertiserId":123,
       "IsActive":true,
       "AdTypeId":1,
-      "SiteId":1234,
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false
