@@ -11,9 +11,9 @@ You can specify the criteria for the report using an object titled "payments".
 
 Properties:
 
-**StartDate** - Date (optional)- The start date for the report
+**StartDate** - Date (optional)- The start date for the report. By default, the start date is the first date of the current month.
 
-**EndDate** - Date (optional)- The end date for the report
+**EndDate** - Date (optional)- The end date for the report. By default, the end date is the current date.
 
 **SiteId** - Integer (optional) - If you want to target by site id, provide it using this parameter.
 
@@ -35,9 +35,9 @@ Here is a sample payment object that will generate a  report for the Site with a
 Here is the result of that report in JSON:
 
     {
-      "Name"=>"John Doe", 
-      "CompanyName"=>"Adzerk", 
-      "Impressions"=>"100000", 
-      "CTR"=>"1.00%", 
-      "Amount"=>"$1000.00"
+      "Name": "John Doe", 
+      "CompanyName": "Adzerk", 
+      "Impressions": "100000", 
+      "CTR": "1.00%", 
+      "Amount": "$1000.00"
     }
