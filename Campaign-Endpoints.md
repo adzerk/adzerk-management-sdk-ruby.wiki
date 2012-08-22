@@ -67,7 +67,7 @@ Properties:
 
 **Price** - float/decimal - The price at which the campaign was purchased.
 
-**Flights** - (optional) - array of flight objects - You can either pass in an array of flights or none at all. The properties for this object can be found in the [[Flight Endpoints]] documentation.
+**Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation.
 
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
