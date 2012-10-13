@@ -61,7 +61,7 @@ Properties:
 
 **IsActive** - boolean - True or false value that should indicate whether the Creative should be shown.
 
-**AdTypeId** - integer - The price at which the Creative was purchased.
+**AdTypeId** - integer - Refers to the size of the creative. These id's are specified in [[Ad Types]]
 
 **Alt** - string - The text that's displayed when you hover over an ad.
 
