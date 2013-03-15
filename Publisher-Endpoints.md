@@ -43,7 +43,6 @@ You should post the properties below wrapped in a 'publisher' object. For exampl
       "LastName":"Doe",
       "CompanyName":"Test",
       "Address":{
-        "Id":123,
         "Line1":"100 What St.",
         "Line2":"Apt. 123",
         "City":"Durham",
