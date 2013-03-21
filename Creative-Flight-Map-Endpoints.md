@@ -258,16 +258,14 @@ The result will include the unique creative ID that can be used to update or rem
       "Impressions":100000
     }
 
-## Get Creative
+## Get Flight-Creative Map
 ***
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345**
 
 **Parameters**
 
-No parameters are needed. As long as the URL has the creative Id and it belongs to your network, you'll receive the creative object you requested.
-
-The result will include the unique creative ID that can be used to update or remove the site in the future. Here is a sample result:
+No parameters are needed. The Flight-Creative Map Id is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  Here is a sample result:
 
     {
       "Id":12345,
@@ -285,7 +283,7 @@ The result will include the unique creative ID that can be used to update or rem
         "Url":"http://adzerk.com",
         "Title":"Test creative",
         "IsSync":false,
-        "Id":12345,
+        "Id":123456,
         "IsDeleted":false,
         "AdTypeId":1,
         "Alt":"test",
