@@ -5,7 +5,7 @@ You'll want to use these endpoints if you need to map a flight to a creative.
 ## List Creatives
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/creative**
+**GET http://api.adzerk.net/v1/flight/1234/creatives**
 
 Here is the result of that call in JSON:
 
