@@ -31,7 +31,8 @@ Here is the result of that call in JSON:
         "GeoTargeting":[{
           "CountryCode":"US",
           "Region":"NC",
-          "MetroCode":560
+          "MetroCode":560,
+          "IsExclude":false
         }]
       }]
     }
@@ -66,7 +67,8 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "GeoTargeting":[{
         "CountryCode":"US",
         "Region":"NC",
-        "MetroCode":560
+        "MetroCode":560,
+        "IsExclude":false
       }]
     }
 
@@ -155,7 +157,7 @@ A good way to understand frequency capping is to use the following sentence:
 **IsSaturday** - boolean (optional) - If you choose to only show your flight on Saturday, this value should be true.
   
 
-**GeoTargeting** - a List of GeoTargeting objects:
+**GeoTargeting** - a List of GeoTargeting objects, you can also use IsExclude to exclude locations:
 
 -- The following identifiers can be accessed by using your API key in a get request to [http://api.adzerk.net/v1/countries](http://api.adzerk.net/v1/countries) or [http://api.adzerk.net/v1/regions/{regionCode}](http://api.adzerk.net/v1/regions/{regionCode}/)
 
@@ -191,7 +193,8 @@ The result will include the unique flight ID that can be used to update or remov
       "GeoTargeting":[{
         "CountryCode":"US",
         "Region":"NC",
-        "MetroCode":560
+        "MetroCode":560,
+        "IsExclude":false
       }]
     }
 
@@ -226,7 +229,8 @@ You should submit the properties below wrapped in a 'flight' object. For example
       "GeoTargeting":[{
         "CountryCode":"US",
         "Region":"NC",
-        "MetroCode":560
+        "MetroCode":560,
+        "IsExclude":false
       }]
     }
 
@@ -258,7 +262,8 @@ The result will include the unique flight ID that can be used to update or remov
       "GeoTargeting":[{
         "CountryCode":"US",
         "Region":"NC",
-        "MetroCode":560
+        "MetroCode":560,
+        "IsExclude":false
       }]
     }
 
@@ -295,6 +300,7 @@ The result will include the unique flight ID that can be used to update or remov
       "GeoTargeting":[{
         "CountryCode":"US",
         "Region":"NC",
-        "MetroCode":560
+        "MetroCode":560,
+        "IsExclude":false
       }]
     }
