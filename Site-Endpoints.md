@@ -67,6 +67,7 @@ The result will include the unique site ID that can be used to update or remove 
 You should submit the properties below wrapped in a 'site' object. For example, the following could be used to update a site:
 
     "site":{
+      "Id":12345,
       "Url":"http://www.adzerk.com",
       "Title":"Test Site"
     }
@@ -78,7 +79,7 @@ See the properties in the Create section above.
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
     {
-      "Id":1234,
+      "Id":12345,
       "Title":"Test Site",
       "Url":"http://www.adzerk.com",
       "PublisherAccountId":123
