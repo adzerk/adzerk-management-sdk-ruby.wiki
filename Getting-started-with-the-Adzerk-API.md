@@ -6,6 +6,8 @@ The first step to using the Adzerk API is to generate an API Key. Navigate to th
 
 To authenticate with the Adzerk API the API Key must be passed as a header with the name "X-Adzerk-ApiKey" on every request. Your API Key is the same as a username/password so be sure to treat it the same way.
 
+You may also have to specify content-type header as "application/x-www-form-urlencoded" depending on what platform you're using.
+
 **All of your API requests need to use SSL to protect your key**
 
 The next step is to decide what action you want to perform - in this example let's get a report for the month of May.
