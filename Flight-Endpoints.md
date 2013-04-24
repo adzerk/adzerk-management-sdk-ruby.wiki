@@ -34,6 +34,11 @@ Here is the result of that call in JSON:
           "MetroCode":560,
           "IsExclude":false
         }]
+        "SiteZoneTargeting":[{
+          "SiteId":123
+          "ZoneId":321
+          "IsExclude":false
+        }]
       }]
     }
 
@@ -68,6 +73,11 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         "CountryCode":"US",
         "Region":"NC",
         "MetroCode":560,
+        "IsExclude":false
+      }]
+      "SiteZoneTargeting":[{
+        "SiteId":123
+        "ZoneId":321
         "IsExclude":false
       }]
     }
@@ -167,6 +177,14 @@ A good way to understand frequency capping is to use the following sentence:
 
 -- **MetroCode** - integer - The 3 digit number that denotes the metropolitan area you want to target
 
+**SiteZoneTargeting** - a List of SiteZoneTargeting objects
+
+-- **SiteId** - integer - id of the site being targeted
+
+-- **ZoneId** - integer - id of the zone being targeted
+
+-- **IsExclude** - boolean - whether or not the site is included or excluded
+
 
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
@@ -194,6 +212,11 @@ The result will include the unique flight ID that can be used to update or remov
         "CountryCode":"US",
         "Region":"NC",
         "MetroCode":560,
+        "IsExclude":false
+      }]
+      "SiteZoneTargeting":[{
+        "SiteId":123
+        "ZoneId":321
         "IsExclude":false
       }]
     }
@@ -232,6 +255,11 @@ You should submit the properties below wrapped in a 'flight' object. For example
         "MetroCode":560,
         "IsExclude":false
       }]
+      "SiteZoneTargeting":[{
+        "SiteId":123
+        "ZoneId":321
+        "IsExclude":false
+      }]
     }
 
 Properties:
@@ -263,6 +291,11 @@ The result will include the unique flight ID that can be used to update or remov
         "CountryCode":"US",
         "Region":"NC",
         "MetroCode":560,
+        "IsExclude":false
+      }]
+      "SiteZoneTargeting":[{
+        "SiteId":123
+        "ZoneId":321
         "IsExclude":false
       }]
     }
@@ -301,6 +334,11 @@ The result will include the unique flight ID that can be used to update or remov
         "CountryCode":"US",
         "Region":"NC",
         "MetroCode":560,
+        "IsExclude":false
+      }]
+      "SiteZoneTargeting":[{
+        "SiteId":123
+        "ZoneId":321
         "IsExclude":false
       }]
     }
