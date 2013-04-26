@@ -10,7 +10,7 @@ Welcome to the documentation for the Adzerk API.
 [[Publisher Endpoints]]  
 [[Site Endpoints]]  
 [[Zone Endpoints]]  
-[[Site and Zone Targeting Endpoints]]
+[[Site and Zone Targeting Endpoints]]  
 [[Channel Site Map Endpoints]]    
 [[Channel Endpoints]]  
 [[Priority Endpoint]]   
