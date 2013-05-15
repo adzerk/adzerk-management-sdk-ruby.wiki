@@ -15,24 +15,9 @@ Here is the result of that call in JSON:
       "TotalPages":1,
       "TotalItems":1,
       "Items":[{
-        "Id"=>1234, 
-        "StartDate"=>"/Date(1293858000000-0500)/", 
-        "EndDate"=>"/Date(1325307600000-0500)/", 
-        "Price"=>10.0, 
-        "OptionType"=>1, 
-        "Impressions"=>10000, 
-        "IsUnlimited"=>false, 
-        "IsNoDuplicates"=>false, 
-        "IsFullSpeed"=>false, 
-        "Keywords"=>"test", 
-        "Name"=>"Test flight", 
-        "CampaignId"=>1234, 
-        "PriorityId"=>123, 
-        "IsDeleted"=>false, 
-        "IsActive"=>true, 
-        "FreqCap"=>0, 
-        "FreqCapDuration"=>0, 
-        "FreqCapType"=>0
+        "Id":1234,
+        "Name":"Test Zone",
+        "SiteId":123
       }]
     }
 
