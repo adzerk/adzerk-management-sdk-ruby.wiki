@@ -26,6 +26,7 @@ Here is the result of that call in JSON:
         "IsFreqCap":false,
         "CampaignId":1234,
         "PriorityId":1234,
+        "DeliveryStatus":0,
         "IsDeleted":false,
         "IsActive":true,
         "GeoTargeting":[{
@@ -185,7 +186,14 @@ A good way to understand frequency capping is to use the following sentence:
 
 -- **IsExclude** - boolean - whether or not the site is included or excluded
 
+**DeliveryStatus** - integer - read-only - this value corresponds to the status of the flight:
 
+    0 = Pending
+    1 = Healthy
+    2 = BorderLine
+    3 = InDanger
+    4 = Finished
+    5 = Underdelivered
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
@@ -206,6 +214,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsFreqCap":false,
       "CampaignId":1234,
       "PriorityId":1234,
+      "DeliveryStatus":0,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -285,6 +294,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsFreqCap":false,
       "CampaignId":1234,
       "PriorityId":1234,
+      "DeliveryStatus":0,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
@@ -328,6 +338,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsFreqCap":false,
       "CampaignId":1234,
       "PriorityId":1234,
+      "DeliveryStatus":0,
       "IsDeleted":false,
       "IsActive":true,
       "GeoTargeting":[{
