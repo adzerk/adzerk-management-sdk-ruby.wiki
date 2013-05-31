@@ -14,7 +14,7 @@ The next step is to decide what action you want to perform - in this example let
 
 First we need to craft the URL:
 
-http://api.adzerk.net/v1/
+http://api.adzerk.net/
 
 All API requests should use the api.adzerk.net domain. (this can be CNAMEd if needed)
 
