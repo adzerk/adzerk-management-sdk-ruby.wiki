@@ -14,15 +14,13 @@ The next step is to decide what action you want to perform - in this example let
 
 First we need to craft the URL:
 
-http://api.adzerk.net/v1/23/
+http://api.adzerk.net/v1/
 
 All API requests should use the api.adzerk.net domain. (this can be CNAMEd if needed)
 
-Next we have the version of the API (v1) and then the ID of your network. You can get this ID from the URL of the management application. 
+Then the version of the API (v1) and the resource we want to access:
 
-Next we append the resource that we want to access to this URL:
-
-http://api.adzerk.net/v1/23/report
+http://api.adzerk.net/v1/report
 
 Using this resource we can create a new report by using POST to send in a criteria object. *Currently the API only support JSON, but XML will soon be supported as well.*
 
@@ -30,7 +28,7 @@ The name of the object should be "critiera" and the following is the JSON format
 
 `{'StartDate': '5/1/2011', 'EndDate': '5/30/2011', 'GroupBy': ['day']}`
 
-These are just some of the available settings for full details see the upcoming Reporting API documentation.
+These are just some of the available settings for full details see the Reporting API documentation.
 
 You can now execute the request and the results will be returned as a JSON object.
 
@@ -38,7 +36,7 @@ Here is a full example of using the API with RestSharp
 
     
     var client = new RestClient();
-    client.BaseUrl = "http://api.adzerk.net/v1/23/";
+    client.BaseUrl = "http://api.adzerk.net/v1/";
     client.AddDefaultHeader("X-Adzerk-ApiKey", "0223F375AE09CA4E55A82FFA241A23282485");
 
     var request = new RestRequest();
