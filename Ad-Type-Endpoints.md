@@ -1,0 +1,147 @@
+# Ad Type Endpoints
+
+## List Ad Types (Network)
+***
+
+**GET http://api.adzerk.net/v1/adtypes**
+
+This will list out all of the ad types available to your network.  Here is a sample result:
+
+    {
+      "page": 1,
+      "pageSize": 10,
+      "totalPages": 1,
+      "totalItems": 7,
+      "items": [
+        {
+          "Id": 1,
+          "Height": 90,
+          "Width": 120,
+          "Name": "Button 1 and Text"
+        },
+        {
+          "Id": 2,
+          "Height": 90,
+          "Width": 120,
+          "Name": "Button 1"
+        },
+        {
+          "Id": 3,
+          "Height": 60,
+          "Width": 468,
+          "Name": "Full Banner"
+        },
+        {
+          "Id": 4,
+          "Height": 90,
+          "Width": 728,
+          "Name": "Leaderboard"
+        },
+        {
+          "Id": 5,
+          "Height": 250,
+          "Width": 300,
+          "Name": "Medium Rectangle"
+        },
+        {
+          "Id": 6,
+          "Height": 600,
+          "Width": 160,
+          "Name": "Wide Skyscraper"
+        },
+        {
+          "Id": 7,
+          "Height": 600,
+          "Width": 120,
+          "Name": "Skyscraper"
+        }
+      ]
+    }
+
+## List Ad Types (Channel)
+***
+
+**GET http://api.adzerk.net/v1/channel/1234/adtypes**
+
+This will list out all of the ad types that are enabled for a specific channel.  The result will have the same format as the Network List:
+
+    {
+      "page": 1,
+      "pageSize": 10,
+      "totalPages": 1,
+      "totalItems": 3,
+      "items": [
+        {
+          "Id": 1,
+          "Height": 90,
+          "Width": 120,
+          "Name": "Button 1 and Text"
+        },
+        {
+          "Id": 2,
+          "Height": 90,
+          "Width": 120,
+          "Name": "Button 1"
+        },
+        {
+          "Id": 3,
+          "Height": 60,
+          "Width": 468,
+          "Name": "Full Banner"
+        }
+      ]
+    }
+
+## Create Ad Type (Network)
+***
+
+**POST http://api.adzerk.net/v1/adtypes**
+
+**Parameters**
+
+This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. For example, the following could be used to create a new ad type:
+
+    "adtype":{
+      "Width":"100",
+      "Height":"100"
+    }
+
+Properties:
+
+**Width** - integer - The width, in pixels, of the ad type
+
+**Height** - integer - The height, in pixels, of the ad type
+
+**Name** - string (read-only) - IAB ad types will have specific names such as Leaderboard or Skyscraper.  Any other/custom sized will default to _width_ x _height_
+
+Here is a sample result:
+
+    {
+      "Id":123
+      "Width":100,
+      "Height":100
+      "Name":"100 x 100"
+    }
+
+## Create Ad Type (Channel)
+***
+
+**POST http://api.adzerk.net/v1/channel/1234/adtype**
+
+The parameters are exactly the same as the Network Create.  This request will create the Ad Type at the Network level if necessary, and enable it for the channel specified.
+
+## Delete Ad Type (Network)
+***
+
+**GET http://api.adzerk.net/v1/adtypes/123/delete**
+
+**Parameters**
+This will remove an ad type from your network.  Any channels with the ad type enabled will no longer have it.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
+
+## Delete Ad Type (Channel)
+***
+
+**GET http://api.adzerk.net/v1/channel/1234/adtypes/123/delete**
+
+**Parameters**
+This will remove an ad type from the specified channel.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
