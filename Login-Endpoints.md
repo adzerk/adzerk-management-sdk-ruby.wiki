@@ -35,8 +35,7 @@ Properties:
 
 **Name** - string - Friendly name of the user used for display in the application.
 
-**Password** - string - a SHA1 hashed version of the password to use.
-_this will be changing to use a salt very soon_
+**Password** - string
 
 The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
 
