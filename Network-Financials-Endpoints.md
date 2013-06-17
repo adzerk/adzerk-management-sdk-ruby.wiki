@@ -26,7 +26,7 @@ Important note: If you want to retrieve all the payments for your network, you d
 
 Here is a sample payments object that will generate a  report for the Site with an id of 12:
 
-    'payments': {
+    payments={
       'StartDate': '1/1/2011', 
       'EndDate': '5/16/2011', 
       'SiteId': 12

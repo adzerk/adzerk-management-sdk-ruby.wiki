@@ -101,7 +101,7 @@ This will list out all of the ad types that are enabled for a specific channel. 
 
 This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. For example, the following could be used to create a new ad type:
 
-    "adtype":{
+    adtype={
       "Width":"100",
       "Height":"100"
     }

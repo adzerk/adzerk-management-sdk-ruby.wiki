@@ -26,7 +26,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'advertiser' object. For example, the following could be used to create a new advertiser:
 
-    "advertiser":{
+    advertiser={
       "Title":"Test advertiser",
       "IsDeleted":false,
       "IsActive":true
@@ -58,7 +58,7 @@ The result will include the unique advertiser ID that can be used to update or r
 
 You should submit the properties below wrapped in a 'advertiser' object. For example, the following could be used to update a advertiser:
 
-    "advertiser":{
+    advertiser={
       "Id":123,
       "Title":"Test advertiser",
       "IsDeleted":false,

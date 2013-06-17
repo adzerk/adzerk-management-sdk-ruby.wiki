@@ -38,7 +38,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'publisher' object. For example, the following could be used to create a new publisher:
 
-    "publisher":{  
+    publisher={  
       "FirstName":"John",  
       "LastName":"Doe",
       "CompanyName":"Test",

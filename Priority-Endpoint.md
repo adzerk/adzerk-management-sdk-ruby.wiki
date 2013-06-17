@@ -27,7 +27,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'priority' object. For example, the following could be used to create a new priority:
 
-    "priority":{
+    priority={
       "Name":"High Priority",
       "ChannelId":1234,
       "Weight":10
@@ -65,7 +65,7 @@ The result will include the unique flight ID that can be used to update or remov
 
 You should submit the properties below wrapped in a 'priority' object. For example, the following could be used to update a priority:
 
-    "priority":{
+    priority={
       "Id":12345
       "Name":"High Priority",
       "ChannelId":1234,

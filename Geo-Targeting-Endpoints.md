@@ -9,7 +9,7 @@
 
 You should post the properties below wrapped in a 'geotargeting' object. For example, the following could be used to create a new geotargeting:
 
-    "geotargeting":{
+    geotargeting={
       "CountryCode":"US",
       "Region":"NC",
       "MetroCode":560,
@@ -48,7 +48,7 @@ The result will include the unique geo-targeting ID that can be used to update o
 
 You should submit the properties below wrapped in a 'geotargeting' object. For example, the following could be used to update a geo-targeting:
 
-    "geotargeting":{
+    geotargeting={
       "CountryCode":"US",
       "Region":"NC",
       "MetroCode":560,

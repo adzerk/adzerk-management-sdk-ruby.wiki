@@ -30,7 +30,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'zone' object. For example, the following could be used to create a new zone:
 
-    "zone":{
+    zone={
       "Name":"Test zone",
       "SiteId":123
     }
@@ -61,7 +61,7 @@ The result will include the unique zone ID that can be used to update or remove 
 
 You should submit the properties below wrapped in a 'zone' object. Be sure to include the Id parameter. For example, the following could be used to update a zone:
 
-    "zone":{
+    zone={
       "Id":1234,
       "Name":"Test zone",
       "SiteId":123

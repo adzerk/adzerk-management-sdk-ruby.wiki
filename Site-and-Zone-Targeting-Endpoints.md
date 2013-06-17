@@ -9,7 +9,7 @@
 
 You should post the properties below wrapped in a 'sitezone' object. For example, the following could be used to create a new site/zone targeting:
 
-    "sitezone":{
+    sitezone={
       "SiteId":123,
       "ZoneId":321,
       "IsExclude":false
@@ -42,7 +42,7 @@ The result will include the unique site/zone targeting ID that can be used to up
 
 You should submit the properties below wrapped in a 'sitezone' object. For example, the following could be used to update a site/zone targeting:
 
-    "sitezone":{
+    sitezone={
       "SiteId":123,
       "ZoneId":321,
       "IsExclude":false

@@ -29,7 +29,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'channelSite' object. For example, the following could be used to create a new site:
 
-    "channelSite":{
+    channelSite={
       "SiteId":2345,
       "ChannelId":1234,
       "Priority":10
@@ -62,7 +62,7 @@ The result will include the unique site ID that can be used to update or remove 
 
 You should submit the properties below wrapped in a 'channelSite' object. For example, the following could be used to update a site:
 
-    "channelSite":{
+    channelSite={
       "SiteId":2345,
       "ChannelId":1234,
       "Priority":10

@@ -35,7 +35,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'site' object. For example, the following could be used to create a new site:
 
-    "site":{
+    site={
       "Url":"http://www.adzerk.com",
       "Title":"Test Site"
     }
@@ -66,7 +66,7 @@ The result will include the unique site ID that can be used to update or remove 
 
 You should submit the properties below wrapped in a 'site' object. For example, the following could be used to update a site:
 
-    "site":{
+    site={
       "Id":12345,
       "Url":"http://www.adzerk.com",
       "Title":"Test Site"

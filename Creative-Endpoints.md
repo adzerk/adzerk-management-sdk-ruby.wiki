@@ -35,7 +35,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
 
-    "creative":{
+    creative={
       "AdvertiserId":123,
       "Body":"Test",
       "Url":"http://adzerk.com",
@@ -98,7 +98,7 @@ The result will include the unique creative ID that can be used to update or rem
 
 You should submit the properties below wrapped in a 'creative' object. For example, the following could be used to update a creative:
 
-    "creative":{
+    creative={
       "Id":123
       "AdvertiserId":123,
       "Body":"Test",

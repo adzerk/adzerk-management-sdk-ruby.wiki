@@ -34,7 +34,6 @@ You can now execute the request and the results will be returned as a JSON objec
 
 Here is a full example of using the API with RestSharp
 
-    
     var client = new RestClient();
     client.BaseUrl = "http://api.adzerk.net/v1/";
     client.AddDefaultHeader("X-Adzerk-ApiKey", "0223F375AE09CA4E55A82FFA241A23282485");
@@ -44,4 +43,9 @@ Here is a full example of using the API with RestSharp
     request.Resource = "report";
     request.AddParameter("criteria", "{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day']}");
     RestResponse response = client.Execute(request);
-    
+
+Or, with curl
+
+    curl -X POST -H "X-Adzerk-ApiKey:0223F375AE09CA4E55A82FFA241A23282485" -H "Content-Type=application/x-www-form-urlencoded" -d 'criteria={"StartDate": "1/1/2011", "EndDate": "5/16/2011", "GroupBy": ["day"], "Parameters":[]}' http://api.adzerk.net/v1/report
+
+When calling the API directly, it is important to note that although the data is formatted as JSON, the request itself is of content-type "application/x-www-form-urlencoded". Thus we must take the serialized data and pass it as form encoded where the key is the type of the data (in this case, "criteria").

@@ -30,7 +30,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'channel' object. For example, the following could be used to create a new channel:
 
-    "channel":{
+    channel={
       "Title":"Test Channel",
       "Commission":0,
       "Engine":"CPM",
@@ -105,7 +105,7 @@ The result will include the unique channel ID that can be used to update or remo
 
 You should submit the properties below wrapped in a 'channel' object. For example, the following could be used to update a channel:
 
-    "channel":{
+    channel={
       "Id":1234,
       "Title":"Test Channel",
       "Commission":0,

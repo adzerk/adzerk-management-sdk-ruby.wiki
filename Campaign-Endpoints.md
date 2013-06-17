@@ -30,7 +30,7 @@ Here is the result of that call in JSON:
 
 You should post the properties below wrapped in a 'campaign' object. For example, the following could be used to create a new campaign:
 
-    "campaign":{
+    campaign={
       "EndDate":"12/31/2011",
       "AdvertiserId":123,
       "Name":"Test",
@@ -92,7 +92,7 @@ The result will include the unique campaign ID that can be used to update or rem
 
 You should submit the properties below wrapped in a 'campaign' object. For example, the following could be used to update a campaign:
 
-    "campaign":{
+    campaign={
       "Id":1234,
       "EndDate":"12/31/2011",
       "AdvertiserId":123,
