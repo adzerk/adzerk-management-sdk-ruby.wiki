@@ -170,7 +170,7 @@ A good way to understand frequency capping is to use the following sentence:
 
 **GeoTargeting** - a List of GeoTargeting objects, you can also use IsExclude to exclude locations:
 
--- The following identifiers can be accessed by using your API key in a get request to [http://api.adzerk.net/v1/countries](http://api.adzerk.net/v1/countries) or [http://api.adzerk.net/v1/regions/{regionCode}](http://api.adzerk.net/v1/regions/{regionCode}/)
+-- The following identifiers can be accessed by using your API key in a get request to [http://api.adzerk.net/v1/countries](http://api.adzerk.net/v1/countries) or [http://api.adzerk.net/v1/region/{regionCode}](http://api.adzerk.net/v1/regions/{regionCode}/)
 
 -- **CountryCode** - string - The 2-3 character string that denotes the country you want to target
 
