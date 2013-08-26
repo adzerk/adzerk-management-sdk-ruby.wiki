@@ -75,12 +75,18 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         "Region":"NC",
         "MetroCode":560,
         "IsExclude":false
-      }]
+      }],
       "SiteZoneTargeting":[{
         "SiteId":123
         "ZoneId":321
         "IsExclude":false
-      }]
+      }],
+      "ECPMOptimizePeriod":30,
+      "ECPMMultiplier":1.25,
+      "FloorECPM":0.15,
+      "CeilingECPM":0.35,
+      "DefaultECPM":0.28,
+      "ECPMBurnInImpressions":1000
     }
 
 Properties:
@@ -186,6 +192,18 @@ A good way to understand frequency capping is to use the following sentence:
 
 -- **IsExclude** - boolean - whether or not the site is included or excluded
 
+**ECPMOptimizePeriod** - Timeframe to optimize for (you can go back up to 90 days)
+
+**ECPMMultiplier** - The final eCPM will be multiplied by this amount.
+
+**FloorECPM** - Minimum eCPM that will be calculated.
+
+**CeilingECPM** - Maximum eCPM that will be calculated.
+
+**DefaultECPM** - This is the eCPM that will be used while the Flight is in burn-in mode.
+
+**ECPMBurnInImpressions** - The amount of impressions per creative to show before using the calculated eCPM over the default eCPM.
+
 **DeliveryStatus** - integer - read-only - this value corresponds to the status of the flight:
 
     0 = Pending
@@ -222,7 +240,7 @@ The result will include the unique flight ID that can be used to update or remov
         "Region":"NC",
         "MetroCode":560,
         "IsExclude":false
-      }]
+      }],
       "SiteZoneTargeting":[{
         "SiteId":123
         "ZoneId":321
@@ -263,12 +281,18 @@ You should submit the properties below wrapped in a 'flight' object. For example
         "Region":"NC",
         "MetroCode":560,
         "IsExclude":false
-      }]
+      }],
       "SiteZoneTargeting":[{
         "SiteId":123
         "ZoneId":321
         "IsExclude":false
-      }]
+      }],
+      "ECPMOptimizePeriod":30,
+      "ECPMMultiplier":1.25,
+      "FloorECPM":0.15,
+      "CeilingECPM":0.35,
+      "DefaultECPM":0.28,
+      "ECPMBurnInImpressions":1000
     }
 
 Properties:
