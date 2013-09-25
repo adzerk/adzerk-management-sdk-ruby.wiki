@@ -1,4 +1,3 @@
-
 # Channel Endpoints
 
 ## List Channels
@@ -151,3 +150,12 @@ The result will include the unique channel ID that can be used to update or remo
       "CPM":10.00,
       "AdTypes":[0,1,2,3,4]
     }
+
+## Delete Channel
+***
+
+**GET http://api.adzerk.net/v1/channel/12345/delete**
+
+**Parameters**
+
+No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive a "Successfully deleted" message.
