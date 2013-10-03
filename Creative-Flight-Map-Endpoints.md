@@ -36,7 +36,7 @@ Here is the result of that call in JSON:
           "IsHTMLJS":true,
           "ScriptBody":"<html></html>"
         },
-        "DistributionType":0,
+        "DistributionType":1,
         "IsActive":true,
         "ZoneId":0,
         "FlightId":1234,
@@ -75,7 +75,7 @@ You should post the properties below wrapped in a 'creative' object. For example
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -95,7 +95,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "Creative":{
         "Id":12345
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -124,6 +124,8 @@ Properties:
 **FlightId** - integer - The id found using the [[Flight Endpoints]].
 
 **Impressions** - integer - The number of impressions that you want this create to run at.
+
+**DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
 
 **SiteId** - integer (optional) - The ID of a site in your network. This is for creative site targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual site. You can create it in the [[Site Endpoints]].
 
@@ -154,7 +156,7 @@ The result will include the unique creative ID that can be used to update or rem
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -193,7 +195,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -214,7 +216,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "Creative":{
         "Id":12345
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -251,7 +253,7 @@ The result will include the unique creative ID that can be used to update or rem
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
@@ -290,7 +292,7 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
-      "DistributionType":0,
+      "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
