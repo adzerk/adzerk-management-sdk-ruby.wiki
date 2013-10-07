@@ -99,7 +99,7 @@ Properties:
 
 **Price** - float/decimal - The price for the flight.
 
-**OptionType** - integer - The type of flight. "1" is for CPM, and "2" indicates a Remainder campaign.
+**OptionType (deprecated)** - integer (optional) - This value should and will always be 1.  Any values passed in for this will be ignored and set to 1.
 
 **Impressions** - integer - The number of impressions for this flight.
 
