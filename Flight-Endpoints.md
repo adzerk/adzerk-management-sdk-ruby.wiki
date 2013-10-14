@@ -43,6 +43,13 @@ Here is the result of that call in JSON:
       }]
     }
 
+## List Flights for a Campaign Id
+***
+
+**GET http://api.adzerk.net/v1/campaign/1234/flight**
+
+This call lists all flights for a particular campaign.  The result will include flight-creative maps and creatives.
+
 ## Create Flight
 ***
 
