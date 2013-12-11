@@ -87,6 +87,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         "ZoneId":321
         "IsExclude":false
       }],
+      "IsECPMOptimized":true,
       "ECPMOptimizePeriod":30,
       "ECPMMultiplier":1.25,
       "FloorECPM":0.15,
@@ -197,6 +198,8 @@ A good way to understand frequency capping is to use the following sentence:
 -- **ZoneId** - integer - id of the zone being targeted
 
 -- **IsExclude** - boolean - whether or not the site is included or excluded
+
+**IsECPMOptimized** - boolean - whether ECPM Optimization is enabled for the flight.
 
 **ECPMOptimizePeriod** - Timeframe to optimize for (you can go back up to 90 days)
 
