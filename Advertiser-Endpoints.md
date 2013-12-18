@@ -106,7 +106,7 @@ The result will include the unique advertiser ID that can be used to update or r
 
 You'll need to pass in a single JSON object with a key of "advertiserName". The value should be the term you want to search for. An example is provided below:
 
-    "advertiserName":"Test Advertiser"
+    "advertiserName=Test Advertiser"
 
 Here is the result of that call in JSON:
 
