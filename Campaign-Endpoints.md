@@ -154,3 +154,43 @@ The result will include the unique site ID that can be used to update or remove 
       "Flights":[],
       "IsDeleted":false
     }
+
+## Search Campaigns
+***
+
+**POST http://api.adzerk.net/v1/campaign/search**
+
+**Parameters**
+
+You'll need to pass in a single named parameter with a key of "campaignName". The value should be the encoded version of the term you want to search for. An example is provided below:
+
+    "campaignName=Test%20Campaign"
+
+The result will be a JSON list of all campaigns for which the value of campaignName is contained in the name property (aka wildcard search). An example is show below:
+
+    {"PageNumber":1,
+    "PageSize":10,
+    "TotalPages":1,
+    "TotalItems":2,
+    "Items":[{
+   	    "Id":123,
+	    "Name":"Test Campaign",
+	    "StartDate":"\/Date(1293858000000-0500)\/",
+  	    "EndDate":"\/Date(1325307600000-0500)\/",
+	    "IsActive":true,
+	    "Price":10.00,
+	    "AdvertiserId":1234,
+	    "Flights":null,
+	    "IsDeleted":false},
+
+	    {"Id":1234,
+	    "Name":"Test Campaign Two",
+	    "StartDate":"\/Date(1293858000000-0500)\/",
+  	    "EndDate":"\/Date(1325307600000-0500)\/",
+	    "IsActive":true,
+	    "Price":10.00,
+	    "AdvertiserId":12345,
+	    "Flights":null,
+	    "IsDeleted":false
+	    }]
+    }
