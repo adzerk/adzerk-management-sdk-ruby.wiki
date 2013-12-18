@@ -25,6 +25,8 @@ Properties:
 
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a report. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
+(_Note_: flightId will be returned as OptionId in the report.)
+
 Here is a sample criteria object that will generate a daily report for the Advertiser with an id of 12 grouped by campaign:
 
 `criteria={'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
