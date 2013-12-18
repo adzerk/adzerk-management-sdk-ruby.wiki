@@ -15,7 +15,7 @@ Properties:
 
 **EndDate** - Date - The end date for the report
 
-**GroupBy** - List of strings - The values to group the report on. The possible values here are day, week, month, advertiserId, campaignId, flightId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
+**GroupBy** - List of strings - The values to group the report on. The possible values here are day, week, month, brandId, campaignId, optionId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
 
 **Top30Countries** - Boolean - If set to true only returns data from the top 30 countries as calculated by total network traffic.
 
