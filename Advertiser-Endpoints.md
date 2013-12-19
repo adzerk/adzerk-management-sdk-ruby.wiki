@@ -8,7 +8,7 @@
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":1,
+      "totalPages":1,
       "Items":[{
         "Title":"Test advertiser",
         "Id":123,
@@ -111,7 +111,7 @@ You'll need to pass in a single JSON object with a key of "advertiserName". The 
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":1,
+      "totalPages":1,
       "Items":[{
         "Title":"Test advertiser",
         "Id":123,
