@@ -145,11 +145,21 @@ Properties:
     5 = CPA Click
     6 = CPA Both
 
+**CapType** - integer (optional) - This is an enum vaue that indicates which cap type will be used for this flight. Key:
+
+    1 = Impressions
+    2 = Clicks
+    3 = Conversions
+
+**DailyCapAmount** - integer (optional) - The maximum number of events of type CapType that can happen per day.
+
+**LifetimeCapAmount** - integer (optional) - The maximum number of events of type CapType that can happen over the course of the flight.
+
 **IsFreqCap** - boolean (optional) - Indicates that frequency capping should be enabled. If false or null, then the values for FreqCap, FreqCapDuration, and FreqCapType are ignored.
 
 **FreqCap** - integer (optional) - The number of times that you would like the frequency cap to occur.
 
-**FreqCapDuration** - integer (optional) - How often the frequrecy cap should occur.
+**FreqCapDuration** - integer (optional) - How often the frequency cap should occur.
 
 **FreqCapType** - integer (optional) - This is an enum value to indicate which unit of time you would like frequency capping to occur. Key follows:
 
@@ -300,7 +310,10 @@ You should submit the properties below wrapped in a 'flight' object. For example
       "FloorECPM":0.15,
       "CeilingECPM":0.35,
       "DefaultECPM":0.28,
-      "ECPMBurnInImpressions":1000
+      "ECPMBurnInImpressions":1000,
+      "CapType":2,
+      "DailyCapAmount":500,
+      "LifetimeCapAmount":30000
     }
 
 Properties:
