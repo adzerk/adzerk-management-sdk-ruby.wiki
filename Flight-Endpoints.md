@@ -131,9 +131,6 @@ Properties:
     1 = Impressions
     2 = Percentage
     3 = Click
-    4 = Even
-    5 = View Conversions
-    6 = Click Conversions
     7 = Any Conversions
     
 **RateType** - integer (optional) - This is an enum value that indicates which rate you wish to use for this flight. Key follows:
@@ -145,7 +142,7 @@ Properties:
     5 = CPA Click
     6 = CPA Both
 
-**CapType** - integer (optional) - This is an enum vaue that indicates which cap type will be used for this flight. Key:
+**CapType** - integer (optional) - This is an enum value that indicates which cap type will be used for this flight. Key:
 
     1 = Impressions
     2 = Clicks
