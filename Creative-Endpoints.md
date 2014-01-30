@@ -23,6 +23,7 @@ Here is the result of that call in JSON:
         "ScriptBody":"<html></html>",
         "IsHTMLJS":true,
         "ImageName":""
+        "Metadata":"a string"
       }]
     }
 
@@ -44,7 +45,8 @@ You should post the properties below wrapped in a 'creative' object. For example
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
-      "IsActive":true
+      "IsActive":true,
+      "Metadata":"any string"
     }
 
 Properties:
@@ -73,6 +75,8 @@ Properties:
 
 **ScriptBody** - string (optional) - If the IsHTMLJS field is provided and is true, then this field needs to be filled in with a HTML/Javascipt ad.
 
+**Metadata** - string (optional) - Add custom metadata to your creative.
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
@@ -86,7 +90,8 @@ The result will include the unique creative ID that can be used to update or rem
       "AdTypeId":1,
       "Alt":"test",
       "IsDeleted":false,
-      "IsSync":false
+      "IsSync":false,
+      "Metadata":"any string"
     }
 
 ## Update Creative
@@ -108,7 +113,8 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
-      "IsActive":true
+      "IsActive":true,
+      "Metadata":"any string"
     }
     
     
@@ -130,6 +136,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false
+      "Metadata":"any string"
     }
 
 ## Get Creative
@@ -154,5 +161,6 @@ The result will include the unique creative ID that can be used to update or rem
       "AdTypeId":1,
       "Alt":"test",
       "IsDeleted":false,
-      "IsSync":false
+      "IsSync":false,
+      "Metadata":"any string"
     }
