@@ -18,6 +18,7 @@ Welcome to the documentation for the Adzerk API.
 [[Priority Endpoint]]   
 [[Campaign Endpoints]]  
 [[Flight Endpoints]]  
+[[Flight Category Endpoints]]  
 [[Creative Endpoints]]  
 [[Creative Flight Map Endpoints]]  
 [[Upload a Creative Image]]  
