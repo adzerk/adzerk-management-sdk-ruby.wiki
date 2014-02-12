@@ -71,7 +71,7 @@ Properties:
 
 **Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation.
 
-**SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.
+**SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
 
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
