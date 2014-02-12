@@ -17,7 +17,8 @@ Here is the result of that call in JSON:
         "IsDeleted":false,
         "StartDate":"/Date(1282881600000-0400)/",
         "Price":0,
-        "IsActive":true
+        "IsActive":true,
+        "SalespersonId":1234
       }]
     }
 
@@ -48,7 +49,8 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "IsDeleted":false,
       "StartDate":"1/1/2011",
       "Price":"10.00",
-      "IsActive":false
+      "IsActive":false,
+      "SalespersonId":1234
     }
 
 Properties:
@@ -69,6 +71,8 @@ Properties:
 
 **Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation.
 
+**SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.
+
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
@@ -80,7 +84,8 @@ The result will include the unique campaign ID that can be used to update or rem
       "Price":10.00,
       "AdvertiserId":123,
       "Flights":[],
-      "IsDeleted":false
+      "IsDeleted":false,
+      "SalespersonId":1234
     }
 
 ## Update Campaign
@@ -111,7 +116,8 @@ You should submit the properties below wrapped in a 'campaign' object. For examp
       "IsDeleted":false,
       "StartDate":"1/1/2011",
       "Price":"10.00",
-      "IsActive":false
+      "IsActive":false,
+      "SalespersonId":1234
     }
 
 Properties:
@@ -129,7 +135,8 @@ The result will include the unique campaign ID that can be used to update or rem
       "Price":10.00,
       "AdvertiserId":123,
       "Flights":[],
-      "IsDeleted":false
+      "IsDeleted":false,
+      "SalespersonId":1234
     }
 
 ## Get Campaign
@@ -152,7 +159,8 @@ The result will include the unique site ID that can be used to update or remove 
       "Price":10.00,
       "AdvertiserId":123,
       "Flights":[],
-      "IsDeleted":false
+      "IsDeleted":false,
+      "SalespersonId":1234
     }
 
 ## Search Campaigns
@@ -181,7 +189,8 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 	    "Price":10.00,
 	    "AdvertiserId":1234,
 	    "Flights":null,
-	    "IsDeleted":false},
+	    "IsDeleted":false,
+            "SalespersonId":1234},
 
 	    {"Id":1234,
 	    "Name":"Test Campaign Two",
@@ -191,6 +200,7 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 	    "Price":10.00,
 	    "AdvertiserId":12345,
 	    "Flights":null,
-	    "IsDeleted":false
+	    "IsDeleted":false,
+            "SalespersonId":1234
 	    }]
     }
