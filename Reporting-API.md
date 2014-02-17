@@ -40,6 +40,8 @@ Returns an object with a single property, Id, which represents the GUID of the q
         "Id": "a87ece06-28cd-4267-9314-e830af7eaa12"
     }
 
+Note: Report ids will only persist for 30 days from creation.
+
 ## Poll for the result of a queued report
 ***
 
