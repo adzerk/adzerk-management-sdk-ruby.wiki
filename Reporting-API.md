@@ -1,9 +1,9 @@
 # Reporting Endpoints
 
-## Create a report
+## Create a queued report
 ***
 
-**POST http://api.adzerk.net/v1/report**
+**POST http://api.adzerk.net/v1/report/queue**
 
 ###Parameters
 
@@ -27,12 +27,42 @@ Properties:
 
 (_Note_: flightId will be returned as OptionId in the report.)
 
-### Example
+#### Example Parameters
 Here is a sample criteria object that will generate a daily report for the Advertiser with an id of 12 grouped by campaign:
 
 `criteria={'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
 
+
 ### Result
+Returns an object with a single property, Id, which represents the GUID of the queued report.
+
+    {
+        "Id": "a87ece06-28cd-4267-9314-e830af7eaa12"
+    }
+
+## Poll for the result of a queued report
+***
+
+**GET http://api.adzerk.net/v1/report/queue/{id}**
+
+### Parameters
+Takes a single parameter in the URL, the GUID of a queued report.
+
+### Result
+Returns an object with the following properties:
+
+**Id** - string - the GUID supplied in the request
+
+**Status** - int - an enum representing the status of the queued report, with the following values:
+    1 = In progress,
+    2 = Complete,
+    3 = Error
+
+**Message** - string - if Status is Error, this will contain the error message, null otherwise.
+
+**Result** - Report object - if Status is Complete, this will contain the requested report, null otherwise. An example of the Report object is above.
+
+### Example Report Result
 
     {
       "StartDate":"\/Date(1234567800000+0000)\/",
@@ -77,40 +107,3 @@ Here is a sample criteria object that will generate a daily report for the Adver
       "TotalClicks":1234,
       "TotalCTR":0.1234567
     }
-
-## Create a queued report
-***
-
-**POST http://api.adzerk.net/v1/report/queue**
-
-### Parameters
-The parameters are the same as for creating a report above, only the endpoint is different.
-
-### Result
-Returns an object with a single property, Id, which represents the GUID of the queued report.
-
-    {
-        "Id": "a87ece06-28cd-4267-9314-e830af7eaa12"
-    }
-
-## Poll for the result of a queued report
-***
-
-**GET http://api.adzerk.net/v1/report/queue/{id}**
-
-### Parameters
-Takes a single parameter in the URL, the GUID of a queued report.
-
-### Result
-Returns an object with the following properties:
-
-**Id** - string - the GUID supplied in the request
-
-**Status** - int - an enum representing the status of the queued report, with the following values:
-    1 = In progress,
-    2 = Complete,
-    3 = Error
-
-**Message** - string - if Status is Error, this will contain the error message, null otherwise.
-
-**Result** - Report object - if Status is Complete, this will contain the requested report, null otherwise. An example of the Report object is above.
