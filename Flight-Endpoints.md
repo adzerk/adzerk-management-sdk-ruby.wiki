@@ -108,7 +108,9 @@ Properties:
 
 **OptionType (deprecated)** - integer (optional) - This value should and will always be 1.  Any values passed in for this will be ignored and set to 1.
 
-**Impressions** - integer - The number of impressions for this flight.
+**Impressions** - integer - The number of impressions/clicks/conversions for this flight.
+
+**Percent** - integer - The percentage goal for this flight. 
 
 **IsUnlimited** - boolean - Indicates that the flight needs no impressions. This overrides the Impressions property.
 
