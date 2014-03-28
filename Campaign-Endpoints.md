@@ -38,6 +38,7 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "Flights":[{
         "EndDate":"12/31/2011",
         "ChannelId":1234,
+        "PriorityId":1234,
         "Keywords":"test, test2",
         "Name":"Test Flight",
         "IsDeleted":false,
