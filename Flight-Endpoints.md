@@ -34,7 +34,7 @@ Here is the result of that call in JSON:
           "Region":"NC",
           "MetroCode":560,
           "IsExclude":false
-        }]
+        }],
         "SiteZoneTargeting":[{
           "SiteId":123
           "ZoneId":321
@@ -87,6 +87,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         "ZoneId":321
         "IsExclude":false
       }],
+      "CustomTargeting":"Age > 10",
       "IsECPMOptimized":true,
       "ECPMOptimizePeriod":30,
       "ECPMMultiplier":1.25,
@@ -205,6 +206,8 @@ A good way to understand frequency capping is to use the following sentence:
 -- **ZoneId** - integer - id of the zone being targeted
 
 -- **IsExclude** - boolean - whether or not the site is included or excluded
+
+**CustomTargeting** - string - Zerkel query string used to target ads in this flight
 
 **IsECPMOptimized** - boolean - whether ECPM Optimization is enabled for the flight.
 
