@@ -113,7 +113,7 @@ Properties:
 
 **IsUnlimited** - boolean - Indicates that the flight needs no impressions. This overrides the Impressions property.
 
-**IsFullSpeed** - boolean - Indicates that the flight runs at full speed. It will serve out as fast as possible.
+**IsFullSpeed** - _deprecated_ - boolean - Please use a Percent Goal flight with your desired CapType and LifetimeCapAmount.  Any flight submitted with IsFullSpeed set to true will be converted.
 
 **Keywords** - string - Keywords used for targeting.
 
