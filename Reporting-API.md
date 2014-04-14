@@ -66,7 +66,7 @@ Returns an object with the following properties:
 
 ### Example Report Result
 
-"Id":"b0e0v47-be95-4f4e-8d01-090xx55gg44",
+`"Id":"b0e0v47-be95-4f4e-8d01-090xx55gg44",
    "Status":2,
    "Result":{
       "StartDate":"2014-03-01T00:00:00",
@@ -153,4 +153,4 @@ Returns an object with the following properties:
             },
             "eCPM":10.000000000000000000000000000
          }
-         ]
+         ]`
