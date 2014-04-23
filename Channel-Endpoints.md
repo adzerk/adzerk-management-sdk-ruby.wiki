@@ -159,3 +159,34 @@ The result will include the unique channel ID that can be used to update or remo
 **Parameters**
 
 No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive a "Successfully deleted" message.
+
+## Get Channel Priorities
+***
+
+**GET http://api.adzerk.net/v1/channel/12345/priorities**
+
+**Parameters**
+
+No parameters, aside from the channel id in the url.
+
+**Sample Result**
+
+
+```
+[
+  {
+    "Id": 321,
+    "Name": "High Priority",
+    "ChannelId": 12345,
+    "Weight": 1,
+    "IsDeleted": false
+  },
+  {
+    "Id": 322,
+    "Name": "Low Priority",
+    "ChannelId": 12345,
+    "Weight": 10,
+    "IsDeleted": false
+  }
+]
+```
