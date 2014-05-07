@@ -298,3 +298,24 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
       "FlightId":1234,
       "Impressions":100000
     }
+
+## Get Flight-Creative Map
+***
+
+**GET http://api.adzerk.net/v1/flight/1234/creative/12345/trackingPixel**
+
+**Parameters**
+
+No parameters are needed. The Flight id and Flight Creative Map id are required in the url.
+
+**Result**
+
+Returns an object containing the Flight Creative Map id, the static click url, and the impression pixel url.
+
+```
+{   
+  "Id":12345,
+  "StaticClickUrl":"http://engine.adzerk.net/r?e=eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwidXIiOiJlbmNvc2lhLmNvbSIsInJlIjoxfQ&s=YMA6pTLxVb1s4fTtUCdkQQIGyMQ", "ImpressionPixelUrl":"http://engine.adzerk.net/p/eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwicmUiOjF9/i.gif"
+}
+```
+
