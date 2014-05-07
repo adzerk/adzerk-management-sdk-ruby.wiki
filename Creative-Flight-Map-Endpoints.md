@@ -299,7 +299,7 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
       "Impressions":100000
     }
 
-## Get Flight-Creative Map
+## Get Ad Tracking Pixel
 ***
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345/trackingPixel**
