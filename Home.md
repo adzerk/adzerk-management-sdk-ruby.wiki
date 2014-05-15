@@ -1,6 +1,7 @@
 Welcome to the documentation for the Adzerk API.
 
-[[Getting started with the Adzerk API]]
+[[Getting started with the Adzerk API]]  
+[[Changelog]]
 
 ## API Endpoints
 
