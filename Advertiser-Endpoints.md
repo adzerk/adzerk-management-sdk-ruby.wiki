@@ -100,7 +100,7 @@ The result will include the unique advertiser ID that can be used to update or r
 ## Search Advertiser
 ***
 
-**GET http://api.adzerk.net/v1/advertiser/search**
+**POST http://api.adzerk.net/v1/advertiser/search**
 
 **Parameters**
 
