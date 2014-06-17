@@ -299,6 +299,15 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
       "Impressions":100000
     }
 
+## Delete Flight-Creative Map
+***
+
+**GET http://api.adzerk.net/v1/flight/1234/creative/12345/delete**
+
+**Parameters**
+
+No parameters are needed. As long as the URL has the Category Id and it belongs to your network, you'll receive a "Successfully Deleted" message.
+
 ## Get Ad Tracking Pixel
 ***
 
