@@ -126,3 +126,11 @@ Here is a sample result:
     {
       "ChannelIds":[1234, 3456]
     }
+
+## Delete Channel Site Map
+***
+
+**GET http://api.adzerk.net/v1/channel/1234/site/123/delete**
+
+**Parameters**
+No parameters are needed. You'll receive either a "Successfully Deleted" message or an error message.
