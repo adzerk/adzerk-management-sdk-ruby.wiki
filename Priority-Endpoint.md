@@ -14,7 +14,8 @@ Here is the result of that call in JSON:
         "Name":"High Priority",
         "ChannelId":1234,
         "Weight":10
-        "IsDeleted":false
+        "IsDeleted":false,
+        "SelectionAlgorithm": 0
       }]
     }
 
@@ -30,8 +31,9 @@ You should post the properties below wrapped in a 'priority' object. For example
     priority={
       "Name":"High Priority",
       "ChannelId":1234,
-      "Weight":10
-      "IsDeleted":false
+      "Weight":10,
+      "IsDeleted":false,
+      "SelectionAlgorithm": 0
     }
 
 Properties:
@@ -44,6 +46,14 @@ Properties:
 
 **IsDeleted** - boolean - Indicates that the priority is deleted.
 
+**SelectionAlgorithm** - integer - default 0 - Choose which selector the ad engines use to select an ad from this priority.  **Note**: This may only be set on creation, this field cannot be updated.
+
+Check out our [Knowledge Base](http://help.adzerk.com/) for more on the selection process.
+
+    0 Lottery
+    1 Auction
+    2 Adchain Ordered
+    3 Adchain Optimized
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
@@ -51,8 +61,9 @@ The result will include the unique flight ID that can be used to update or remov
       "Id":1234,
       "Name":"High Priority",
       "ChannelId":1234,
-      "Weight":10
-      "IsDeleted":false
+      "Weight":10,
+      "IsDeleted":false,
+      "SelectionAlgorithm": 0
     }
 
 
@@ -69,11 +80,13 @@ You should submit the properties below wrapped in a 'priority' object. For examp
       "Id":12345
       "Name":"High Priority",
       "ChannelId":1234,
-      "Weight":10
+      "Weight":10,
       "IsDeleted":false
     }
 
 Properties:
+
+**Note**: SelectionAlgorithm cannot be updated after the priority is created
 
 See the properties in the Create section above.
 
@@ -83,8 +96,9 @@ The result will include the unique priority ID that can be used to update or rem
       "Id":1234,
       "Name":"High Priority",
       "ChannelId":1234,
-      "Weight":10
-      "IsDeleted":false
+      "Weight":10,
+      "IsDeleted":false,
+      "SelectionAlgorithm": 0
     }
 
 
@@ -103,6 +117,17 @@ The result will include the unique priority ID that can be used to update or rem
       "Id":1234,
       "Name":"High Priority",
       "ChannelId":1234,
-      "Weight":10
-      "IsDeleted":false
+      "Weight":10,
+      "IsDeleted":false,
+      "SelectionAlgorithm": 0
     }
+
+## Delete Priority
+***
+
+**GET http://api.adzerk.net/v1/priority/12345/delete**
+
+**Parameters**
+This will remove an ad type from the specified channel.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
+
+**Note**: Deleting a priority will cause all ads in the priority to stop serving.
