@@ -125,7 +125,7 @@ Properties:
 
 **IsActive** - boolean - Indicates that the flight is active.
 
-**GoalType** - integer (optional) - This is an enum value that indicates which goal you wish to use for this flight. Key follows:
+**GoalType** - integer - This is an enum value that indicates which goal you wish to use for this flight. Key follows:
 
     1 = Impressions
     2 = Percentage
