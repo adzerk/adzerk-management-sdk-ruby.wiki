@@ -167,6 +167,8 @@ A good way to understand frequency capping is to use the following sentence:
     Display this flight {{FreqCap}} times per {{FreqCapDuration}} {{FreqCapType}}.
     
     Or Display this flight 3 times per 6 hours.
+
+**IsCompanion** - boolean (optional) - True to enable companion ads for this flight.
   
 **DatePartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
 
