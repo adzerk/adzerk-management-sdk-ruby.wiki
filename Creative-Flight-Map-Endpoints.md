@@ -36,6 +36,7 @@ Here is the result of that call in JSON:
           "IsHTMLJS":true,
           "ScriptBody":"<html></html>"
         },
+        "CustomTargeting": "$keywords contains \"lorelai\"",
         "DistributionType":1,
         "IsActive":true,
         "ZoneId":0,
@@ -75,6 +76,7 @@ You should post the properties below wrapped in a 'creative' object. For example
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
+      "CustomTargeting":"$keywords contains \"rory\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
@@ -95,13 +97,13 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "Creative":{
         "Id":12345
       },
+      "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
       "Impressions":100000
     }
-
 
 Properties:
 
@@ -128,6 +130,8 @@ Properties:
 **DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
 
 **SiteId** - integer (optional) - The ID of a site in your network. This is for creative site targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual site. You can create it in the [[Site Endpoints]].
+
+**CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](http://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
 
 **ZoneId** - integer (optional) - The ID of a zone in your network. This is for creative zone targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual zone. You can create it in the [[Zone Endpoints]].
 
@@ -156,6 +160,7 @@ The result will include the unique creative ID that can be used to update or rem
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
+      "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
@@ -195,6 +200,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
+      "CustomTargeting":"$keywords contains \"max\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
@@ -216,6 +222,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "Creative":{
         "Id":12345
       },
+      "CustomTargeting":"$keywords contains \"luke\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
@@ -253,6 +260,7 @@ The result will include the unique creative ID that can be used to update or rem
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
+      "CustomTargeting":"$keywords contains \"luke\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
@@ -292,6 +300,7 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
         "IsActive":true,
         "ImageName":"longstring.jpg"
       },
+      "CustomTargeting":"$keywords contains \"sookie\"",
       "DistributionType":1,
       "IsActive":true,
       "ZoneId":0,
