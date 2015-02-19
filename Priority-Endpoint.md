@@ -13,7 +13,7 @@ Here is the result of that call in JSON:
         "Id":1234,
         "Name":"High Priority",
         "ChannelId":1234,
-        "Weight":10
+        "Weight":10,
         "IsDeleted":false,
         "SelectionAlgorithm": 0
       }]
