@@ -1,7 +1,5 @@
 In this article we are going to cover how to get started with the Adzerk API.
 
-**The Adzerk API is currently in beta and could change at any time**
-
 The first step to using the Adzerk API is to generate an API Key. Navigate to the Settings section of your Adzerk account and choose the API Keys tab. Click *Add a new API Key' and then copy the generated key to use in your code. 
 
 To authenticate with the Adzerk API the API Key must be passed as a header with the name "X-Adzerk-ApiKey" on every request. Your API Key is the same as a username/password so be sure to treat it the same way.
