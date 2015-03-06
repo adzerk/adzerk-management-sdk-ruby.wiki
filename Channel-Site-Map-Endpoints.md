@@ -41,7 +41,7 @@ Properties:
 
 **ChannelId** - integer - The identification number for the [[Channel Endpoints]].
 
-**Priority** - integer - This is different from the [[Priority Endpoints]] It's the priority that the channel should run.
+**Priority** - integer - This is different from the [[Priority Endpoint]]. It's the priority that the channel should run.
 
 **FixedPaymentAmount** - decimal (optional) - Only use this is you know that you need it. It's specific to the Network Tools application in the Adzerk Marketplace. Sets the fixed payment amount for a site.
 
