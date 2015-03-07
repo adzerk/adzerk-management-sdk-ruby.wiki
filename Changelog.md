@@ -1,3 +1,8 @@
+### 3/6/2015 (v0.5)
+Updated tests to reflect the current state of the API.
+
+Added SelectionAlgorithm to Priorities (defaults to 0). 
+
 ### 11/19/2014 (v0.4)
 Reporting API methods updated to reflect how the reporting API works. 
 
