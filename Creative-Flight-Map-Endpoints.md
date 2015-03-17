@@ -270,6 +270,8 @@ The result will include the unique creative ID that can be used to update or rem
       "Impressions":100000
     }
 
+**CAUTION: Any fields you do not include in a PUT request will be given the default values null, false or 0, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
+
 ## Get Flight-Creative Map
 ***
 
