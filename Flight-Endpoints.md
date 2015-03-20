@@ -92,7 +92,19 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "FloorECPM":0.15,
       "CeilingECPM":0.35,
       "DefaultECPM":0.28,
-      "ECPMBurnInImpressions":1000
+      "ECPMBurnInImpressions":1000,
+      "BehavioralTargeting": {
+        "onClick": {
+          "stopShowingAdsFromFlight": true,
+          "stopShowingAdsFromAdvertiser": true,
+          "storeCategoriesFromFlightAsInterest": true
+        },
+        "onConvert": {
+          "stopShowingAdsFromFlight": true,
+          "stopShowingAdsFromAdvertiser": true,
+          "storeCategoriesFromFlightAsInterest": true
+        }
+      }
     }
 
 Properties:
@@ -232,6 +244,8 @@ A good way to understand frequency capping is to use the following sentence:
     4 = Finished
     5 = Underdelivered
 
+**BehavioralTargeting** - contains booleans (3 each) grouped by `onClick` and `onConvert`. See the example above. These 6 booleans correspond to the checkboxes in the Behavioral Targeting section of the flight page. All of these are false by default. Changing them to true will set it so that once a user clicks/converts on an ad from this flight, it will stop showing him/her ads from this flight or advertiser, or store this flight's categories as an interest for the user when he/she clicks/converts on an ad.
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -311,7 +325,12 @@ You should submit the properties below wrapped in a 'flight' object. For example
       "ECPMBurnInImpressions":1000,
       "CapType":2,
       "DailyCapAmount":500,
-      "LifetimeCapAmount":30000
+      "LifetimeCapAmount":30000,
+      "BehavioralTargeting": {
+        "onClick": {
+          "stopShowingAdsFromFlight": true
+        }
+      }
     }
 
 Properties:
