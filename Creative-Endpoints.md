@@ -23,7 +23,7 @@ Here is the result of that call in JSON:
         "ScriptBody":"<html></html>",
         "IsHTMLJS":true,
         "ImageName":""
-        "Metadata": JSON object
+        "Metadata": JSON object as string
       }]
     }
 
@@ -46,7 +46,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
-      "Metadata": JSON object
+      "Metadata": JSON object as string
     }
 
 Properties:
@@ -75,7 +75,14 @@ Properties:
 
 **ScriptBody** - string (optional) - If the IsHTMLJS field is provided and is true, then this field needs to be filled in with a HTML/Javascipt ad.
 
-**Metadata** - JSON object - Add custom metadata to your creative.
+**Metadata** - JSON object - Add custom metadata to your creative. Note that this should be a JSON object as a string, for example:
+
+```json
+{
+  ...
+  "Metadata": "{ \"foo\":1234 }"
+}
+```
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
