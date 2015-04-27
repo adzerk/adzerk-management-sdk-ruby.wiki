@@ -98,7 +98,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false,
-      "Metadata":JSON object
+      "Metadata":JSON object as string
     }
 
 ## Update Creative
@@ -121,7 +121,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
-      "Metadata":JSON object
+      "Metadata":JSON object as string
     }
     
     
@@ -143,7 +143,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false
-      "Metadata":JSON object
+      "Metadata":JSON object as string
     }
 
 ## Get Creative
@@ -169,5 +169,5 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false,
-      "Metadata":JSON object
+      "Metadata":JSON object as string
     }
