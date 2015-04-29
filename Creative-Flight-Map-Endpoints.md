@@ -90,10 +90,8 @@ You should post the properties below wrapped in a 'creative' object. For example
       "FlightId":1234,
       "Impressions":100000,
       "ActiveKeywords":[],
-      "IsGoalOverride": true,
       "GoalType": 1,
       "Goal": 200000,
-      "IsStartEndDateOverride": true,
       "StartDate": "6/1/2015",
       "EndDate": "6/30/2015"
     }
