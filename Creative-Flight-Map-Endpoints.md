@@ -42,11 +42,17 @@ Here is the result of that call in JSON:
         "ZoneId":0,
         "FlightId":1234,
         "Impressions":100000,
-        "ActiveKeywords":[]
+        "ActiveKeywords":[],
+        "IsGoalOverride": true,
+        "GoalType": 1,
+        "Impressions": 200000,
+        "IsStartEndDateOverride": true,
+        "StartDate": "/Date(1430481600000)/",
+        "EndDate": "/Date(1430827200000)/"
       }]
     }
 
-## Create Creative
+## Create Creative Flight Map
 ***
 
 **POST http://api.adzerk.net/v1/flight/1234/creative**
@@ -83,7 +89,13 @@ You should post the properties below wrapped in a 'creative' object. For example
       "ZoneId":0,
       "FlightId":1234,
       "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "IsGoalOverride": true,
+      "GoalType": 1,
+      "Goal": 200000,
+      "IsStartEndDateOverride": true,
+      "StartDate": "6/1/2015",
+      "EndDate": "6/30/2015"
     }
 
 ### Using an Existing Creative
@@ -107,7 +119,11 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "ZoneId":0,
       "FlightId":1234,
       "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "GoalType": 1,
+      "Goal": 200000,
+      "StartDate": "6/1/2015",
+      "EndDate": "6/30/2015"
     }
 
 Properties:
@@ -142,6 +158,23 @@ Properties:
 
 **ZoneId** - integer (optional) - The ID of a zone in your network. This is for creative zone targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual zone. You can create it in the [[Zone Endpoints]].
 
+**GoalType** - integer (optional) - This is an enum value that indicates which goal you wish to use for this ad. Key follows:
+
+    1 = Impressions
+    2 = Percentage
+    3 = Click
+    7 = Any Conversions
+
+**Goal** - integer - The goal number of "things" corresponding to the goal type. For example, if GoalType is 2 (Percentage), then a Goal of 100 represents a 100% goal. If GoalType is 1 (Impressions), then a Goal of 200000 represents a goal of 200,000 impressions. *(Note: when you GET a creative, you will see a value of "null" for Goal, and the goal should be represented as e.g. "Impressions": 200000 or "Percentage": 100. Our API does this conversion behind the scenes.)*
+
+> Note about IsGoalOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the flight-level goal is being overridden by an ad-level goal. When creating or updating a creative flight map, however, you do not need to explicitly set IsGoalOverride -- it is set automatically based on whether or not you are supplying GoalType and Goal.
+
+**StartDate** - date (optional) - The start date for this ad.
+
+**EndDate** - date (optional) - The end date for this ad.
+
+> Note about IsStartEndDateOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the ad has its own start/end dates. When creating or updating a creative flight map, however, you do not need to explicitly set IsStartEndDateOverride -- it is set automatically based on whether or not you are supplying StartDate and EndDate. 
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
@@ -173,7 +206,13 @@ The result will include the unique creative ID that can be used to update or rem
       "ZoneId":0,
       "FlightId":1234,
       "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "IsGoalOverride": true,
+      "GoalType": 1,
+      "Impressions": 200000,
+      "IsStartEndDateOverride": true,
+      "StartDate": "/Date(1430481600000)/",
+      "EndDate": "/Date(1430827200000)/"
     }
 
 ## Update Creative
@@ -213,8 +252,11 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "GoalType": 1,
+      "Goal": 200000,
+      "StartDate": "6/1/2015",
+      "EndDate": "6/30/2015"
     }
    
 Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
@@ -236,8 +278,11 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "GoalType": 1,
+      "Goal": 200000,
+      "StartDate": "6/1/2015",
+      "EndDate": "6/30/2015"
     }
 
     
@@ -276,7 +321,13 @@ The result will include the unique creative ID that can be used to update or rem
       "ZoneId":0,
       "FlightId":1234,
       "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "IsGoalOverride": true,
+      "GoalType": 1,
+      "Impressions": 200000,
+      "IsStartEndDateOverride": true,
+      "StartDate": "/Date(1430481600000)/",
+      "EndDate": "/Date(1430827200000)/"
     }
 
 **CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
@@ -318,8 +369,13 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000,
-      "ActiveKeywords":[]
+      "ActiveKeywords":[],
+      "IsGoalOverride": true,
+      "GoalType": 1,
+      "Impressions": 200000,
+      "IsStartEndDateOverride": true,
+      "StartDate": "/Date(1430481600000)/",
+      "EndDate": "/Date(1430827200000)/"
     }
 
 ## Delete Flight-Creative Map
@@ -350,4 +406,3 @@ Returns an object containing the Flight Creative Map id, the static click url, a
   "StaticClickUrl":"http://engine.adzerk.net/r?e=eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwidXIiOiJlbmNvc2lhLmNvbSIsInJlIjoxfQ&s=YMA6pTLxVb1s4fTtUCdkQQIGyMQ", "ImpressionPixelUrl":"http://engine.adzerk.net/p/eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwicmUiOjF9/i.gif"
 }
 ```
-
