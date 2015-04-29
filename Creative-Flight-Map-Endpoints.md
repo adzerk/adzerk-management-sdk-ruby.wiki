@@ -112,7 +112,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
 Properties:
 
-**ActiveKeywords** - array of strings - Keyword targeting for this ad. Note that keyword targeting can also be accomplished via the **CustomTargeting** property. When both methods are used for keyword targeting they both must match&mdash;either one failing to match will prevent the ad from being served.
+**ActiveKeywords** - array of strings (optional) - Keyword targeting for this ad. Note that keyword targeting can also be accomplished via the **CustomTargeting** property. When both methods are used for keyword targeting they both must match&mdash;either one failing to match will prevent the ad from being served.
 
 **CampaignId** - integer - The id found using [[Campaign Endpoints]].
 
