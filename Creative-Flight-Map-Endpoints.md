@@ -41,7 +41,8 @@ Here is the result of that call in JSON:
         "IsActive":true,
         "ZoneId":0,
         "FlightId":1234,
-        "Impressions":100000
+        "Impressions":100000,
+        "ActiveKeywords":[]
       }]
     }
 
@@ -81,7 +82,8 @@ You should post the properties below wrapped in a 'creative' object. For example
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
 ### Using an Existing Creative
@@ -104,36 +106,39 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
 Properties:
 
-**SizeOverride** - boolean - True or false value used to determine if the size needs to be overridden. Default is false.
+**ActiveKeywords** - array of strings - Keyword targeting for this ad. Note that keyword targeting can also be accomplished via the **CustomTargeting** property. When both methods are used for keyword targeting they both must match&mdash;either one failing to match will prevent the ad from being served.
 
 **CampaignId** - integer - The id found using [[Campaign Endpoints]].
 
-**PublisherAccountId** - integer - The id found using [[Publisher Endpoints]].
+**Creative** - [[Creative Endpoints]] object - One creative object should be passed in to link the flight to the creative.
+
+**CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](http://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
+
+**DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
+
+**FlightId** - integer - The id found using the [[Flight Endpoints]].
+
+**Iframe** - boolean - True or false value that should indicate whether the Creative should use an iframe.
+
+**Impressions** - integer - The number of impressions that you want this create to run at.
+
+**IsActive** - boolean - True or false value that should indicate whether the ad should serve.
 
 **IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
 
 **Percentage** - integer - The percentage that you want the campaign to run.
 
-**Iframe** - boolean - True or false value that should indicate whether the Creative should use an iframe.
-
-**Creative** - [[Creative Endpoints]] object - One creative object should be passed in to link the flight to the creative.
-
-**IsActive** - boolean - True or false value that should indicate whether the ad should serve.
-
-**FlightId** - integer - The id found using the [[Flight Endpoints]].
-
-**Impressions** - integer - The number of impressions that you want this create to run at.
-
-**DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
+**PublisherAccountId** - integer - The id found using [[Publisher Endpoints]].
 
 **SiteId** - integer (optional) - The ID of a site in your network. This is for creative site targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual site. You can create it in the [[Site Endpoints]].
 
-**CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](http://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
+**SizeOverride** - boolean - True or false value used to determine if the size needs to be overridden. Default is false.
 
 **ZoneId** - integer (optional) - The ID of a zone in your network. This is for creative zone targeting. It should only be used when you're sure that this flight/creative map needs to be targeted to an individual zone. You can create it in the [[Zone Endpoints]].
 
@@ -167,7 +172,8 @@ The result will include the unique creative ID that can be used to update or rem
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
 ## Update Creative
@@ -207,7 +213,8 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
    
 Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
@@ -229,7 +236,8 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
     
@@ -267,10 +275,11 @@ The result will include the unique creative ID that can be used to update or rem
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
-**CAUTION: Any fields you do not include in a PUT request will be given the default values null, false or 0, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
+**CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
 
 ## Get Flight-Creative Map
 ***
@@ -309,7 +318,8 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
       "IsActive":true,
       "ZoneId":0,
       "FlightId":1234,
-      "Impressions":100000
+      "Impressions":100000,
+      "ActiveKeywords":[]
     }
 
 ## Delete Flight-Creative Map
