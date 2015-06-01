@@ -105,6 +105,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
           "storeCategoriesFromFlightAsInterest": true
         }
       }
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 Properties:
@@ -246,6 +247,10 @@ A good way to understand frequency capping is to use the following sentence:
 
 **BehavioralTargeting** - contains booleans (3 each) grouped by `onClick` and `onConvert`. See the example above. These 6 booleans correspond to the checkboxes in the Behavioral Targeting section of the flight page. All of these are false by default. Changing them to true will set it so that once a user clicks/converts on an ad from this flight, it will stop showing him/her ads from this flight or advertiser, or store this flight's categories as an interest for the user when he/she clicks/converts on an ad.
 
+**CustomFieldsJson** - string (optional) - if your network is set up for custom fields, you can set them either via the UI or with this field in the API. You must supply a valid, escaped JSON string containing values for each of your custom fields. For example, if the only custom field you have is a drop-down box to select SKU values, and one of the possible SKU values is "ROS Sidebar", you can set the SKU of a flight to "ROS Sidebar" like this:
+
+    "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -277,7 +282,8 @@ The result will include the unique flight ID that can be used to update or remov
         "SiteId":123
         "ZoneId":321
         "IsExclude":false
-      }]
+      }],
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 ## Update Flight
@@ -330,7 +336,8 @@ You should submit the properties below wrapped in a 'flight' object. For example
         "onClick": {
           "stopShowingAdsFromFlight": true
         }
-      }
+      },
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 Properties:
@@ -368,7 +375,8 @@ The result will include the unique flight ID that can be used to update or remov
         "SiteId":123
         "ZoneId":321
         "IsExclude":false
-      }]
+      }],
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 ## Get Flight
@@ -411,5 +419,6 @@ The result will include the unique flight ID that can be used to update or remov
         "SiteId":123
         "ZoneId":321
         "IsExclude":false
-      }]
+      }],
+      "CustomFieldsJson": "{\"SKU\":\"\"}"
     }
