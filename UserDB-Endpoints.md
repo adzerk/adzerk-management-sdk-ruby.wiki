@@ -1,7 +1,3 @@
-<!-- # API: UserDB
-
-Adzerk, 2015-03-09 -->
-
 The UserDB API provides a window into the contents of UserDB for a publisher. It also includes methods to do cookie syncing and retargeting pixels.
 
 ## Full API
@@ -18,18 +14,6 @@ Data: JSON object
 
 We will then replace the existing custom properties with the JSON object.
 
-**technical notes**
-
-We should store these properties as a separate document in Dynamo using their JSON document. It should have a unique GUID ID that is then set on the user object in UserDB. When retrieving a user if they have a customId property set we will need to retrieve the custom JSON from the separate database.
-
-### User Interests
-
-Future.
-
-### Blocked Items
-
-Future.
-
 ## Client API
 
 ### Read User from JavaScript
@@ -44,7 +28,7 @@ Publishers need the ability to write to userDB from pixels to sync cookies, opt-
 
 ### Opt-out
 
-We need to allow users to opt-out of userDB tracking. The odd thing is that we should actually store this in userDB.
+We need to allow users to opt-out of userDB tracking.
 
 `http://engine.adzerk.net/udb/{networkid}/optout/i.gif`
 
