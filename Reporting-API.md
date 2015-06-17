@@ -17,8 +17,6 @@ Properties:
 
 **GroupBy** - List of strings - The values to group the report on. The possible values here are day, week, month, brandId, campaignId, optionId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
 
-**Top30Countries** - Boolean - If set to true only returns data from the top 30 countries as calculated by total network traffic.
-
 **Exclude3rdParty** - Boolean - If set to true will exclude HTML/Javascript ads from the report.
 
 **IsTotal** - Boolean - Set to true if you want to receive a single total.
