@@ -58,7 +58,7 @@ This will list out all of the ad types available to your network.  Here is a sam
       ]
     }
 
-Ruby [[client|Getting Started with the Adzerk Ruby API Client]]:
+Ruby [[client|Getting Started with the Adzerk API Ruby Client]]:
 
 ```ruby
 result = client.ad_types.list
