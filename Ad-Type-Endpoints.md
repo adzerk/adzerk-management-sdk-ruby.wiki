@@ -61,7 +61,6 @@ This will list out all of the ad types available to your network.  Here is a sam
 Ruby client:
 
 ```ruby
-client = Adzerk::Client.new(API_KEY)
 result = client.ad_types.list
 ```
 
@@ -99,6 +98,12 @@ This will list out all of the ad types that are enabled for a specific channel. 
       ]
     }
 
+Ruby client:
+
+```ruby
+result = client.ad_types.list(channel_id)
+```
+
 ## Create Ad Type (Network)
 ***
 
@@ -130,12 +135,32 @@ Here is a sample result:
       "Name":"100 x 100"
     }
 
+Ruby client:
+
+```ruby
+result = client.ad_types.create({
+  :width  => 300
+  :height => 250
+  :name   => "Medium Rectangle"
+})
+```
+
 ## Create Ad Type (Channel)
 ***
 
 **POST http://api.adzerk.net/v1/channel/1234/adtype**
 
 The parameters are exactly the same as the Network Create.  This request will create the Ad Type at the Network level if necessary, and enable it for the channel specified.
+
+Ruby client:
+
+```ruby
+result = client.ad_types.create({
+  :width  => 300
+  :height => 250
+  :name   => "Medium Rectangle"
+}, channel_id)
+```
 
 ## Delete Ad Type (Network)
 ***
@@ -145,6 +170,12 @@ The parameters are exactly the same as the Network Create.  This request will cr
 **Parameters**
 This will remove an ad type from your network.  Any channels with the ad type enabled will no longer have it.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
 
+Ruby client:
+
+```ruby
+result = client.ad_types.delete(ad_type_id)
+```
+
 ## Delete Ad Type (Channel)
 ***
 
@@ -152,3 +183,10 @@ This will remove an ad type from your network.  Any channels with the ad type en
 
 **Parameters**
 This will remove an ad type from the specified channel.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
+
+Ruby client:
+
+```ruby
+result = client.ad_types.delete(ad_type_id, channel_id)
+```
+
