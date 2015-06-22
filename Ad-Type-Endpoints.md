@@ -58,6 +58,13 @@ This will list out all of the ad types available to your network.  Here is a sam
       ]
     }
 
+Ruby client:
+
+```ruby
+client = Adzerk::Client.new(API_KEY)
+result = client.ad_types.list
+```
+
 ## List Ad Types (Channel)
 ***
 
