@@ -1,5 +1,11 @@
 # Ad Type Endpoints
 
+If you're using the [Ruby client](https://github.com/adzerk/adzerk-api) you'll need to create a client with your api key:
+
+```ruby
+client = Adzerk::Client.new(API_KEY)
+```
+
 ## List Ad Types (Network)
 ***
 
