@@ -1,6 +1,6 @@
 Welcome to the documentation for the Adzerk Management and Reporting APIs.
 
-Looking for the documentation for the Native Ads API? That's [hosted in our Knowledge Base](http://help.adzerk.com/Native_Ads_API).
+Looking for the documentation for the Native Ads API? That's [hosted in our Knowledge Base](http://help.adzerk.com/hc/en-us/sections/200425759-Native-Ads-API).
 
 
 [[Getting started with the Adzerk API]]  
