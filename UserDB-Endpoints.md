@@ -42,7 +42,7 @@ add:
 
 `http://engine.adzerk.net/udb/{networkId}/rt/{brandId}/{segment}/i.gif`
 
-### Cookie Syncing
+### User Syncing
 
 To enable integrations with third parties you need to sync cookie values between the providers. For instance - if we wanted to send out an RTB request to Index we would need to have their userId to send along on the request.
 
@@ -56,7 +56,7 @@ This end point will read from the users existing cookie to get their userId - lo
 
 Enables customers who have a mobile app and a web client.  It takes an API-generated ID and sets it into a web cookie to allow access via a web client.
 
-For example, say a customer like Strava creates a user ID via the API in their mobile experience.  Then when their user logs into their web experience, they can include (QUESTION: what a pixel link?) that will set the correct Adzerk cookie.  This will unify their mobile (or else API-based) experience with the typical web experience.
+For example, say a customer creates a user ID via the API in their mobile experience.  Then when their user logs into their web experience, they can hit this pixel link that will set the correct Adzerk cookie.  This will unify their mobile (or else API-based) experience with the typical web experience.
 
 `http://engine.adzerk.net/udb/{networkId}/set/i.gif?userKey=xxxx`
 
