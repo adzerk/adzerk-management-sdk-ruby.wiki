@@ -41,7 +41,6 @@ You should post the properties below wrapped in a 'creative' object. For example
       "Body":"Test",
       "Url":"http://adzerk.com",
       "Title":"Test creative",
-      "IsSync":false,
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
@@ -68,8 +67,6 @@ Properties:
 **Alt** - string - The text that's displayed when you hover over an ad.
 
 **IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
-
-**IsSync** - boolean - True or false value that should indicate whether the ad is served synchronously. Default is false.
 
 **IsHTMLJS** - boolean (optional) - True or false value that should indicate whether or not you want to override the image with an HTML or Javascript ad. If this value is true, the ScriptBody field should have a value.
 
@@ -116,7 +113,6 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Body":"Test",
       "Url":"http://adzerk.com",
       "Title":"Test creative",
-      "IsSync":false,
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
