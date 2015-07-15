@@ -13,7 +13,6 @@ Here is the result of that call in JSON:
       "TotalPages":1,
       "Items":[{
         "Id":12345,
-        "SizeOverride":false,
         "CampaignId":123,
         "MapId":123,
         "PublisherAccountId":123,
@@ -174,7 +173,6 @@ The result will include the unique creative ID that can be used to update or rem
 
     {
       "Id":12345,
-      "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
       "PublisherAccountId":123,
@@ -288,7 +286,6 @@ The result will include the unique creative ID that can be used to update or rem
 
     {
       "Id":12345,
-      "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
       "PublisherAccountId":123,
@@ -336,7 +333,6 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
 
     {
       "Id":12345,
-      "SizeOverride":false,
       "CampaignId":123,
       "MapId":123,
       "PublisherAccountId":123,
