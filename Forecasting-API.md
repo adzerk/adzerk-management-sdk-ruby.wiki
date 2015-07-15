@@ -22,7 +22,7 @@ Properties:
 (_Note_: flightId will be returned as OptionId in the report.)
 
 #### Example Parameters
-Here is a sample criteria object that will generate a forecastfor a specific Channel: 
+Here is a sample criteria object that will generate a forecast for a specific Channel: 
 
 `criteria={'StartDate': '1/1/2011', 'EndDate': '9/16/2015', 'Parameters': [{'channelId': 3547}]}`
 
