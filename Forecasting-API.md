@@ -67,6 +67,7 @@ Returns an object with the following properties:
 
 ### Example Forecast Result
 
+Note that a forecast will include both Flights (Options) and MediaPlans if the Sales Management add-on is installed in your account.
 
     {
        "Days":1720,
@@ -124,3 +125,17 @@ Returns an object with the following properties:
        "LoginId":12345,
        "IsNewMediaPlanFormat":true
      }
+
+### Forecast Specific Parameters
+
+**Days** - Number of days included in the forecast.
+
+**PastImpressions**
+
+**PastImpressions2x**
+
+**CurrentGrowthPct**
+
+**MediaPlanStatus**
+
+**MediaPlanBookedPct**
