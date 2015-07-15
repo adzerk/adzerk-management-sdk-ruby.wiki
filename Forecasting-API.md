@@ -1,0 +1,126 @@
+# Forecasting Endpoints
+
+## Create a forecast
+***
+
+**POST http://api.adzerk.net/v1/forecast**
+
+This endpoint returns a forecast automatically.
+
+###Parameters
+
+You can specify the criteria for the report using an object titled "criteria".
+
+Properties:
+
+**StartDate** - Date - The start date for the forecast
+
+**EndDate** - Date - The end date for the forecast
+
+**Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a forecast. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
+
+(_Note_: flightId will be returned as OptionId in the report.)
+
+#### Example Parameters
+Here is a sample criteria object that will generate a forecastfor a specific Channel: 
+
+`criteria={'StartDate': '1/1/2011', 'EndDate': '9/16/2015', 'Parameters': [{'channelId': 3547}]}`
+
+
+## Create a queued forecast
+***
+
+**POST http://api.adzerk.net/v1/forecast/queue**
+
+Use the same Parameters as the automatic forecast above.
+
+### Result
+Returns an object with a single property, Id, which represents the GUID of the queued forecast.
+
+    {
+        "Id": "d9cbd104-80f5-428a-825b-af87a472af78"
+    }
+
+Note: Report ids will only persist for 30 days from creation.
+
+## Poll for the result of a queued forecast
+***
+
+**GET http://api.adzerk.net/v1/forecast/queue/{id}**
+
+### Parameters
+Takes a single parameter in the URL, the GUID of a queued forecast.
+
+### Result
+Returns an object with the following properties:
+
+**Id** - string - the GUID supplied in the request
+
+**Status** - int - an enum representing the status of the queued report, with the following values:
+    1 = In progress,
+    2 = Complete,
+    3 = Error
+
+**Message** - string - if Status is Error, this will contain the error message, null otherwise.
+
+**Result** - Forecast object - if Status is Complete, this will contain the requested forecast, null otherwise. An example of the Forecast object is above.
+
+### Example Forecast Result
+
+
+{
+   "Days":1720,
+   "PastImpressions":0,
+   "PastImpressions2x":0,
+   "CurrentGrowthPct":0.0,
+   "ProjectedImpressions":1720,
+   "AvailableImpressions":-2381188,
+   "Options":[
+      {
+         "Id":0,
+         "StartDate":"2015-06-25T18:10:00",
+         "Name":"test",
+         "Advertiser":"Advertiser Name",
+         "Impressions":25,
+         "Sites":"",
+         "Locations":"",
+         "Keywords":"",
+         "ChannelId":3547,
+         "IsActive":false,
+         "PriorityId":5083,
+         "PriorityName":"High Priority",
+         "PriorityWeight":1,
+         "Weight":1.0,
+         "PassbackPriority":0,
+         "DateString":"6/25/2015 - No End Date"
+      }
+   ],
+   "MediaPlans":[
+      {
+         "MediaPlanStatus":1,
+         "MediaPlanBookedPct":2,
+         "Id":0,
+         "StartDate":"2014-08-22T00:00:00",
+         "EndDate":"2014-08-27T00:00:00",
+         "Name":"asdf5",
+         "Advertiser":"Advertiser Name",
+         "Impressions":0,
+         "Sites":"",
+         "Locations":"",
+         "Keywords":"asdf,asdf2",
+         "ChannelId":3547,
+         "IsActive":true,
+         "PriorityId":6259,
+         "PriorityName":"Site Remainder Flights",
+         "PriorityWeight":10,
+         "Weight":1.0,
+         "PassbackPriority":0,
+         "DateString":"8/22/2014 - 8/27/2014"
+      }
+   ],
+   "Criteria":[
+
+   ],
+   "LoginId":12345,
+   "IsNewMediaPlanFormat":true
+}
