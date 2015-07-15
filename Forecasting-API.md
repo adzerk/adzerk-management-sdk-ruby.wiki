@@ -68,59 +68,59 @@ Returns an object with the following properties:
 ### Example Forecast Result
 
 
-{
-   "Days":1720,
-   "PastImpressions":0,
-   "PastImpressions2x":0,
-   "CurrentGrowthPct":0.0,
-   "ProjectedImpressions":1720,
-   "AvailableImpressions":-2381188,
-   "Options":[
-      {
-         "Id":0,
-         "StartDate":"2015-06-25T18:10:00",
-         "Name":"test",
-         "Advertiser":"Advertiser Name",
-         "Impressions":25,
-         "Sites":"",
-         "Locations":"",
-         "Keywords":"",
-         "ChannelId":3547,
-         "IsActive":false,
-         "PriorityId":5083,
-         "PriorityName":"High Priority",
-         "PriorityWeight":1,
-         "Weight":1.0,
-         "PassbackPriority":0,
-         "DateString":"6/25/2015 - No End Date"
-      }
-   ],
-   "MediaPlans":[
-      {
-         "MediaPlanStatus":1,
-         "MediaPlanBookedPct":2,
-         "Id":0,
-         "StartDate":"2014-08-22T00:00:00",
-         "EndDate":"2014-08-27T00:00:00",
-         "Name":"asdf5",
-         "Advertiser":"Advertiser Name",
-         "Impressions":0,
-         "Sites":"",
-         "Locations":"",
-         "Keywords":"asdf,asdf2",
-         "ChannelId":3547,
-         "IsActive":true,
-         "PriorityId":6259,
-         "PriorityName":"Site Remainder Flights",
-         "PriorityWeight":10,
-         "Weight":1.0,
-         "PassbackPriority":0,
-         "DateString":"8/22/2014 - 8/27/2014"
-      }
-   ],
-   "Criteria":[
+    {
+       "Days":1720,
+       "PastImpressions":0,
+       "PastImpressions2x":0,
+       "CurrentGrowthPct":0.0,
+       "ProjectedImpressions":1720,
+       "AvailableImpressions":-2381188,
+       "Options":[
+          {
+             "Id":0,
+             "StartDate":"2015-06-25T18:10:00",
+             "Name":"test",
+             "Advertiser":"Advertiser Name",
+             "Impressions":25,
+             "Sites":"",
+             "Locations":"",
+             "Keywords":"",
+             "ChannelId":3547,
+             "IsActive":false,
+             "PriorityId":5083,
+             "PriorityName":"High Priority",
+             "PriorityWeight":1,
+             "Weight":1.0,
+             "PassbackPriority":0,
+             "DateString":"6/25/2015 - No End Date"
+          }
+       ],
+       "MediaPlans":[
+          {
+             "MediaPlanStatus":1,
+             "MediaPlanBookedPct":2,
+             "Id":0,
+             "StartDate":"2014-08-22T00:00:00",
+             "EndDate":"2014-08-27T00:00:00",
+             "Name":"asdf5",
+             "Advertiser":"Advertiser Name",
+             "Impressions":0,
+             "Sites":"",
+             "Locations":"",
+             "Keywords":"asdf,asdf2",
+             "ChannelId":3547,
+             "IsActive":true,
+             "PriorityId":6259,
+             "PriorityName":"Site Remainder Flights",
+             "PriorityWeight":10,
+             "Weight":1.0,
+             "PassbackPriority":0,
+             "DateString":"8/22/2014 - 8/27/2014"
+          }
+       ],
+        "Criteria":[
 
-   ],
-   "LoginId":12345,
-   "IsNewMediaPlanFormat":true
-}
+       ],
+       "LoginId":12345,
+       "IsNewMediaPlanFormat":true
+     }
