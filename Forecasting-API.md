@@ -1,11 +1,9 @@
 # Forecasting Endpoints
 
-## Create a forecast
+## Create a queued forecast
 ***
 
-**POST http://api.adzerk.net/v1/forecast**
-
-This endpoint returns a forecast automatically.
+**POST http://api.adzerk.net/v1/forecast/queue**
 
 ###Parameters
 
@@ -24,15 +22,7 @@ Properties:
 #### Example Parameters
 Here is a sample criteria object that will generate a forecast for a specific Channel: 
 
-`criteria={'StartDate': '1/1/2011', 'EndDate': '9/16/2015', 'Parameters': [{'channelId': 3547}]}`
-
-
-## Create a queued forecast
-***
-
-**POST http://api.adzerk.net/v1/forecast/queue**
-
-Use the same Parameters as the automatic forecast above.
+`criteria={'StartDate': '1/1/2015', 'EndDate': '2/1/2015', 'Parameters': [{'channelId': 3547}]}`
 
 ### Result
 Returns an object with a single property, Id, which represents the GUID of the queued forecast.
@@ -136,6 +126,6 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
 
 **CurrentGrowthPct**
 
-**MediaPlanStatus**
+**MediaPlanStatus** - Pitched = 1, Reserved = 2, Approved = 3, Trafficked = 4, ClosedLost = 5
 
-**MediaPlanBookedPct**
+**MediaPlanBookedPct** - An integer indicating how likely a media plan will be booked.
