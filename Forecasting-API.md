@@ -15,6 +15,8 @@ Properties:
 
 **EndDate** - Date - The end date for the forecast
 
+_**Note: **_ Make sure that the end date is in the future. 
+
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a forecast. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
 (_Note_: flightId will be returned as OptionId in the report.)
