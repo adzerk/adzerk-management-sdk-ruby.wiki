@@ -49,7 +49,7 @@ The result will include the unique login ID that can be used to update or remove
 ## Update Login
 ***
 
-**PUT http://api.adzerk.net/v1/login**
+**PUT http://api.adzerk.net/v1/login/1234**
 
 **Parameters**
 
