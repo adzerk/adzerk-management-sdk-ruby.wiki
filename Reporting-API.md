@@ -19,8 +19,6 @@ Properties:
 
 **Exclude3rdParty** - Boolean - If set to true will exclude HTML/Javascript ads from the report.
 
-**IsTotal** - Boolean - Set to true if you want to receive a single total.
-
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a report. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
 (_Note_: flightId will be returned as OptionId in the report.)
