@@ -11,9 +11,9 @@ You can specify the criteria for the report using an object titled "criteria".
 
 Properties:
 
-**StartDate** - Date - The start date for the forecast
+**StartDate** - Date - The start date for the forecast. Must be in the future.
 
-**EndDate** - Date - The end date for the forecast. Make sure that the end date is in the future. 
+**EndDate** - Date - The end date for the forecast. Must be in the future.
 
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a forecast. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
