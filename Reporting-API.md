@@ -58,7 +58,7 @@ Returns an object with the following properties:
 
 **Message** - string - if Status is Error, this will contain the error message, null otherwise.
 
-**Result** - Report object - if Status is Complete, this will contain the requested report, null otherwise. An example of the Report object is above.
+**Result** - Report object - if Status is Complete, this will contain the requested report. No Result property will be returned for other Statuses. An example of the Report object is above.
 
 ### Example Report Result
 
