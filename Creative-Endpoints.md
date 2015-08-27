@@ -22,7 +22,8 @@ Here is the result of that call in JSON:
         "IsActive":true,
         "ScriptBody":"<html></html>",
         "IsHTMLJS":true,
-        "ImageName":""
+        "ImageName":"somelongstring.jpg"
+        "ImageLink":"http://somecdn.com/somelongstring.jpg"
         "Metadata": JSON object as string
       }]
     }
