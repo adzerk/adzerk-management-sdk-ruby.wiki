@@ -9,7 +9,7 @@ Looking for the documentation for the Native Ads API? That's [hosted in our Know
 ## API Endpoints
 
 [[Login Endpoints]]  
-[[Reporting API]]
+[[Reporting API]]  
 [[Forecasting API]]  
 [[Advertiser Endpoints]]  
 [[Publisher Endpoints]]  
