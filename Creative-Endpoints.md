@@ -82,6 +82,8 @@ Properties:
 }
 ```
 
+Urlencode the entire Metadata string to support URLs and characters that can break the JSON object.
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
