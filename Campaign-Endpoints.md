@@ -52,6 +52,7 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "Price":"10.00",
       "IsActive":false,
       "SalespersonId":1234
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 Properties:
@@ -74,6 +75,10 @@ Properties:
 
 **SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
 
+**CustomFieldsJson** - string (optional) - if your network is set up for custom fields, you can set them either via the UI or with this field in the API. You must supply a valid, escaped JSON string containing values for each of your custom fields. For example, if the only custom field you have is a drop-down box to select SKU values, and one of the possible SKU values is "ROS Sidebar", you can set the SKU of a flight to "ROS Sidebar" like this:
+
+``"CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"``
+
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
@@ -87,6 +92,7 @@ The result will include the unique campaign ID that can be used to update or rem
       "Flights":[],
       "IsDeleted":false,
       "SalespersonId":1234
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
 
 ## Update Campaign
