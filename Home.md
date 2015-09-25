@@ -12,7 +12,6 @@ Looking for the documentation for the Native Ads API? That's [hosted in our Know
 [[Reporting API]]  
 [[Forecasting API]]  
 [[Advertiser Endpoints]]  
-[[Publisher Endpoints]]  
 [[Site Endpoints]]  
 [[Zone Endpoints]]  
 [[Site and Zone Targeting Endpoints]]  
