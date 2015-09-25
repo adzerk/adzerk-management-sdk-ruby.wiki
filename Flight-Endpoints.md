@@ -110,9 +110,9 @@ You should post the properties below wrapped in a 'flight' object. For example, 
 
 Properties:
 
-**Name** - string - The name used to describe the flight.
+**Name** - string - The name used to describe the flight. **Required**
 
-**StartDate** - date - The start date for the flight.
+**StartDate** - date - The start date for the flight. **Required**
 
 **EndDate** - date - The end date for the flight.
 
@@ -130,15 +130,15 @@ Properties:
 
 **User Agent Keywords** - string - Keywords used to target individual browsers
 
-**CampaignId** - integer - The Id of the campaign you want to add this flight to.
+**CampaignId** - integer - The Id of the campaign you want to add this flight to. **Required**
 
-**PriorityId** - integer - The Id of the priority you want to add this flight to. Can be created using [[Priority Endpoint]].
+**PriorityId** - integer - The Id of the priority you want to add this flight to. Can be created using [[Priority Endpoint]]. **Required**
 
 **IsDeleted** - boolean - Indicates that the flight is deleted.
 
-**IsActive** - boolean - Indicates that the flight is active.
+**IsActive** - boolean - Indicates that the flight is active. Defaults to `false` if not set.
 
-**GoalType** - integer - This is an enum value that indicates which goal you wish to use for this flight. Key follows:
+**GoalType** - integer - This is an enum value that indicates which goal you wish to use for this flight. **Required.** Key follows:
 
     1 = Impressions
     2 = Percentage
