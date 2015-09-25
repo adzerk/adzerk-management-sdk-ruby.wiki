@@ -34,11 +34,11 @@ You should post the properties below wrapped in a 'advertiser' object. For examp
 
 Properties:
 
-**Title** - string - The name used to describe the advertiser.
+**Title** - string - The name used to describe the advertiser. **Required.**
 
 **IsDeleted** - boolean - (optional) - The property that determines if the advertiser is deleted.
 
-**IsActive** - boolean - (optional) - The property that determines if the advertiser is running.
+**IsActive** - boolean - (optional) - The property that determines if the advertiser is running. Defaults to `false` if not set.
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
