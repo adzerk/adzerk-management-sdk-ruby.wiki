@@ -57,21 +57,21 @@ You should post the properties below wrapped in a 'campaign' object. For example
 
 Properties:
 
-**Name** - string - The name used to describe the campaign.
+**Name** - string - The name used to describe the campaign. **Required**
 
-**StartDate** - json date - The start date for the campaign.
+**StartDate** - json date - The start date for the campaign. **Required**
 
 **EndDate** - json date (optional) - The end date for the campaign.
 
-**AdvertiserId** - integer - The advertiser id for the campaign.
+**AdvertiserId** - integer - The advertiser id for the campaign. **Required**
 
-**IsActive** - boolean - True or false value that should indicate whether the campaign should serve ads.
+**IsActive** - boolean - True or false value that should indicate whether the campaign should serve ads. Defaults to `false` if not set.
 
 **IsDeleted** - boolean - True or false value that should indicate whether the campaign should be deleted.
 
 **Price** - float/decimal - The price at which the campaign was purchased.
 
-**Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation.
+**Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation. **Required**
 
 **SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
 
