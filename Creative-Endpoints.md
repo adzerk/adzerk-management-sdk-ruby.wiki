@@ -47,6 +47,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "Alt":"test",
       "IsActive":true,
       "Metadata": JSON object as string
+      "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
 Properties:
@@ -84,6 +85,9 @@ Properties:
 
 Urlencode the entire Metadata string to support URLs and characters that can break the JSON object.
 
+**ImageLink** - string - The URL of an image hosted remotely. Use if you are serving an image file without uploading it to Adzerk's CDN or calling it in the `ScriptBody`. 
+
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
@@ -99,6 +103,7 @@ The result will include the unique creative ID that can be used to update or rem
       "IsDeleted":false,
       "IsSync":false,
       "Metadata":JSON object as string
+      "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
 ## Update Creative
@@ -121,6 +126,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Alt":"test",
       "IsActive":true,
       "Metadata":JSON object as string
+      "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
     
     
@@ -143,6 +149,7 @@ The result will include the unique creative ID that can be used to update or rem
       "IsDeleted":false,
       "IsSync":false
       "Metadata":JSON object as string
+      "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
 ## Get Creative
@@ -169,4 +176,5 @@ The result will include the unique creative ID that can be used to update or rem
       "IsDeleted":false,
       "IsSync":false,
       "Metadata":JSON object as string
+      "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
