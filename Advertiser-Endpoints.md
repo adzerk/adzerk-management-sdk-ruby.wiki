@@ -104,18 +104,39 @@ The result will include the unique advertiser ID that can be used to update or r
 
 **Parameters**
 
-You'll need to pass in a single JSON object with a key of "advertiserName". The value should be the term you want to search for. An example is provided below:
+You'll need to pass in a single string with a key of "advertiserName". The value should be the term you want to search for. Note that this is a wildcard search.
 
-    "advertiserName=Test Advertiser"
+To search for a single word:
 
-Here is the result of that call in JSON:
+    "advertiserName=Nike"
+
+To search for multiple words, use urlencoding:
+
+    advertiserName=20th%20Century%20Fox
+
+Here is the result of that call in JSON if an advertiser meets the criteria:
 
     {
-      "totalPages":1,
-      "Items":[{
-        "Title":"Test advertiser",
-        "Id":123,
-        "IsDeleted":false,
-        "IsActive":true
-      }]
+        "PageNumber": 1,
+        "PageSize": 10,
+        "TotalPages": 1,
+        "TotalItems": 1,
+        "Items": [
+            {
+                "Id": 12345,
+                "Title": "Nike",
+                "IsActive": true,
+                "IsDeleted": false,   
+            }
+        ]
+    }
+
+If no advertiser is found, the result will contain an empty `Items` object: 
+
+    {
+        "PageNumber": 1,
+        "PageSize": 10,
+        "TotalPages": 0,
+        "TotalItems": 0,
+        "Items": []
     }
