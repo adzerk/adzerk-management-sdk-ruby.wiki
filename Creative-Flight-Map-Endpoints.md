@@ -33,7 +33,8 @@ Here is the result of that call in JSON:
           "IsActive":true,
           "ImageName":"longstring.jpg",
           "IsHTMLJS":true,
-          "ScriptBody":"<html></html>"
+          "ScriptBody":"<html></html>",
+          "ImageLink":"http://yourcdn.com/longstring.jpg"
         },
         "CustomTargeting": "$keywords contains \"lorelai\"",
         "DistributionType":1,
@@ -79,7 +80,8 @@ You should post the properties below wrapped in a 'creative' object. For example
         "AdTypeId":1,
         "Alt":"test",
         "IsActive":true,
-        "ImageName":"longstring.jpg"
+        "ImageName":"longstring.jpg",
+        "ImageLink":"http://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"rory\"",
       "DistributionType":1,
