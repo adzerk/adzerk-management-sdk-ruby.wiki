@@ -22,8 +22,8 @@ Here is the result of that call in JSON:
         "IsActive":true,
         "ScriptBody":"<html></html>",
         "IsHTMLJS":true,
-        "ImageName":"somelongstring.jpg"
-        "ImageLink":"http://somecdn.com/somelongstring.jpg"
+        "ImageName":"somelongstring.jpg",
+        "ImageLink":"http://somecdn.com/somelongstring.jpg",
         "Metadata": JSON object as string
       }]
     }
@@ -46,7 +46,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
-      "Metadata": JSON object as string
+      "Metadata": JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
@@ -102,7 +102,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false,
-      "Metadata":JSON object as string
+      "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
@@ -125,7 +125,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
-      "Metadata":JSON object as string
+      "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
     
@@ -147,8 +147,8 @@ The result will include the unique creative ID that can be used to update or rem
       "AdTypeId":1,
       "Alt":"test",
       "IsDeleted":false,
-      "IsSync":false
-      "Metadata":JSON object as string
+      "IsSync":false,
+      "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
 
@@ -175,6 +175,6 @@ The result will include the unique creative ID that can be used to update or rem
       "Alt":"test",
       "IsDeleted":false,
       "IsSync":false,
-      "Metadata":JSON object as string
+      "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
