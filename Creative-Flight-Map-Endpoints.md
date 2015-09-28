@@ -193,7 +193,8 @@ The result will include the unique creative ID that can be used to update or rem
         "AdTypeId":1,
         "Alt":"test",
         "IsActive":true,
-        "ImageName":"longstring.jpg"
+        "ImageName":"longstring.jpg",
+        "ImageLink":"http://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
@@ -240,6 +241,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg"
+        "ImageLink":"http://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"max\"",
       "DistributionType":1,
@@ -307,6 +309,7 @@ The result will include the unique creative ID that can be used to update or rem
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg"
+        "ImageLink":"http://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"luke\"",
       "DistributionType":1,
@@ -354,6 +357,7 @@ No parameters are needed. The Flight-Creative Map Id is required in the URL, not
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg"
+        "ImageLink":"http://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"sookie\"",
       "DistributionType":1,
