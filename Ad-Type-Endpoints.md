@@ -120,7 +120,9 @@ result = client.ad_types.list(channel_id)
 
 **Parameters**
 
-This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. For example, the following could be used to create a new ad type:
+This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. [This list](https://github.com/adzerk/adzerk-api/wiki/Ad-Types) shows adTypeIDs for standard IAB types.
+
+For example, the following could be used to create a new ad type:
 
     adtype={
       "Width":"100",
