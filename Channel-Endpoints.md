@@ -127,6 +127,8 @@ curl:
 
 **PUT http://api.adzerk.net/v1/channel/12345**
 
+This sets a pre-existing channel with new properties.
+
 **Parameters**
 
 You should submit the properties below wrapped in a 'channel' object. For example, the following could be used to update a channel:
@@ -155,12 +157,21 @@ The result will include the unique channel ID that can be used to update or remo
       "Keywords":"test, another test",
       "CPM":10.00,
       "AdTypes":[0,1,2,3,4]
+      "IsDeleted": false,
+      "CustomTargeting": null
     }
+
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel/12345 -d 'channel={"Id":19882,"Title":"New Channel Name","Engine":"0","AdTypes":[5]}'`
+
 
 ## Get Channel
 ***
 
 **GET http://api.adzerk.net/v1/channel/12345**
+
+This returns the properties for a given channelId.
 
 **Parameters**
 
@@ -176,10 +187,19 @@ The result will include the unique channel ID that can be used to update or remo
       "Keywords":"test, another test",
       "CPM":10.00,
       "AdTypes":[0,1,2,3,4]
+      "IsDeleted": false,
+      "CustomTargeting": null
     }
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/19882`
+
 
 ## Delete Channel
 ***
+
+This removes a channel from your network. 
 
 **GET http://api.adzerk.net/v1/channel/12345/delete**
 
