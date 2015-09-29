@@ -5,25 +5,42 @@
 
 **GET http://api.adzerk.net/v1/channel**
 
-Here is the result of that call in JSON:
+This returns a list of all channels in your network. Here is the result of that call in JSON:
 
-    {
-      "TotalPages":1,
-      "Items":[{
-        "CPM":1.0,
-        "AdTypes":[2,3,6,8,9,24],
-        "Engine":"CPM",
-        "Commission":0,
-        "Title":"Test Channel",
-        "Id":1127
-      }]
-    }
+ {
+    "page": 1,
+    "pageSize": 10,
+    "totalPages": 1,
+    "totalItems": 9,
+    "items": [
+        {
+            "Id": 1234,
+            "Title": "All Sites",
+            "Commission": 0,
+            "Engine": "CPM",
+            "CPM": 0,
+            "AdTypes": [
+                4,
+                5,
+                6,
+                9,
+                13
+            ],
+            "IsDeleted": false,
+            "CustomTargeting":""
+        },...
+
+curl: 
+
+`curl -X GET -H "X-Adzerk-ApiKey:708B86FBA86AEA4927A90B9A91BB00C43475" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel`
 
 
 ## Create Channel
 ***
 
 **POST http://api.adzerk.net/v1/channel**
+
+This adds a new channel to your network. By default, an `All Sites` channel is created with your network, which cannot be deleted.
 
 **Parameters**
 
@@ -36,21 +53,22 @@ You should post the properties below wrapped in a 'channel' object. For example,
       "Keywords":"test, another test",
       "CPM":10.00,
       "AdTypes":[0,1,2,3,4]
+      "CustomTargeting":"\"something\" = true"
     }
 
 Properties:
 
-**Title** - string - The title of the channel.
+**Title** - string - The title of the channel. **Required**
 
-**Commission** - integer - The commission that you intend to give to publishers for this channel.
+**Commission** - integer - Deprecated.
 
-**Engine** - string - The type of engine you want to run. Should either use "CPM", "CPI", or "FIXED".
+**Engine** - string - Deprecated. **Required. Set value to 0.**
 
 **Keywords** - string - The keywords that you want to target with this channel. Separate with commas.
 
-**CPM** - float or decimal - The price per thousand impressions.
+**CPM** - float or decimal - Deprecated. **Required. Set value to 0.**
 
-**AdTypes** - array of integers - The type of ads you want this channel to use. The integer for each ad is mapped as follows:
+**AdTypes** - array of integers - **Required** The type of ads you want this channel to use. Here are example adTypeIds using IAB standard sizes: 
 
     (1) Button 1 and Text - 120px by 90px
     (2) Button 1 - 120px by 90px
@@ -81,7 +99,7 @@ Properties:
     (27) Half Island - 300px by 125px
     (28) 850x250 - 850px by 250px
 
-
+**Custom Targeting** - string - A Zerkel query that filters all requests eligible to serve to the channel.
 
 The result will include the unique channel ID that can be used to update or remove the channel in the future. Here is a sample result:
 
@@ -92,8 +110,11 @@ The result will include the unique channel ID that can be used to update or remo
       "Engine":"CPM",
       "Keywords":"test, another test",
       "CPM":10.00,
-      "AdTypes":[0,1,2,3,4]
+      "AdTypes":[0,1,2,3,4],
+      "IsDeleted":false,
+      "CustomTargeting":"\"something\" = true"
     }
+
 
 ## Update Channel
 ***
