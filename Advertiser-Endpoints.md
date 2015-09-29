@@ -5,17 +5,28 @@
 
 **GET http://api.adzerk.net/v1/advertiser**
 
-Here is the result of that call in JSON:
+This returns a JSON object of all the advertisers in your network. Here is the result of that call in JSON:
 
     {
+      "page": 1,
+      "pageSize": 10,
       "totalPages":1,
-      "Items":[{
-        "Title":"Test advertiser",
-        "Id":123,
-        "IsDeleted":false,
-        "IsActive":true
-      }]
+      "totalItems":1,
+      "items":[
+        {
+            "Id":123,
+            "Title":"Test advertiser",
+            "IsActive":true
+            "IsDeleted":false,
+        }
+      ]
     }
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser`
+
+
 
 ## Create Advertiser
 ***
@@ -43,11 +54,16 @@ Properties:
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
     {
-      "Id":123,
-      "Title":"Test advertiser",
-      "IsActive":true,
-      "IsDeleted":false
+    "Id": 12345,
+    "Title": "Test advertiser",
+    "IsActive": true,
+    "IsDeleted": false,
     }
+
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true}'`
+
 
 ## Update Advertiser
 ***
@@ -78,6 +94,11 @@ The result will include the unique advertiser ID that can be used to update or r
       "IsDeleted":false
     }
 
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:708B86FBA86AEA4927A90B9A91BB00C43475' http://api.adzerk.net/v1/advertiser/98317 -d 'advertiser={"Id":98317,"Title":"Test advertiser","IsActive":true}'`
+
+
 ## Get Advertiser
 ***
 
@@ -96,6 +117,7 @@ The result will include the unique advertiser ID that can be used to update or r
       "IsDeleted":false
     }
 
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser/123`
 
 ## Search Advertiser
 ***
