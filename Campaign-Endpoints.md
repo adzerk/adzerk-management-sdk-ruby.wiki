@@ -5,27 +5,39 @@
 
 **GET http://api.adzerk.net/v1/campaign**
 
+This returns a list of all campaigns in your account.
+
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":13,
-      "Items":[{
-        "EndDate":"/Date(1285473600000-0400)/",
-        "AdvertiserId":391,
-        "Name":"New Campaign",
-        "Id":820,
-        "IsDeleted":false,
-        "StartDate":"/Date(1282881600000-0400)/",
-        "Price":0,
-        "IsActive":true,
-        "SalespersonId":1234
-      }]
+        "page": 1,
+        "pageSize": 10,
+        "totalPages": 5,
+        "totalItems": 43,
+        "items": [
+            {
+                "Id": 1234,
+                "Name": "Test campaign",
+                "StartDate": "2012-06-29T15:41:00",
+                "IsActive": true,
+                "Price": 0,
+                "AdvertiserId": 1234,
+                "IsDeleted": false,
+                "SalespersonId": 1234 
+            }
+        ]
     }
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/campaign`
 
 ## Create Campaign
 ***
 
 **POST http://api.adzerk.net/v1/campaign**
+
+This creates a new campaign in your network. You can include pre-existing flights, or you can pass in a blank array.
 
 **Parameters**
 
@@ -35,25 +47,15 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "EndDate":"12/31/2011",
       "AdvertiserId":123,
       "Name":"Test",
-      "Flights":[{
-        "EndDate":"12/31/2011",
-        "ChannelId":1234,
-        "PriorityId":1234,
-        "Keywords":"test, test2",
-        "Name":"Test Flight",
-        "IsDeleted":false,
-        "StartDate":"1/1/2011",
-        "Price":"5.00",
-        "Impressions":10000,
-        "NoEndDate":false
-      }],
+      "flights":[],
       "IsDeleted":false,
       "StartDate":"1/1/2011",
       "Price":"10.00",
       "IsActive":false,
-      "SalespersonId":1234
+      "SalespersonId":1234,
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
+
 
 Properties:
 
@@ -71,7 +73,7 @@ Properties:
 
 **Price** - float/decimal - The price at which the campaign was purchased.
 
-**Flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation. **Required**
+**flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation. **Required**
 
 **SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
 
@@ -82,44 +84,41 @@ Properties:
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
-      "Id":1194,
+      "Id":1234,
       "Name":"Test",
-      "StartDate":"\/Date(1293858000000-0500)\/",
-      "EndDate":"\/Date(1325307600000-0500)\/",
-      "IsActive":false,
+      "StartDate":"/Date(1293840000000)/",
+      "EndDate":null, 
+      "IsActive":true,
       "Price":10.00,
       "AdvertiserId":123,
       "Flights":[],
       "IsDeleted":false,
-      "SalespersonId":1234
+      "SalespersonId":1234,
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
     }
+
+
+curl: 
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign -d 'campaign={"Name":"test","StartDate":"1/1/2011","AdvertiserId":12345,"Price":0.1,"IsActive":true,"flights":[]}'`
+
 
 ## Update Campaign
 ***
 
 **PUT http://api.adzerk.net/v1/campaign/12345**
 
+Updates a pre-existing campaign with new parameters.
+
 **Parameters**
 
-You should submit the properties below wrapped in a 'campaign' object. For example, the following could be used to update a campaign:
+You should submit the properties below wrapped in a 'campaign' object. Name, Id, StartDate, and AdvertiserId are required. For example, the following could be used to update a campaign:
 
     campaign={
       "Id":1234,
       "EndDate":"12/31/2011",
       "AdvertiserId":123,
       "Name":"Test",
-      "Flights":[{
-        "EndDate":"12/31/2011",
-        "ChannelId":1234,
-        "Keywords":"test, test2",
-        "Name":"Test Flight",
-        "IsDeleted":false,
-        "StartDate":"1/1/2011",
-        "Price":"5.00",
-        "Impressions":10000,
-        "NoEndDate":false
-      }],
       "IsDeleted":false,
       "StartDate":"1/1/2011",
       "Price":"10.00",
@@ -134,22 +133,30 @@ See the properties in the Create section above.
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
-      "Id":1234,
-      "Name":"Test",
-      "StartDate":"\/Date(1293858000000-0500)\/",
-      "EndDate":"\/Date(1325307600000-0500)\/",
-      "IsActive":false,
-      "Price":10.00,
-      "AdvertiserId":123,
-      "Flights":[],
-      "IsDeleted":false,
-      "SalespersonId":1234
+        "Id": 123456,
+        "Name": "Test",
+        "StartDate": "/Date(1420070400000)/",
+        "EndDate": null,
+        "IsActive": true,
+        "Price": 0,
+        "AdvertiserId": 84825,
+        "Flights": null,
+        "IsDeleted": false,
+        "SalespersonId": null,
+        "CustomFieldsJson": null
     }
+
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/123456 -d 'campaign={"Name":"Test2","Id":123456,"StartDate":"1/1/2015","AdvertiserId":12345,"IsActive":true}'`
+
 
 ## Get Campaign
 ***
 
 **GET http://api.adzerk.net/v1/campaign/12345**
+
+This returns parameters for a given campaignId. 
 
 **Parameters**
 
@@ -160,18 +167,22 @@ The result will include the unique site ID that can be used to update or remove 
     {
       "Id":1234,
       "Name":"Test",
-      "StartDate":"\/Date(1293858000000-0500)\/",
-      "EndDate":"\/Date(1325307600000-0500)\/",
+      "StartDate":"/Date(1420070400000)/",
+      "EndDate": null,
       "IsActive":false,
       "Price":10.00,
       "AdvertiserId":123,
       "Flights":[],
       "IsDeleted":false,
-      "SalespersonId":1234
+      "SalespersonId":1234,
+      "CustomFieldsJson": null
     }
+
 
 ## Search Campaigns
 ***
+
+This returns campaign properties via a search on the campaign's Name.
 
 **POST http://api.adzerk.net/v1/campaign/search**
 
@@ -211,3 +222,7 @@ The result will be a JSON list of all campaigns for which the value of campaignN
             "SalespersonId":1234
 	    }]
     }
+
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/search -d 'campaignName=test'`
