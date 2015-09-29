@@ -182,9 +182,9 @@ The result will include the unique site ID that can be used to update or remove 
 ## Search Campaigns
 ***
 
-This returns campaign properties via a search on the campaign's Name.
-
 **POST http://api.adzerk.net/v1/campaign/search**
+
+This returns campaign properties via a search on the campaign's Name.
 
 **Parameters**
 
