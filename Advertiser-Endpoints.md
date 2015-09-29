@@ -140,3 +140,5 @@ If no advertiser is found, the result will contain an empty `Items` object:
         "TotalItems": 0,
         "Items": []
     }
+
+Example curl request: `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
