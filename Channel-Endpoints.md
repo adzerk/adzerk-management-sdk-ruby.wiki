@@ -117,6 +117,10 @@ The result will include the unique channel ID that can be used to update or remo
       "CustomTargeting":"\"something\" = true"
     }
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel -d 'channel={"Title":"Test channel","Engine":"0","AdTypes":[5]}'`
+
 
 ## Update Channel
 ***
