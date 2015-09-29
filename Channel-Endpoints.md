@@ -7,28 +7,30 @@
 
 This returns a list of all channels in your network. Here is the result of that call in JSON:
 
- {
-    "page": 1,
-    "pageSize": 10,
-    "totalPages": 1,
-    "totalItems": 9,
-    "items": [
-        {
-            "Id": 1234,
-            "Title": "All Sites",
-            "Commission": 0,
-            "Engine": "CPM",
-            "CPM": 0,
-            "AdTypes": [
-                4,
-                5,
-                6,
-                9,
-                13
-            ],
-            "IsDeleted": false,
-            "CustomTargeting":""
-        },...
+    {
+       "page": 1,
+       "pageSize": 10,
+       "totalPages": 1,
+       "totalItems": 9,
+       "items": [
+           {
+               "Id": 1234,
+               "Title": "All Sites",
+               "Commission": 0,
+               "Engine": "CPM",
+               "CPM": 0,
+               "AdTypes": [
+                   4,
+                   5,
+                   6,
+                   9,
+                   13
+               ],
+               "IsDeleted": false,
+               "CustomTargeting":""
+           },...
+     }
+
 
 curl: 
 
