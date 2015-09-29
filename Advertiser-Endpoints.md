@@ -33,6 +33,8 @@ curl:
 
 **POST http://api.adzerk.net/v1/advertiser**
 
+This creates a new advertiser for your network.
+
 **Parameters**
 
 You should post the properties below wrapped in a 'advertiser' object. For example, the following could be used to create a new advertiser:
@@ -70,6 +72,8 @@ curl:
 
 **PUT http://api.adzerk.net/v1/advertiser/123**
 
+This updates the properties of an advertiser in your network that has already been created.
+
 **Parameters**
 
 You should submit the properties below wrapped in a 'advertiser' object. For example, the following could be used to update a advertiser:
@@ -104,6 +108,8 @@ curl:
 
 **GET http://api.adzerk.net/v1/advertiser/123**
 
+This returns the properties of an advertiser.
+
 **Parameters**
 
 No parameters are needed. As long as the URL has the advertiser Id and it belongs to your network, you'll receive the advertiser object you requested.
@@ -125,6 +131,8 @@ curl:
 ***
 
 **POST http://api.adzerk.net/v1/advertiser/search**
+
+This returns advertiser properties via a search on the advertiser's `Title`.
 
 **Parameters**
 
