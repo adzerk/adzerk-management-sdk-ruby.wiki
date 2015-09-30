@@ -26,7 +26,7 @@ Properties:
 #### Example Parameters
 Here is a sample criteria object that will generate a daily report for the Advertiser with an id of 12 grouped by campaign:
 
-`criteria={'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day','campaignId'], 'Parameters': [{'brandId': 12}]}`
+`criteria={"StartDate": "1/1/2011", "EndDate": "5/16/2011", "GroupBy": ["day","campaignId"], "Parameters": [{"brandId": 12}]}`
 
 
 ### Result
