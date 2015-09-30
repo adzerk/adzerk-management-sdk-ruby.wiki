@@ -237,6 +237,7 @@ No parameters, aside from the channel id in the url.
         "IsDeleted": false,
         "SelectionAlgorithm": 1
     },...
+]
 ```
 
 Properties:
