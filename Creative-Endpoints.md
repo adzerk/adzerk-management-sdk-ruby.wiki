@@ -64,19 +64,19 @@ You should post the properties below wrapped in a 'creative' object. For example
 
 Properties:
 
-**Title** - string - *Required* A short description of the creative.
+**Title** - string - A short description of the creative. **Required** 
 
 **ImageName** - string (optional) - The file name as it's stored in our database. It's not needed to create a creative, but it will be passed back to you in the result view. If you manually enter a string in, it will result in a null string.
 
 **Url** - string (optional) - This field is the url that you want your ad to redirect to.
 
-**Body** - string - *Required* This is the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad. In the UI, it's referenced as "Text". If you are not using this in the creative, you can pass in an empty string: `""`
+**Body** - string -  This is the body text that's displayed with the "Button 1 and Text - 120px by 90px" ad. In the UI, it's referenced as "Text". If you are not using this in the creative, you can pass in an empty string: `""` **Required**
 
-**AdvertiserId** - integer - *Required* The advertiser id. You can obtain this using the [[Advertiser endpoints]].
+**AdvertiserId** - integer - The advertiser id. You can obtain this using the [[Advertiser endpoints]]. *Required*
 
 **IsActive** - boolean - True or false value that indicates whether the creative is eligible to be served.
 
-**AdTypeId** - integer - *Required* Refers to the size of the creative. These id's are specified in [[Ad Types]]
+**AdTypeId** - integer - Refers to the size of the creative. These id's are specified in [[Ad Types]]. **Required** 
 
 **Alt** - string - Alt-text, i.e. the text that's displayed when you hover over an ad.
 
