@@ -205,10 +205,18 @@ This removes a channel from your network.
 
 **Parameters**
 
-No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive a "Successfully deleted" message.
+No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive the message:
+
+`"Successfully deleted"`
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/delete`
 
 ## Get Channel Priorities
 ***
+
+This lists all the priorities for a given channel.
 
 **GET http://api.adzerk.net/v1/channel/12345/priorities**
 
@@ -221,19 +229,28 @@ No parameters, aside from the channel id in the url.
 
 ```
 [
-  {
-    "Id": 321,
-    "Name": "High Priority",
-    "ChannelId": 12345,
-    "Weight": 1,
-    "IsDeleted": false
-  },
-  {
-    "Id": 322,
-    "Name": "Low Priority",
-    "ChannelId": 12345,
-    "Weight": 10,
-    "IsDeleted": false
-  }
-]
+    {
+        "Id": 12345,
+        "Name": "Sponsorship",
+        "ChannelId": 12345,
+        "Weight": 1,
+        "IsDeleted": false,
+        "SelectionAlgorithm": 1
+    },...
 ```
+
+Properties:
+
+**Weight** - integer - The ranking of a priority within a channel. Priorities with lower numbers will be given the first chance to serve. Range is from 1 to 100. 
+
+**SelectionAlgorithm** - integer - Determines how ads in a priority are chosen by the ad serving engine. Can only be set at the time of priority creation and cannot be changed. Values:
+
+    (0) Lottery (also represented as null)
+    (1) Auction
+    (2) Ad Chain Ordered
+    (3) Ad Chain Optimized
+    (4) Lottery With Outbid
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/priorities`
