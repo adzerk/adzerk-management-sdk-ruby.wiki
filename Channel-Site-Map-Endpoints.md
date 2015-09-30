@@ -5,25 +5,32 @@
 
 **GET http://api.adzerk.net/v1/channelSite**
 
-Here is the result of that call in JSON:
+Returns a list of all channel site maps (associations between a site and channels) in your account. Here is the result of that call in JSON:
 
     {
-      "TotalPages":1,
-      "Items":[{
-        "ChannelId":1234,
-        "SiteId":3456,
-        "Priority":10
-      }],
-      "PageNumber":1,
-      "PageSize":10,
-      "TotalItems":1
+        "page": 1,
+        "pageSize": 10,
+        "totalPages": 5,
+        "totalItems": 42,
+        "items": [
+            {
+                "SiteId": 12345,
+                "ChannelId": 1234,
+                "Priority": 10
+            },...
     }
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channelSite`
 
 
 ## Create Channel Site Map
 ***
 
 **POST http://api.adzerk.net/v1/channelSite**
+
+Creating a channel site map links a site to a channel, which makes ads that have been targeted to a channel eligible to serve to the site. 
 
 **Parameters**
 
@@ -41,22 +48,30 @@ Properties:
 
 **ChannelId** - integer - The identification number for the [[Channel Endpoints]].
 
-**Priority** - integer - This is different from the [[Priority Endpoint]]. It's the priority that the channel should run.
+**Priority** - integer - Also known as **affinity**. This is different from the [[Priority Endpoint]]. When a site belongs to multiple channels, this priority sets which channel should be requested first.
 
-**FixedPaymentAmount** - decimal (optional) - Only use this is you know that you need it. It's specific to the Network Tools application in the Adzerk Marketplace. Sets the fixed payment amount for a site.
+**FixedPaymentAmount** - decimal - Deprecated
 
-The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+Here is a sample result:
 
     {
       "SiteId":1234,
       "ChannelId":2345,
+      "FixedPaymentAmount":null,
       "Priority":10,
     }
+
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' api.adzerk.net/v1/channelSite -d 'channelSite={"SiteId":123456,"ChannelId":12345,"Priority":5}'`
+
 
 ## Update Channel Site Map
 ***
 
 **PUT http://api.adzerk.net/v1/channelSite**
+
+This is used to update a channel site map with a new priority.
 
 **Parameters**
 
@@ -72,35 +87,51 @@ Properties:
 
 See the properties in the Create section above.
 
-The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
+Here is a sample result:
 
     {
       "SiteId":1234,
       "ChannelId":2345,
+      "FixedPaymentAmount":null,
       "Priority":10,
     }
+
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' api.adzerk.net/v1/channelSite -d 'channelSite={"SiteId":123456,"ChannelId":12345,"Priority":6}'`
+
 
 ## Get Channel Site Map
 ***
 
 **GET http://api.adzerk.net/v1/channel/1234/site/2345**
 
+Returns the channel site map for a specific siteId and channelId.
+
 **Parameters**
 
-No parameters are needed. As long as the URL has the site Id, the channel Id, and it belongs to your network, you'll receive the object you requested.
+No parameters are needed. As long as the URL has the siteId, the channelId, and it belongs to your network, you'll receive the object you requested.
 
 Here is a sample result:
 
     {
       "SiteId":1234,
       "ChannelId":2345,
+      "FixedPaymentAmount":null,
       "Priority":10,
     }
 
-## Search for Sites in a Channel
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/site/123456`
+
+
+## List Sites in a Channel
 ***
 
 **GET http://api.adzerk.net/v1/sitesInChannel/1234**
+
+This returns all SiteIds associated with a given Channel.
 
 **Parameters**
 
@@ -112,10 +143,16 @@ Here is a sample result:
       "SiteIds":[1234, 3456]
     }
 
-## Search for Channels
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/sitesInChannel/12345`
+
+## List Channels for a Site
 ***
 
 **GET http://api.adzerk.net/v1/channelsInSite/1234**
+
+This returns all ChannelIds associated with a given Site.
 
 **Parameters**
 
@@ -127,10 +164,23 @@ Here is a sample result:
       "ChannelIds":[1234, 3456]
     }
 
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channelsInSite/123456`
+
 ## Delete Channel Site Map
 ***
 
 **GET http://api.adzerk.net/v1/channel/1234/site/123/delete**
 
+This removes the association of a site and channel.
+
 **Parameters**
-No parameters are needed. You'll receive either a "Successfully Deleted" message or an error message.
+
+No parameters are needed. You'll receive the message:
+
+`"Successfully deleted."`
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/site/123456/delete`
