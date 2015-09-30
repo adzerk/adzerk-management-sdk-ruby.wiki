@@ -38,6 +38,12 @@ Returns an object with a single property, Id, which represents the GUID of the q
 
 Note: Report ids will only persist for 30 days from creation.
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/report/queue -d 'criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}'`
+
+
+
 ## Poll for the result of a queued report
 ***
 
