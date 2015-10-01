@@ -82,6 +82,8 @@ Properties:
 
 **IsDeleted** - boolean - True or false value that indicates whether the creative is deleted.
 
+**IsSync** - boolean - Deprecated
+
 **IsHTMLJS** - boolean (optional) - True or false value that indicates whether or not you want to override the image with an HTML or Javascript ad. If this value is true, the ScriptBody field should have a value.
 
 **ScriptBody** - string (optional) - If the IsHTMLJS field is provided and is true, then this field needs to be filled in with a HTML/Javascipt ad.
@@ -130,6 +132,8 @@ curl:
 
 **PUT http://api.adzerk.net/v1/creative/12345**
 
+This updates a creative with new parameters.
+
 **Parameters**
 
 You should submit the properties below wrapped in a 'creative' object. For example, the following could be used to update a creative:
@@ -166,15 +170,22 @@ The result will include the unique creative ID that can be used to update or rem
       "AdTypeId":1,
       "Alt":"test",
       "IsDeleted":false,
-      "IsSync":false,
+      "IsSync":null,
+      "IsHTMLJS": false,
       "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
+
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/creative/12345 -d 'creative={"Id":12345,"AdvertiserId":12345,"Title":"The Great API Creative","Url":"http://www.adzerk.com","Body":"\"\"","IsActive":true,"AdTypeId":5,"Alt":"New alt tag"}'`
 
 ## Get Creative
 ***
 
 **GET http://api.adzerk.net/v1/creative/12345**
+
+This returns the properties for a specific creative.
 
 **Parameters**
 
@@ -193,7 +204,13 @@ The result will include the unique creative ID that can be used to update or rem
       "AdTypeId":1,
       "Alt":"test",
       "IsDeleted":false,
-      "IsSync":false,
+      "IsSync":null,
+      "IsHTMLJS":true,
+      "ScriptBody": "The Great API Content",
       "Metadata":JSON object as string,
       "ImageLink":"http://somecdn.com/somelongstring.jpg"
     }
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/creative/123456`
