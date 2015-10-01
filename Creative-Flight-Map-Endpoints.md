@@ -1,64 +1,85 @@
-You'll want to use these endpoints if you need to map a flight to a creative.
+# Creative Flight Map (Ads)
 
-# Creative Flight Map
+Creative flight maps link creatives to a specific flight, which enables them to serve. Once these are linked, the mapped objects are called **ads**.
 
-## List Creatives
+
+## List Ads
 ***
+
+This lists all the ads for a given flight.
 
 **GET http://api.adzerk.net/v1/flight/1234/creatives**
 
-Here is the result of that call in JSON:
+Here is the result of that call in JSON. Note that depending on the settings of the ad, not all of these properties will be present (such as `IsGoalOverride`):
 
-    {
-      "TotalPages":1,
-      "Items":[{
-        "Id":12345,
-        "CampaignId":123,
-        "MapId":123,
-        "PublisherAccountId":123,
-        "IsDeleted":false,
-        "Percentage":0,
-        "Iframe":false,
-        "Creative":{
-          "AdvertiserId":123,
-          "Body":"Test",
-          "SiteId":123,
-          "Url":"http://adzerk.com",
-          "Title":"Test creative",
-          "IsSync":false,
-          "Id":12345,
-          "IsDeleted":false,
-          "AdTypeId":1,
-          "Alt":"test",
-          "IsActive":true,
-          "ImageName":"longstring.jpg",
-          "IsHTMLJS":true,
-          "ScriptBody":"<html></html>",
-          "ImageLink":"http://yourcdn.com/longstring.jpg"
-        },
-        "CustomTargeting": "$keywords contains \"lorelai\"",
-        "DistributionType":1,
-        "IsActive":true,
-        "ZoneId":0,
-        "FlightId":1234,
-        "ActiveKeywords":[],
-        "IsGoalOverride": true,
-        "GoalType": 1,
-        "Impressions": 200000,
-        "IsStartEndDateOverride": true,
-        "StartDate": "/Date(1430481600000)/",
-        "EndDate": "/Date(1430827200000)/"
-      }]
-    }
+```
+{
+    "page": 1,
+    "pageSize": 10,
+    "totalPages": 1,
+    "totalItems": 1,
+    "items": [
+        {
+            "Id": 123456,
+            "CampaignId": 123456,
+            "FlightId": 123456,
+            "ZoneId": 0,
+            "SiteId": 0,
+            "PublisherAccountId": 0,
+            "Impressions": 100,
+            "Percentage": 0,
+            "DistributionType": 1,
+            "IsDeleted": false,
+            "IsActive": true,
+            "Creative": {
+                "Id": 1234567,
+                "Title": "This is My Name",
+                "ImageName": "",
+                "Url": "http://www.thisismyurl.com",
+                "Body": "",
+                "AdvertiserId": 12345,
+                "IsActive": true,
+                "AdTypeId": 5,
+                "Alt": "aren't I special",
+                "IsDeleted": false,
+                "IsSync": false,
+                "IsHTMLJS": true,
+                "ScriptBody": "JS or HTML content",
+                "Metadata": "{\"something\":true}",
+                "ImageLink": "https://static.adzerk.net/Advertisers/"
+            },
+            "CustomTargeting": "\"something\" = true",
+            "FreqCap": 0,
+            "FreqCapDuration": 0,
+            "FreqCapType": 0,
+            "StartDate": "2015-10-01T00:00:00",
+            "EndDate": "2015-10-22T00:00:00",
+            "GoalType": 2,
+            "IsGoalOverride": true,
+            "IsStartEndDateOverride": true,
+            "ActiveKeywords": [
+                "keyword1",
+                "keyword2"
+            ]
+        }
+    ]
+}
+```
+curl:
 
-## Create Creative Flight Map
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/flight/193456/creatives`
+
+
+## Create Ad
 ***
 
 **POST http://api.adzerk.net/v1/flight/1234/creative**
 
+This creates an ad, linking a creative to a flight.
+
 **Parameters**
 
-You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
+You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new ad:
 
     creative={
       "SizeOverride":false,
