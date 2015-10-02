@@ -231,7 +231,7 @@ The result will include the unique creative ID that can be used to update or rem
       "EndDate": "/Date(1430827200000)/"
     }
 
-## Update Creative
+## Update Ad
 ***
 
 **PUT http://api.adzerk.net/v1/flight/1234/creative/12345**
@@ -348,14 +348,14 @@ The result will include the unique creative ID that can be used to update or rem
 
 **CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
 
-## Get Flight-Creative Map
+## Get Ad
 ***
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345**
 
 **Parameters**
 
-No parameters are needed. The Flight-Creative Map Id is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  Here is a sample result:
+No parameters are needed. The Flight-Creative Map Id (Ad Id) is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  Here is a sample result:
 
     {
       "Id":12345,
