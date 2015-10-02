@@ -1,9 +1,13 @@
 # Forecasting Endpoints
 
+Forecasts return a report that shows projected and booked impressions over a future time period. Forecasts are most useful for a sales team booking directly sold impressions.
+
 ## Create a queued forecast
 ***
 
 **POST http://api.adzerk.net/v1/forecast/queue**
+
+This returns a GUID for the forecast. Refer to the [Reporting API](https://github.com/adzerk/adzerk-api/wiki/Reporting-API/) for more details.
 
 ###Parameters
 
@@ -11,9 +15,9 @@ You can specify the criteria for the report using an object titled "criteria".
 
 Properties:
 
-**StartDate** - Date - The start date for the forecast. Must be in the future.
+**StartDate** - string - The start date for the forecast. Must be in the future.
 
-**EndDate** - Date - The end date for the forecast. Must be in the future.
+**EndDate** - string - The end date for the forecast. Must be in the future.
 
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a forecast. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
@@ -22,7 +26,7 @@ Properties:
 #### Example Parameters
 Here is a sample criteria object that will generate a forecast for a specific Channel: 
 
-`criteria={'StartDate': '1/1/2015', 'EndDate': '2/1/2015', 'Parameters': [{'channelId': 3547}]}`
+`criteria={'StartDate': '1/1/2015', 'EndDate': '2/1/2015', 'Parameters': [{'channelId': 1234}]}`
 
 ### Result
 Returns an object with a single property, Id, which represents the GUID of the queued forecast.
@@ -33,10 +37,16 @@ Returns an object with a single property, Id, which represents the GUID of the q
 
 Note: Report ids will only persist for 30 days from creation.
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/forecast/queue -d 'criteria={"StartDate":"11/01/2015","EndDate":"11/30/2015", "Parameters":[{"advertiserId":12345}]}'`
+
 ## Poll for the result of a queued forecast
 ***
 
 **GET http://api.adzerk.net/v1/forecast/queue/{id}**
+
+This returns a finished report from the GUID.
 
 ### Parameters
 Takes a single parameter in the URL, the GUID of a queued forecast.
@@ -129,3 +139,7 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
 **MediaPlanStatus** - Pitched = 1, Reserved = 2, Approved = 3, Trafficked = 4, ClosedLost = 5
 
 **MediaPlanBookedPct** - An integer indicating how likely a media plan will be booked.
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/forecast/queue/97cc474a-5b80-4d8a-828c-b04c90f028e6`
