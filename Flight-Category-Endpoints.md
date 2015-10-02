@@ -28,7 +28,7 @@ The result will include the unique Category ID that can be used to remove the Ca
 
 curl:
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/123456/category -d 'category={"Id":616145,"Name":"stuff"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/123456/category -d 'category={"Id":123456,"Name":"stuff"}'`
 
 
 ## List Categories for a Flight
@@ -59,7 +59,7 @@ The result will look like this:
 
 curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/616145/categories`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/123456/categories`
 
 
 ## List Categories for a Network
