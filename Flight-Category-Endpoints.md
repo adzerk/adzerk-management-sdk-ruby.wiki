@@ -59,7 +59,7 @@ The result will look like this:
 
 curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:708B86FBA86AEA4927A90B9A91BB00C43475" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/616145/categories`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/616145/categories`
 
 
 ## List Categories for a Network
