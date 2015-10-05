@@ -1,7 +1,7 @@
-Welcome to the Adzerk Management API! Before we get started, there are several other resources that can help you develop on the Adzerk platform in addition to the API documentation:
+Welcome to the Adzerk Management API! Before we get started, be aware of several other resources that can help you develop on the Adzerk platform in addition to the API documentation:
 
 - The [Adzerk Knowledge Base](http://help.adzerk.com) explains Adzerk features and best practices in depth, and it also contains the documentation for our other APIs, such as the [Native Ads API](http://help.adzerk.com/hc/en-us/sections/200425759-Native-Ads-API).
-- If you have questions about the API, the fastest way to get in touch with our team is by writing Adzerk support at "support" AT "adzerk" dot "com". You are welcome to open pull requests as well.
+- If you have questions about the API or would like to open issues, the fastest way to get in touch with our team is by writing Adzerk support at "support" AT "adzerk" dot "com". You are welcome to open pull requests as well.
 
 ## Generating an API Key
 
@@ -17,33 +17,46 @@ To authenticate with the Adzerk API, the API Key must be passed as a header with
 
 Your API Key is the same as a username/password so be sure to treat it the same way!
 
-You may also have to specify content-type header as "application/x-www-form-urlencoded" depending on what platform you're using.  Also note that you may be required to url-encode special characters.
+Although it is only required for certain applications, you should specify the `content-type header` as `application/x-www-form-urlencoded`.
 
-**All of your API requests need to use SSL to protect your key**
+**In production, all API requests need to use SSL to protect your key.**
 
-The next step is to decide what action you want to perform - in this example let's get a report for the month of May.
+## Endpoints
 
-First we need to craft the URL:
+The base domain of the management API is `http://api.adzerk.net/`. The current version is v1, so all requests in this documentation will be made to: `http://api.adzerk.net/v1/`.
 
-http://api.adzerk.net/
+## Data
 
-All API requests should use the api.adzerk.net domain. (this can be CNAMEd if needed)
+The Management API uses GET, POST, and PUT. 
 
-Then the version of the API (v1) and the resource we want to access:
+For POST and PUT endpoints, the data payload is structured as a form key (such as `criteria`) and a JSON object. The API takes the serialized data and passes it as form encoded where the key is the type of the data (in this case, `criteria`).
 
-http://api.adzerk.net/v1/report
+For example, POSTing to the endpoint `http://api.adzerk.net/v1/report/queue` to queue a report uses the following:
 
-Using this resource we can create a new report by using POST to send in a criteria object. *Currently the API only support JSON, but XML will soon be supported as well.*
+`criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}`
 
-The name of the object should be "critiera" and the following is the JSON format:
+In curl:
 
-`{'StartDate': '5/1/2011', 'EndDate': '5/30/2011', 'GroupBy': ['day']}`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/report/queue -d 'criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}'`
 
-These are just some of the available settings for full details see the Reporting API documentation.
 
-You can now execute the request and the results will be returned as a JSON object.
+## Response
 
-Here is a full example of using the API with RestSharp
+Responses are returned as JSON, with very few exceptions (such as the string `"Successfully Deleted"`.)
+
+A typical response from an advertiser endpoint:
+
+    {
+    "Id": 12345,
+    "Title": "Test advertiser",
+    "IsActive": true,
+    "IsDeleted": false,
+    }
+
+## Examples
+
+An example of pulling a report with RestSharp:
+
 
     var client = new RestClient();
     client.BaseUrl = "http://api.adzerk.net/v1/";
@@ -55,8 +68,15 @@ Here is a full example of using the API with RestSharp
     request.AddParameter("criteria", "{'StartDate': '1/1/2011', 'EndDate': '5/16/2011', 'GroupBy': ['day']}");
     RestResponse response = client.Execute(request);
 
-Or, with curl
 
-    curl -X POST -H "X-Adzerk-ApiKey:0223F375AE09CA4E55A82FFA241A23282485" -H "Content-Type=application/x-www-form-urlencoded" -d 'criteria={"StartDate": "1/1/2011", "EndDate": "5/16/2011", "GroupBy": ["day"], "Parameters":[]}' http://api.adzerk.net/v1/report
 
-When calling the API directly, it is important to note that although the data is formatted as JSON, the request itself is of content-type "application/x-www-form-urlencoded". Thus we must take the serialized data and pass it as form encoded where the key is the type of the data (in this case, "criteria").
+
+
+
+
+## Rate Limit
+
+
+## API Explorer
+
+Coming soon - an API Explorer that enables you to GET, POST and PUT to any of the API endpoints via a web form. [Follow Adzerk on Twitter](http://twitter.com/adzerk) or watch your inbox for the newsletter to learn when the API Explorer is available.
