@@ -1,29 +1,42 @@
 # Login Endpoints
 
+Logins are users in an Adzerk account.
+
 ## List logins
 ***
 
 **GET http://api.adzerk.net/v1/login**
 
+This returns a list of all users in your account.
+
 Here is the result of that call in JSON:
 
-    {
-      "PageNumber":1,
-      "PageSize":10,
-      "TotalPages":1,
-      "TotalItems":1,
-      "Items":[{
-        "Id":1234,
-        "Email":"test@adzerk.com",
-        "Password":"",
-        "Name":"John Doe"
-      }]
-    }
+    {  
+        "page":1,
+        "pageSize":10,
+        "totalPages":2,
+        "totalItems":15,
+        "items":[  
+            {  
+                "Id":1234,
+                "Email":"ddraper@adzerk.com",
+                "Password":"",
+                "Name":"Don Draper"
+            },...
+
+Note that passwords are not returned in the response, but are represented by empty strings.
+
+curl:
+
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login`
+
 
 ## Create login
 ***
 
 **POST http://api.adzerk.net/v1/login**
+
+This adds a new user to your account. 
 
 **Parameters**
 
@@ -31,25 +44,38 @@ You should submit the properties below wrapped in a 'login' object. For example,
 
 Properties:
 
-**Email** - string - The email used to login and used for alerts and notifications.
+**Email** - string - The email used to login and used for alerts and notifications. The API doesn't validate for domains or `@`, but if these are not included the user will not receive emails from Adzerk, including newsletters and ad serving alerts. **Required**
 
 **Name** - string - Friendly name of the user used for display in the application.
 
 **Password** - string
 
-The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
+The result will include the unique login ID that can be used to update or remove the login in the future. **Required** 
+
+Here is a sample result:
 
     {
         "Id":1234,
-        "Email":"test@adzerk.com",
-        "Password":"somehashedpassword",
-        "Name":"John Doe"
+        "Email":"ddraper@adzerk.com",
+        "Password":"password",
+        "Name":"Don Draper"
     }
+
+If a user with that email address already exists, a new login will not be created and the API will return: `{"message":"\"There is already an account associated with this email\""}`
+
+Note that the password will be returned as plaintext! Do **not** use this endpoint without HTTPS!
+
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+
 
 ## Update Login
 ***
 
 **PUT http://api.adzerk.net/v1/login/1234**
+
+This updates the name, email address, or password of a user.
 
 **Parameters**
 
@@ -63,15 +89,24 @@ The result will include the unique login ID that can be used to update or remove
 
     {
       "Id":1234,
-      "Email":"test@adzerk.com",
-      "Password":"somehashedpassword",
-      "Name":"John Doe"
+      "Email":"ddraper@adzerk.com",
+      "Password":"",
+      "Name":"Don Draper"
     }
+
+The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without HTTPS!
+
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+
 
 ## Get Login
 ***
 
 **GET http://api.adzerk.net/v1/login/12345**
+
+This returns the data for a specific user.
 
 **Parameters**
 
@@ -81,7 +116,11 @@ The result will include the unique login ID that can be used to update the login
 
     {
       "Id":1234,
-      "Email":"test@adzerk.com",
+      "Email":"ddraper@adzerk.com",
       "Password":"",
-      "Name":"John Doe"
+      "Name":"Don Draper"
     }
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234`
