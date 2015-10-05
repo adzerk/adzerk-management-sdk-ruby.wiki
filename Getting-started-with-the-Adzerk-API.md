@@ -69,12 +69,7 @@ An example of pulling a report with RestSharp:
     RestResponse response = client.Execute(request);
 
 
-
-
-
-
-
-## Rate Limit
+<!-- ## Rate Limit -->
 
 
 ## API Explorer
