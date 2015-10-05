@@ -1,8 +1,21 @@
-In this article we are going to cover how to get started with the Adzerk API.
+Welcome to the Adzerk Management API! Before we get started, there are several other resources that can help you develop on the Adzerk platform in addition to the API documentation:
 
-The first step to using the Adzerk API is to generate an API Key. Navigate to the Settings section of your Adzerk account and choose the API Keys tab. Click *Add a new API Key' and then copy the generated key to use in your code. 
+- The [Adzerk Knowledge Base](http://help.adzerk.com) explains Adzerk features and best practices in depth, and it also contains the documentation for our other APIs, such as the [Native Ads API](http://help.adzerk.com/hc/en-us/sections/200425759-Native-Ads-API).
+- If you have questions about the API, the fastest way to get in touch with our team is by writing Adzerk support at "support" AT "adzerk" dot "com". You are welcome to open pull requests as well.
 
-To authenticate with the Adzerk API the API Key must be passed as a header with the name "X-Adzerk-ApiKey" on every request. Your API Key is the same as a username/password so be sure to treat it the same way.
+## Generating an API Key
+
+The first step to using the Adzerk API is to generate an API Key:
+* Navigate to the Settings section of your Adzerk account and choose the API Keys tab. 
+* Click *Add a new API Key' and then copy the generated key to use in your code. 
+
+## Authenticating Requests
+
+To authenticate with the Adzerk API, the API Key must be passed as a header with the name `X-Adzerk-ApiKey` on every request. In curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:1234567890ABCDEF1234567890ABCDEF'`
+
+Your API Key is the same as a username/password so be sure to treat it the same way!
 
 You may also have to specify content-type header as "application/x-www-form-urlencoded" depending on what platform you're using.  Also note that you may be required to url-encode special characters.
 
