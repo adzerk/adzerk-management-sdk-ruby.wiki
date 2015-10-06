@@ -1,28 +1,41 @@
 # Priority Endpoint
 
+Priorities belong to a channel. They determine the order of flights the ad engine attempts to serve, as well as the ad selection mechanism for the flight.
+
+
 ## List Priorities
 ***
 
 **GET http://api.adzerk.net/v1/priority**
 
+This lists all the priorities in your network, along with the channel ID the priorities belong to.
+
 Here is the result of that call in JSON:
 
     {
-      "TotalPages":1,
-      "Items":[{
-        "Id":1234,
-        "Name":"High Priority",
-        "ChannelId":1234,
-        "Weight":10,
-        "IsDeleted":false,
-        "SelectionAlgorithm": 0
-      }]
-    }
+        "page": 1,
+        "pageSize": 10,
+        "totalPages": 5,
+        "totalItems": 46,
+        "items": [
+            {
+                "Id": 1234,
+                "Name": "High Priority",
+                "ChannelId": 1234,
+                "Weight": 1,
+                "IsDeleted": false
+            },...
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority`
 
 ## Create Priority
 ***
 
 **POST http://api.adzerk.net/v1/priority**
+
+This adds a new priority to a channel.
 
 **Parameters**
 
@@ -38,17 +51,17 @@ You should post the properties below wrapped in a 'priority' object. For example
 
 Properties:
 
-**Name** - string - The name used to describe the flight.
+**Name** - string - The name used to describe the flight. **Required**
 
-**ChannelId** - integer - The id of the channel you want to use. Can be accessed via the [[Channel Endpoints]]. 
+**ChannelId** - integer - The id of the channel you want to use. Can be accessed via the [[Channel Endpoints]]. **Required**
 
-**Weight** - integer - How hi of a priority you want this to be ranked.
+**Weight** - integer - The priority order within the channel. 1-100, 1 is highest priority. **Required** 
 
 **IsDeleted** - boolean - Indicates that the priority is deleted.
 
-**SelectionAlgorithm** - integer - default 0 - Choose which selector the ad engines use to select an ad from this priority.  **Note**: This may only be set on creation, this field cannot be updated.
+**SelectionAlgorithm** - integer - default 0 - Choose which selector the ad engines use to select an ad from this priority.  **Note**: This may only be set on creation, and this field cannot be updated. **Required**
 
-Check out our [Knowledge Base](http://help.adzerk.com/) for more on the selection process.
+Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/203330075-Adding-Priorities) for more on the selection process.
 
     0 Lottery
     1 Auction
@@ -66,11 +79,16 @@ The result will include the unique flight ID that can be used to update or remov
       "SelectionAlgorithm": 0
     }
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority -d 'priority={"Name":"Fun Priority","ChannelId":1234,"Weight":10,"IsDeleted":"false","SelectionAlgorithm":3}'`
 
 ## Update Priority
 ***
 
 **PUT http://api.adzerk.net/v1/priority/12345**
+
+This updates a priority with new properties.
 
 **Parameters**
 
@@ -101,11 +119,16 @@ The result will include the unique priority ID that can be used to update or rem
       "SelectionAlgorithm": 0
     }
 
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345 -d 'priority={"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'`
 
 ## Get Priority
 ***
 
 **GET http://api.adzerk.net/v1/priority/12345**
+
+This returns properties for a specific priority.
 
 **Parameters**
 
@@ -122,12 +145,26 @@ The result will include the unique priority ID that can be used to update or rem
       "SelectionAlgorithm": 0
     }
 
+curl:
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345` 
+
+
 ## Delete Priority
 ***
 
 **GET http://api.adzerk.net/v1/priority/12345/delete**
 
+This removes a priority from the channel.
+
 **Parameters**
-This will remove an ad type from the specified channel.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
+None. 
+
+This will return the message:
+
+`"Successfully deleted"`
 
 **Note**: Deleting a priority will cause all ads in the priority to stop serving.
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345/delete` 
