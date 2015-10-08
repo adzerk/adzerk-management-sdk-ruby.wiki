@@ -5,26 +5,39 @@
 
 **GET http://api.adzerk.net/v1/zone**
 
+This returns a list of all the zones in your network. 
+
 Here is the result of that call in JSON:
-
     
+    {  
+        "page":1,
+        "pageSize":10,
+        "totalPages":1,
+        "totalItems":4,
+        "items":[  
+            {  
+                "Id":12345,
+                "Name":"This is a Network Zone",
+                "IsDeleted":false
+            },
+            {  
+                "Id":12346,
+                "Name":"This is a Site Zone",
+                "SiteId":1234,
+                "IsDeleted":false
+            },...
 
-    {
-      "PageNumber":1,
-      "PageSize":10,
-      "TotalPages":1,
-      "TotalItems":1,
-      "Items":[{
-        "Id":1234,
-        "Name":"Test Zone",
-        "SiteId":123
-      }]
-    }
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone`
+
 
 ## Create Zone
 ***
 
 **POST http://api.adzerk.net/v1/zone**
+
+This adds a new zone to your network. You can choose to create a zone as either a Site Zone (used by only a single site) or a Network Zone (available to any site in your network.) 
 
 **Parameters**
 
@@ -37,9 +50,9 @@ You should post the properties below wrapped in a 'zone' object. For example, th
 
 Properties:
 
-**Name** - string - The name used to describe the zone.
+**Name** - string - The name used to describe the zone. *Required*
 
-**SiteId** - string - The ID of the site that can be created using [[Site Endpoints]].
+**SiteId** - string - The ID of the site that can be created using [[Site Endpoints]]. To create a network zone, do not include a SiteId. 
 
 **IsDeleted** - boolean (optional) - Indicates whether the zone is deleted.
 
@@ -52,10 +65,16 @@ The result will include the unique zone ID that can be used to update or remove 
       "IsDeleted":false
     }
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone -d 'zone={"Name":"Test zone","SiteId":1234}'`
+
 ## Update Zone
 ***
 
 **PUT http://api.adzerk.net/v1/zone/12345**
+
+This endpoint can change the name of the zone or the SiteId is it targeted to. It can also be used to delete the zone.
 
 **Parameters**
 
@@ -80,10 +99,17 @@ The result will include the unique zone ID that can be used to update or remove 
       "IsDeleted":false
     }
 
+curl:
+
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone/1234 -d 'zone={"IsDeleted":true}'`  
+
+
 ## Get Zone
 ***
 
 **GET http://api.adzerk.net/v1/zone/12345**
+
+This returns the properties for a specific zone.
 
 **Parameters**
 
@@ -97,3 +123,8 @@ The result will include the unique zone ID that can be used to update or remove 
       "SiteId":1234,
       "IsDeleted":false
     }
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone/1234`
+
