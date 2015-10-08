@@ -5,54 +5,157 @@
 
 **GET http://api.adzerk.net/v1/flight**
 
+This endpoint lists all the flights in your network. 
+
 Here is the result of that call in JSON:
 
-    {
-      "TotalPages":1,
-      "Items":[{
-        "Id":1234,
-        "StartDate":"\/Date(1293858000000-0500)\/",
-        "EndDate":"\/Date(1325307600000-0500)\/",
-        "NoEndDate":false,
-        "Price":10.00,
-        "OptionType":1,
-        "Impressions":10000,
-        "IsUnlimited":false,
-        "IsNoDuplicates":false,
-        "IsFullSpeed":false,
-        "Keywords":"test, test2",
-        "Name":"Test",
-        "IsFreqCap":false,
-        "CampaignId":1234,
-        "PriorityId":1234,
-        "DeliveryStatus":0,
-        "IsDeleted":false,
-        "IsActive":true,
-        "GeoTargeting":[{
-          "CountryCode":"US",
-          "Region":"NC",
-          "MetroCode":560,
-          "IsExclude":false
-        }],
-        "SiteZoneTargeting":[{
-          "SiteId":123
-          "ZoneId":321
-          "IsExclude":false
-        }]
-      }]
-    }
+    {  
+        "page":1,
+        "pageSize":10,
+        "totalPages":10,
+        "totalItems":91,
+        "items":[  
+            {  
+                "Id":12345,
+                "StartDate":"2012-06-29T15:41:00",
+                "Price":1.000,
+                "OptionType":1,
+                "Impressions":100,
+                "IsUnlimited":false,
+                "IsNoDuplicates":false,
+                "IsFullSpeed":false,
+                "Keywords":"",
+                "UserAgentKeywords":"",
+                "Name":"My Flight is Best Flight",
+                "IsCompanion":false,
+                "CampaignId":1234,
+                "PriorityId":1234,
+                "IsDeleted":false,
+                "IsActive":true,
+                "GeoTargeting":[{
+                    "CountryCode":"US",
+                    "Region":"NC",
+                    "MetroCode":560,
+                    "IsExclude":false
+                }],
+                 "SiteZoneTargeting":[{
+                    "SiteId":123
+                    "ZoneId":321
+                    "IsExclude":false
+                }],
+                "CustomTargeting":"",
+                "GoalType":2,
+                "RateType":1,
+                "IsSunday":true,
+                "IsMonday":true,
+                "IsTuesday":true,
+                "IsWednesday":true,
+                "IsThursday":true,
+                "IsFriday":true,
+                "IsSaturday":true,
+                "FreqCap":0,
+                "FreqCapDuration":0,
+                "FreqCapType":0,
+                "DeliveryStatus":1
+            },...
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight`
+
 
 ## List Flights for a Campaign Id
 ***
 
 **GET http://api.adzerk.net/v1/campaign/1234/flight**
 
-This call lists all flights for a particular campaign.  The result will include flight-creative maps and creatives.
+This call lists all flights for a particular campaign.
+
+    {  
+        "Id":1234,
+        "Name":"The Great API Campaign",
+        "StartDate":"\/Date(1293840000000)\/",
+        "EndDate":null,
+        "IsActive":true,
+        "Price":0,
+        "AdvertiserId":1234,
+        "Flights":[  
+            {  
+                "Id":12345,
+                "StartDate":"\/Date(1433721600000)\/",
+                "EndDate":null,
+                "NoEndDate":null,
+                "Price":0.000,
+                "OptionType":1,
+                "Impressions":100,
+                "IsUnlimited":false,
+                "IsNoDuplicates":true,
+                "DuplicateMode":4,
+                "IsFullSpeed":false,
+                "Keywords":"",
+                "UserAgentKeywords":null,
+                "Name":"The Great API Flight",
+                "WeightOverride":null,
+                "IsFreqCap":null,
+                "IsCompanion":false,
+                "CampaignId":1234,
+                "PriorityId":1234,
+                "IsDeleted":false,
+                "IsActive":true,
+                "GeoTargeting":null,
+                "SiteZoneTargeting":null,
+                "CustomTargeting":"",
+                "GoalType":2,
+                "RateType":1,
+                "IsECPMOptimized":null,
+                "ECPMOptimizePeriod":null,
+                "ECPMMultiplier":null,
+                "FloorECPM":null,
+                "CeilingECPM":null,
+                "DefaultECPM":null,
+                "ECPMBurnInImpressions":null,
+                "EffectiveCPMOverride":null,
+                "DatePartingStartTime":null,
+                "DatePartingEndTime":null,
+                "IsSunday":true,
+                "IsMonday":true,
+                "IsTuesday":true,
+                "IsWednesday":true,
+                "IsThursday":true,
+                "IsFriday":true,
+                "IsSaturday":true,
+                "FreqCap":0,
+                "FreqCapDuration":0,
+                "FreqCapType":0,
+                "CapType":1,
+                "DailyCapAmount":null,
+                "LifetimeCapAmount":null,
+                "DeliveryStatus":1,
+                "CustomFieldsJson":null,
+                "BehavioralTargeting":null,
+                "CreativeMaps":null,
+                "IsTargetingOptimization":null,
+                "TargetingOptimizationType":null,
+                "TargetingOptimizationTargetType":null,
+                "TargetingOptimizationTarget":null,
+                "TargetingOptimizationBurnIn":null,
+                "TargetingOptimizationCanMiss":null
+            },...
+         "IsDeleted":false,
+         "SalespersonId":null,
+         "CustomFieldsJson":null
+    }
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/1234` 
 
 ## Create Flight
 ***
 
 **POST http://api.adzerk.net/v1/flight**
+
+This adds a new flight to your network.
 
 **Parameters**
 
@@ -122,13 +225,13 @@ Properties:
 
 **Impressions** - integer - The impression/click/conversion goal or percentage goal for this flight.
 
-**IsUnlimited** - boolean - Indicates that the flight needs no impressions. This overrides the Impressions property.
+**IsUnlimited (deprecated)** - boolean - Set to false or leave as null.
 
-**IsFullSpeed** - _deprecated_ - boolean - Please use a Percent Goal flight with your desired CapType and LifetimeCapAmount.  Any flight submitted with IsFullSpeed set to true will be converted.
+**IsFullSpeed (deprecated)** - boolean - Set to false or leave as null. Please use a Percent Goal flight with your desired CapType and LifetimeCapAmount.  Any flight submitted with IsFullSpeed set to true will be converted.
 
-**Keywords** - string - Keywords used for targeting.
+**Keywords** - string - Keywords used for targeting. Separate the keywords with commas: `doge,truck,wow`
 
-**User Agent Keywords** - string - Keywords used to target individual browsers
+**User Agent Keywords (deprecated)**- string - Use Custom Targeting for user agent queries.
 
 **CampaignId** - integer - The Id of the campaign you want to add this flight to. **Required**
 
@@ -255,8 +358,8 @@ The result will include the unique flight ID that can be used to update or remov
 
     {
       "Id":1234,
-      "StartDate":"\/Date(1293858000000-0500)\/",
-      "EndDate":"\/Date(1325307600000-0500)\/",
+      "StartDate": "/Date(1420070400000)/",
+      "EndDate": "/Date(1448928000000)/",
       "NoEndDate":false,
       "Price":10.00,
       "OptionType":1,
@@ -283,8 +386,50 @@ The result will include the unique flight ID that can be used to update or remov
         "ZoneId":321
         "IsExclude":false
       }],
-      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
+      "CustomTargeting": null,
+      "GoalType": 2,
+      "RateType": 2,
+      "IsECPMOptimized": null,
+      "ECPMOptimizePeriod": null,
+      "ECPMMultiplier": null,
+      "FloorECPM": null,
+      "CeilingECPM": null,
+      "DefaultECPM": null,
+      "ECPMBurnInImpressions": null,
+      "EffectiveCPMOverride": null,
+      "DatePartingStartTime": null,
+      "DatePartingEndTime": null,
+      "IsSunday": null,
+      "IsMonday": null,
+      "IsTuesday": null,
+      "IsWednesday": null,
+      "IsThursday": null,
+      "IsFriday": null,
+      "IsSaturday": null,
+      "FreqCap": 0,
+      "FreqCapDuration": 0,
+      "FreqCapType": 0,
+      "CapType": null,
+      "DailyCapAmount": null,
+      "LifetimeCapAmount": null,
+      "DeliveryStatus": 0,
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
+      "BehavioralTargeting": null,
+      "CreativeMaps": null,
+      "IsTargetingOptimization": null,
+      "TargetingOptimizationType": null,
+      "TargetingOptimizationTargetType": null,
+      "TargetingOptimizationTarget": null,
+      "TargetingOptimizationBurnIn": null,
+      "TargetingOptimizationCanMiss": null
     }
+
+
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight
+ -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":258367,"PriorityId":70640,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'`
+
 
 ## Update Flight
 ***
