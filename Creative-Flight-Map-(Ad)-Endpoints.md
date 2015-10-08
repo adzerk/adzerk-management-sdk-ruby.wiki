@@ -23,8 +23,8 @@ Here is the result of that call in JSON. Note that depending on the settings of 
             "Id": 123456,
             "CampaignId": 123456,
             "FlightId": 123456,
-            "ZoneId": 0,
-            "SiteId": 0,
+            "ZoneId": null,
+            "SiteId": null,
             "PublisherAccountId": 0,
             "Impressions": 100,
             "Percentage": 0,
@@ -75,7 +75,7 @@ curl:
 
 **POST http://api.adzerk.net/v1/flight/1234/creative**
 
-This creates an ad, linking a creative to a flight.
+This creates an ad, linking a creative to a flight. Use the flightId in the URL to create the ad.
 
 **Parameters**
 
@@ -107,7 +107,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "CustomTargeting":"$keywords contains \"rory\"",
       "DistributionType":1,
       "IsActive":true,
-      "ZoneId":0,
+      "ZoneId":null,
       "FlightId":1234,
       "ActiveKeywords":[],
       "GoalType": 1,
@@ -123,7 +123,6 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
     creative={
       "SizeOverride":false,
       "CampaignId":123,
-      "MapId":123,
       "PublisherAccountId":123,
       "IsDeleted":false,
       "Percentage":0,
@@ -134,7 +133,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
       "IsActive":true,
-      "ZoneId":0,
+      "ZoneId":null,
       "FlightId":1234,
       "ActiveKeywords":[],
       "GoalType": 1,
@@ -147,15 +146,15 @@ Properties:
 
 **ActiveKeywords** - array of strings (optional) - Keyword targeting for this ad. Note that keyword targeting can also be accomplished via the **CustomTargeting** property. When both methods are used for keyword targeting they both must match&mdash;either one failing to match will prevent the ad from being served.
 
-**CampaignId** - integer - The id found using [[Campaign Endpoints]].
+**CampaignId** - integer - The id found using [[Campaign Endpoints]]. **Required**
 
-**Creative** - [[Creative Endpoints]] object - One creative object should be passed in to link the flight to the creative.
+**Creative** - [[Creative Endpoints]] object - One creative object should be passed in to link the flight to the creative. **Required**
 
 **CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](http://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
 
 **DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
 
-**FlightId** - integer - The id found using the [[Flight Endpoints]].
+**FlightId** - integer - The id found using the [[Flight Endpoints]]. **Required**
 
 **Iframe** - boolean - True or false value that should indicate whether the Creative should use an iframe.
 
@@ -197,7 +196,6 @@ The result will include the unique creative ID that can be used to update or rem
     {
       "Id":12345,
       "CampaignId":123,
-      "MapId":123,
       "PublisherAccountId":123,
       "IsDeleted":false,
       "Percentage":0,
@@ -220,7 +218,7 @@ The result will include the unique creative ID that can be used to update or rem
       "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
       "IsActive":true,
-      "ZoneId":0,
+      "ZoneId":null,
       "FlightId":1234,
       "ActiveKeywords":[],
       "IsGoalOverride": true,
@@ -231,10 +229,17 @@ The result will include the unique creative ID that can be used to update or rem
       "EndDate": "/Date(1430827200000)/"
     }
 
+curl:
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/creative -d 'creative={"CampaignId":12345,"Creative":{"AdvertiserId":1234,"Body":"test","Url":"http://adzerk.com","Title":"my name","AdTypeId":5,"IsHTMLJS":true,"ScriptBody":"this"},"FlightId":12345,"GoalType":1, "Goal":100}'`
+
+
 ## Update Ad
 ***
 
 **PUT http://api.adzerk.net/v1/flight/1234/creative/12345**
+
+This updates the ad with new properties.
 
 **Parameters**
 
@@ -244,7 +249,6 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Id":12345,
       "SizeOverride":false,
       "CampaignId":123,
-      "MapId":123,
       "PublisherAccountId":123,
       "IsDeleted":false,
       "Percentage":0,
@@ -282,7 +286,6 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "Id":12345,
       "SizeOverride":false,
       "CampaignId":123,
-      "MapId":123,
       "PublisherAccountId":123,
       "IsDeleted":false,
       "Percentage":0,
@@ -312,7 +315,6 @@ The result will include the unique creative ID that can be used to update or rem
     {
       "Id":12345,
       "CampaignId":123,
-      "MapId":123,
       "PublisherAccountId":123,
       "IsDeleted":false,
       "Percentage":0,
@@ -348,6 +350,10 @@ The result will include the unique creative ID that can be used to update or rem
 
 **CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
 
+curl:
+
+
+
 ## Get Ad
 ***
 
@@ -357,56 +363,86 @@ The result will include the unique creative ID that can be used to update or rem
 
 No parameters are needed. The Flight-Creative Map Id (Ad Id) is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  Here is a sample result:
 
-    {
-      "Id":12345,
-      "CampaignId":123,
-      "MapId":123,
-      "PublisherAccountId":123,
-      "IsDeleted":false,
-      "Percentage":0,
-      "Iframe":false,
-      "Creative":{
-        "AdvertiserId":123,
-        "Body":"Test",
-        "SiteId":123,
-        "Url":"http://adzerk.com",
-        "Title":"Test creative",
-        "IsSync":false,
-        "Id":123456,
+    {  
+        "Id":1227159,
+        "CampaignId":258367,
+        "FlightId":616145,
+        "ZoneId":null,
+        "SiteId":null,
+        "Iframe":null,
+        "PublisherAccountId":0,
+        "Impressions":100,
+        "Percentage":0,
+        "DistributionType":null,
         "IsDeleted":false,
-        "AdTypeId":1,
-        "Alt":"test",
-        "IsActive":true,
-        "ImageName":"longstring.jpg"
-        "ImageLink":"http://yourcdn.com/longstring.jpg"
-      },
-      "CustomTargeting":"$keywords contains \"sookie\"",
-      "DistributionType":1,
-      "IsActive":true,
-      "ZoneId":0,
-      "FlightId":1234,
-      "ActiveKeywords":[],
-      "IsGoalOverride": true,
-      "GoalType": 1,
-      "Impressions": 200000,
-      "IsStartEndDateOverride": true,
-      "StartDate": "/Date(1430481600000)/",
-      "EndDate": "/Date(1430827200000)/"
+        "IsActive":false,
+        "Creative":{  
+            "Id":1163487,
+            "Title":"my name",
+            "ImageName":"",
+            "Url":"http://adzerk.com",
+            "Body":"duh",
+            "AdvertiserId":84825,
+            "IsActive":null,
+            "AdTypeId":5,
+            "Alt":null,
+            "IsDeleted":null,
+            "IsSync":null,
+            "IsHTMLJS":true,
+            "ScriptBody":"this",
+            "Metadata":null,
+            "ImageLink":"https://static.adzerk.net/Advertisers/"
+        },
+        "CustomTargeting":"$keywords contains \"sookie\"",
+        "FreqCap":null,
+        "FreqCapDuration":null,
+        "FreqCapType":null,
+        "StartDate":null,
+        "EndDate":null,
+        "GoalType":1,
+        "Goal":null,
+        "IsGoalOverride":true,
+        "GoalType": 1,
+        "Impressions": 200000,
+        "IsStartEndDateOverride":true,
+        "StartDate": "/Date(1430481600000)/",
+        "EndDate": "/Date(1430827200000)/"
+        "ActiveKeywords":[  
+
+        ],
+        "RtbCustomFields":null
     }
 
-## Delete Flight-Creative Map
+
+curl:   
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456`
+
+
+## Delete Ad
 ***
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345/delete**
 
+This removes the map between creative and flight, deleting the ad. However, it does remove the creative itself.
+
 **Parameters**
 
-No parameters are needed. As long as the URL has the Category Id and it belongs to your network, you'll receive a "Successfully Deleted" message.
+No parameters are needed. As long as the URL has the Category Id and it belongs to your network, you'll receive the message:
 
-## Get Ad Tracking Pixel
+`"This creative map has been deleted"`
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/delete`
+
+
+## Get Ad Tracking Pixel and ClickUrl
 ***
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345/trackingPixel**
+
+This returns the a `StaticClickUrl` for tracking clicks with the ad, as well as a `ImpressionPixelUrl` for tracking impressions. This is most useful for static text link ads that cannot be served by JavaScript ad code or the Native Ads API.
 
 **Parameters**
 
@@ -423,3 +459,8 @@ Returns an object containing the Flight Creative Map id, the static click url, a
   "ImpressionPixelUrl":"http://engine.adzerk.net/p/eyJhdiI6Njk3MTUsImF0Ijo0LCJidCI6MCwiY20iOjI3MzY2NiwiY2giOjM1NDcsImNrIjp7fSwiY3IiOjk0ODMxMSwiZG0iOjQsImZjIjo5OTczODgsImZsIjo2NzczOTQsImlwIjoiNTQuMjI3LjI2LjQxIiwibnciOjE2MzYsInBjIjoxMDAwLCJwciI6NzM4NzIsInJ0IjoyLCJzdCI6MCwiYmYiOnRydWUsInBuIjoiYXprcHJldmlldyIsInJlIjoxfQ/i.gif"
 }
 ```
+
+curl:
+
+` curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/trackingPixel`
+
