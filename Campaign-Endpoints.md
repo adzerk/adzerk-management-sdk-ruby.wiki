@@ -30,7 +30,12 @@ Here is the result of that call in JSON:
 
 curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/campaign`
+```
+curl -X GET 
+     -H "X-Adzerk-ApiKey:<APIKEY>" 
+     -H "Content-Type=application/x-www-form-urlencoded" 
+     http://api.adzerk.net/v1/campaign
+```
 
 ## Create Campaign
 ***
