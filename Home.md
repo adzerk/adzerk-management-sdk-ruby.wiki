@@ -12,7 +12,7 @@ Looking for the documentation for the Native Ads API? That's [hosted in our Know
 - [[Flight Endpoints]]  
 - [[Flight Category Endpoints]]  
 - [[Creative Endpoints]]  
-- [[Creative Flight Map Endpoints]]  
+- [[Creative Flight Map (Ad) Endpoints]]  
 - [[Upload a Creative Image]]  
 - [[Site and Zone Targeting Endpoints]]  
 - [[Geo-Targeting Endpoints]]  
