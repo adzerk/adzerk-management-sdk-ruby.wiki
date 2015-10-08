@@ -31,4 +31,3 @@ Looking for the documentation for the Native Ads API? That's [hosted in our Know
 - [[Reporting API]]  
 - [[Forecasting API]]  
 - [[Login Endpoints]]  
-- [[UserDB Endpoints]]
