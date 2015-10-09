@@ -312,46 +312,59 @@ See the properties in the Create section above.
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
-    {
-      "Id":12345,
-      "CampaignId":123,
-      "PublisherAccountId":123,
-      "IsDeleted":false,
-      "Percentage":0,
-      "Iframe":false,
-      "Creative":{
-        "AdvertiserId":123,
-        "Body":"Test",
-        "SiteId":123,
-        "Url":"http://adzerk.com",
-        "Title":"Test creative",
-        "IsSync":false,
+        {  
         "Id":12345,
+        "CampaignId":1234,
+        "FlightId":1234,
+        "ZoneId":null,
+        "SiteId":null,
+        "Iframe":null,
+        "PublisherAccountId":0,
+        "Impressions":200000,
+        "Percentage":0,
+        "DistributionType":null,
         "IsDeleted":false,
-        "AdTypeId":1,
-        "Alt":"test",
         "IsActive":true,
-        "ImageName":"longstring.jpg"
-        "ImageLink":"http://yourcdn.com/longstring.jpg"
-      },
-      "CustomTargeting":"$keywords contains \"luke\"",
-      "DistributionType":1,
-      "IsActive":true,
-      "ZoneId":0,
-      "FlightId":1234,
-      "ActiveKeywords":[],
-      "IsGoalOverride": true,
-      "GoalType": 1,
-      "Impressions": 200000,
-      "IsStartEndDateOverride": true,
-      "StartDate": "/Date(1430481600000)/",
-      "EndDate": "/Date(1430827200000)/"
+        "Creative":{  
+            "Id":123456,
+            "Title":"Test creative",
+            "ImageName":"",
+            "Url":"http://adzerk.com",
+            "Body":"Test",
+            "AdvertiserId":1234,
+            "IsActive":true,
+            "AdTypeId":5,
+            "Alt":"test",
+            "IsDeleted":false,
+            "IsSync":false,
+            "IsHTMLJS":true,
+            "ScriptBody":"Flight Creative Map",
+            "Metadata":null,
+            "ImageLink":"https://static.adzerk.net/Advertisers/"
+        },
+        "CustomTargeting":"$keywords contains \"max\"",
+        "FreqCap":null,
+        "FreqCapDuration":null,
+        "FreqCapType":null,
+        "StartDate":"\/Date(1433116800000)\/",
+        "EndDate":"\/Date(1451433600000)\/",
+        "GoalType":1,
+        "Goal":null,
+        "IsGoalOverride":true,
+        "IsStartEndDateOverride":true,
+        "ActiveKeywords":[  
+
+        ],
+        "RtbCustomFields":null
     }
+
+  
 
 **CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
 
 curl:
 
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"AdvertiserId":1234, "Body":"Test", "SiteId":123456, "Url":"http://adzerk.com", "Title":"Test creative", "IsSync":false, "Id":123456, "IsDeleted":false, "AdTypeId":5, "Alt":"test", "IsActive":true, "IsHTMLJS":true, "ScriptBody":"Flight Creative Map"}, "CustomTargeting":"$keywords contains \"max\"", "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
 
 
 ## Get Ad
