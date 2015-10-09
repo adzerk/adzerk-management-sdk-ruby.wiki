@@ -110,6 +110,9 @@ You should post the properties below wrapped in a 'creative' object. For example
       "ZoneId":null,
       "FlightId":1234,
       "ActiveKeywords":[],
+      "FreqCap": 0,
+      "FreqCapDuration": 0,
+      "FreqCapType": 0,
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
@@ -136,6 +139,9 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "ZoneId":null,
       "FlightId":1234,
       "ActiveKeywords":[],
+      "FreqCap": 0,
+      "FreqCapDuration": 0,
+      "FreqCapType": 0,
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
@@ -184,6 +190,15 @@ Properties:
 **Goal** - integer - The goal number of "things" corresponding to the goal type. For example, if GoalType is 2 (Percentage), then a Goal of 100 represents a 100% goal. If GoalType is 1 (Impressions), then a Goal of 200000 represents a goal of 200,000 impressions. *(Note: when you GET a creative, you will see a value of "null" for Goal, and the goal should be represented as e.g. "Impressions": 200000 or "Percentage": 100. Our API does this conversion behind the scenes.)*
 
 > Note about IsGoalOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the flight-level goal is being overridden by an ad-level goal. When creating or updating a creative flight map, however, you do not need to explicitly set IsGoalOverride -- it is set automatically based on whether or not you are supplying GoalType and Goal.
+
+**FreqCap** - integer (optional) - the cap of the frequency cap, if you are using ad-level frequency caps
+
+**FreqCapDuration** - integer (optional) - how long the frequency cap should apply
+
+**FreqCapType** - integer (optional) - the unit for the frequency cap:
+
+    1 = Hour
+    2 = Day
 
 **StartDate** - date (optional) - The start date for this ad.
 
