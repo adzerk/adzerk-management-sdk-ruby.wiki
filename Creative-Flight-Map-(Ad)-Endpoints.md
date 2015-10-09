@@ -364,8 +364,7 @@ The result will include the unique creative ID that can be used to update or rem
 
 curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"AdvertiserId":1234, "Body":"Test", "SiteId":123456, "Url":"http://adzerk.com", "Title":"Test creative", "IsSync":false, "Id":123456, "IsDeleted":false, "AdTypeId":5, "Alt":"test", "IsActive":true, "IsHTMLJS":true, "ScriptBody":"Flight Creative Map"}, "CustomTargeting":"$keywords contains \"max\"", "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
-
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"Id":123456}, "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
 
 ## Get Ad
 ***
