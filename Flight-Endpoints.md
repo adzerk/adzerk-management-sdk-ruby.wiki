@@ -354,6 +354,8 @@ A good way to understand frequency capping is to use the following sentence:
 
     "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
 
+**CreativeMaps** - array (**deprecated**) - displays creative flight maps (ads) for the flight. This is useful when viewing a list of flights, but adding creative flight maps using a POST or PUT is **no longer supported**. 
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
