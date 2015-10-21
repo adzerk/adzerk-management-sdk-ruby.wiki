@@ -263,6 +263,8 @@ Properties:
     2 = Clicks
     3 = Conversions
 
+Do not set a CapType of `0` - it will be ignored. If you need to remove caps when updating a flight, set a CapType of `null`.
+
 **DailyCapAmount** - integer (optional) - The maximum number of events of type CapType that can happen per day.
 
 **LifetimeCapAmount** - integer (optional) - The maximum number of events of type CapType that can happen over the course of the flight.
