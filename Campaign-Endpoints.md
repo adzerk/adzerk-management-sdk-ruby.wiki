@@ -33,7 +33,7 @@ curl:
 ```
 curl -X GET \
      -H "X-Adzerk-ApiKey:<APIKEY>" \
-     -H "Content-Type=application/x-www-form-urlencoded" \
+     -H "Content-Type:application/x-www-form-urlencoded" \
      http://api.adzerk.net/v1/campaign
 ```
 
