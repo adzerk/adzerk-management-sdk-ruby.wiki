@@ -6,7 +6,9 @@ The budget can be set on advertiser, campaign, or flight objects.
 
 We will respect the most restrictive budgets. For example, if the budget for an advertiser is $5000 but the budget for an flight is only $1000, we will stop serving the flight when it reaches its budget. Conversely, if the advertiser budget was updated to $500, we will stop serving the $1000 flight as soon as the advertiser budget is exhausted.
 
-Note that budget caps do not work with flat-rate flights.
+Budget caps also work for second-price auctions and RTB flights where there isn't a steady stream of revenue per event.
+
+Note that budget caps do not work with flat-rate flights. Also, flat-rate prices will be ignored in a campaign or advertiser's overall budget.
 
 ## Getting Started With Budget Caps
 
