@@ -213,10 +213,10 @@ curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/delete`
 
-## Get Channel Priorities
+## Get Priorities for a Channel
 ***
 
-This lists all the priorities for a given channel.  Check out the [Priorities Endpoints] for more information on Priorities.
+This lists all the priorities for a given channel.  Check out the [[Priorities Endpoints]] for more information on Priorities.
 
 **GET http://api.adzerk.net/v1/channel/12345/priorities**
 
