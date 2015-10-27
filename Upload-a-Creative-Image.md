@@ -5,7 +5,7 @@
 
 This endpoint attaches an image to a creative object.
 
-In order to upload a creative image, you'll first need to create a creative either by itself using [[Creative Endpoints]] or part of a flight object using [[Creative Flight Map Endpoints]]. 
+In order to upload a creative image, you'll first need to create a creative either by itself using [[Creative Endpoints]] or part of a flight object using [[Creative Flight Map (Ad) Endpoints]]. 
 
 Once you retrieve the ID of the new creative, create a new multi-part POST request using your API credentials and place the creativeId in the URL.
 
