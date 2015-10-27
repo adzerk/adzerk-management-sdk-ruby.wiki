@@ -216,7 +216,7 @@ curl:
 ## Get Channel Priorities
 ***
 
-This lists all the priorities for a given channel.
+This lists all the priorities for a given channel.  Check out the [Priorities Endpoints] for more information on Priorities.
 
 **GET http://api.adzerk.net/v1/channel/12345/priorities**
 
