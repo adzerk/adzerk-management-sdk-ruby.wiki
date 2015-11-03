@@ -39,8 +39,8 @@ Here is the result of that call in JSON:
                     "IsExclude":false
                 }],
                  "SiteZoneTargeting":[{
-                    "SiteId":123
-                    "ZoneId":321
+                    "SiteId":123,
+                    "ZoneId":321,
                     "IsExclude":false
                 }],
                 "CustomTargeting":"",
@@ -184,8 +184,8 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         "IsExclude":false
       }],
       "SiteZoneTargeting":[{
-        "SiteId":123
-        "ZoneId":321
+        "SiteId":123,
+        "ZoneId":321,
         "IsExclude":false
       }],
       "CustomTargeting":"Age > 10",
@@ -386,8 +386,8 @@ The result will include the unique flight ID that can be used to update or remov
         "IsExclude":false
       }],
       "SiteZoneTargeting":[{
-        "SiteId":123
-        "ZoneId":321
+        "SiteId":123,
+        "ZoneId":321,
         "IsExclude":false
       }],
       "CustomTargeting": null,
@@ -488,8 +488,8 @@ The result will include the unique flight ID that can be used to update or remov
         "IsExclude":false
       }],
       "SiteZoneTargeting":[{
-        "SiteId":123
-        "ZoneId":321
+        "SiteId":123,
+        "ZoneId":321,
         "IsExclude":false
       }],
       "CustomTargeting": null,
