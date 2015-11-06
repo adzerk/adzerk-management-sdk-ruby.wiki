@@ -287,6 +287,15 @@ A good way to understand frequency capping is to use the following sentence:
     Or Display this flight 3 times per 6 hours.
 
 **IsCompanion** - boolean (optional) - True to enable companion ads for this flight.
+
+**isNoDuplicates** - boolean (optional) - True to enable no duplicates for this flight. IsCompanion must be set to false when this setting is true, and vice versa.
+
+**duplicateMode** - integer (optional) - This is an enum value to indicate which level no duplicates should be enforced on. Key follows:
+
+    1: Flight
+    2: Campaign
+    3: Advertiser
+    4: Creative
   
 **DatePartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
 
