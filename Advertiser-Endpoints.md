@@ -100,7 +100,7 @@ The result will include the unique advertiser ID that can be used to update or r
 
 curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:708B86FBA86AEA4927A90B9A91BB00C43475' http://api.adzerk.net/v1/advertiser/98317 -d 'advertiser={"Id":98317,"Title":"Test advertiser","IsActive":true}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/98317 -d 'advertiser={"Id":98317,"Title":"Test advertiser","IsActive":true}'`
 
 
 ## Get Advertiser
