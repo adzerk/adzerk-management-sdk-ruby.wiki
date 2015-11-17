@@ -183,6 +183,9 @@ The result will include the unique site ID that can be used to update or remove 
       "CustomFieldsJson": null
     }
 
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/12345`
 
 ## Search Campaigns
 ***
