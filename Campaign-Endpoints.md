@@ -23,7 +23,8 @@ Here is the result of that call in JSON:
                 "Price": 0,
                 "AdvertiserId": 1234,
                 "IsDeleted": false,
-                "SalespersonId": 1234 
+                "SalespersonId": 1234, 
+                "IsArchived": null
             }
         ]
     }
@@ -58,7 +59,8 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "Price":"10.00",
       "IsActive":false,
       "SalespersonId":1234,
-      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
+      "IsArchived":false
     }
 
 
@@ -86,6 +88,8 @@ Properties:
 
 ``"CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"``
 
+**IsArchived** - boolean (optional) - Sets whether the campaign is archived. This prevents it from serving and removes it from the list of campaigns (both in the UI and when you `GET` campaigns for your account).
+
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
@@ -100,6 +104,7 @@ The result will include the unique campaign ID that can be used to update or rem
       "IsDeleted":false,
       "SalespersonId":1234,
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
+      "IsArchived":false
     }
 
 
@@ -128,7 +133,8 @@ You should submit the properties below wrapped in a 'campaign' object. Name, Id,
       "StartDate":"1/1/2011",
       "Price":"10.00",
       "IsActive":false,
-      "SalespersonId":1234
+      "SalespersonId":1234,
+      "IsArchived":true
     }
 
 Properties:
@@ -148,7 +154,8 @@ The result will include the unique campaign ID that can be used to update or rem
         "Flights": null,
         "IsDeleted": false,
         "SalespersonId": null,
-        "CustomFieldsJson": null
+        "CustomFieldsJson": null,
+        "IsArchived":true
     }
 
 curl:
@@ -180,7 +187,8 @@ The result will include the unique site ID that can be used to update or remove 
       "Flights":[],
       "IsDeleted":false,
       "SalespersonId":1234,
-      "CustomFieldsJson": null
+      "CustomFieldsJson": null,
+      "IsArchived":null
     }
 
 curl:
@@ -216,7 +224,8 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 	    "AdvertiserId":1234,
 	    "Flights":null,
 	    "IsDeleted":false,
-            "SalespersonId":1234},
+            "SalespersonId":1234,
+            "IsArchived":null},
 
 	    {"Id":1234,
 	    "Name":"Test Campaign Two",
@@ -227,7 +236,8 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 	    "AdvertiserId":12345,
 	    "Flights":null,
 	    "IsDeleted":false,
-            "SalespersonId":1234
+            "SalespersonId":1234,
+            "IsArchived":null
 	    }]
     }
 
