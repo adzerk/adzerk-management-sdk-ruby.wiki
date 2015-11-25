@@ -56,12 +56,19 @@ Here is the result of that call in JSON:
                 "FreqCap":0,
                 "FreqCapDuration":0,
                 "FreqCapType":0,
-                "DeliveryStatus":1
+                "DeliveryStatus":1,
+                "IsArchived":null
             },...
+
+You can also append a querystring to the URL to view archived flight. By default, the API does *not* return archived flights.
+
+GET http://api.adzerk.net/v1/flight?isArchived=true
 
 curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight`
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight?isArchived=true`
 
 
 ## List Flights for a Campaign Id
@@ -139,11 +146,13 @@ This call lists all flights for a particular campaign.
                 "TargetingOptimizationTargetType":null,
                 "TargetingOptimizationTarget":null,
                 "TargetingOptimizationBurnIn":null,
-                "TargetingOptimizationCanMiss":null
+                "TargetingOptimizationCanMiss":null,
+                "IsArchived":null
             },...
          "IsDeleted":false,
          "SalespersonId":null,
-         "CustomFieldsJson":null
+         "CustomFieldsJson":null,
+         "IsArchived":null
     }
 
 curl:
@@ -196,6 +205,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "CeilingECPM":0.35,
       "DefaultECPM":0.28,
       "ECPMBurnInImpressions":1000,
+      "IsArchived":false,
       "BehavioralTargeting": {
         "onClick": {
           "stopShowingAdsFromFlight": true,
@@ -350,6 +360,8 @@ A good way to understand frequency capping is to use the following sentence:
 
 **ECPMBurnInImpressions** - The amount of impressions per creative to show before using the calculated eCPM over the default eCPM.
 
+**IsArchived** - boolean (optional) - Sets whether the flight is archived. This prevents it from serving and removes it from the list of flights (both in the UI and when you GET flight for your account).
+
 **DeliveryStatus** - integer - read-only - this value corresponds to the status of the flight:
 
     0 = Pending
@@ -434,7 +446,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationTargetType": null,
       "TargetingOptimizationTarget": null,
       "TargetingOptimizationBurnIn": null,
-      "TargetingOptimizationCanMiss": null
+      "TargetingOptimizationCanMiss": null,
+      "IsArchived": null
     }
 
 
@@ -462,7 +475,8 @@ You should submit the properties below wrapped in a 'flight' object. For example
         "GoalType":2,
         "Impressions":100,
         "NoEndDate":true,
-        "IsUnlimited":false
+        "IsUnlimited":false,
+        "IsArchived":true
     }
 
 Properties:
@@ -536,7 +550,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationTargetType": null,
       "TargetingOptimizationTarget": null,
       "TargetingOptimizationBurnIn": null,
-      "TargetingOptimizationCanMiss": null
+      "TargetingOptimizationCanMiss": null,
+      "IsArchived":true
     }
 
 curl:
@@ -678,7 +693,8 @@ The result will include the unique flight ID that can be used to update or remov
         "TargetingOptimizationTargetType":null,
         "TargetingOptimizationTarget":null,
         "TargetingOptimizationBurnIn":null,
-        "TargetingOptimizationCanMiss":null
+        "TargetingOptimizationCanMiss":null,
+        "IsArchived":null
     }
 
 curl:
