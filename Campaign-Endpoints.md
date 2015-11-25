@@ -29,6 +29,10 @@ Here is the result of that call in JSON:
         ]
     }
 
+You can also append a querystring to the URL to view archived campaigns. By default, the API does *not* return archived campaigns.
+
+GET http://api.adzerk.net/v1/campaign?isArchived=true
+
 curl:
 
 ```
@@ -36,6 +40,13 @@ curl -X GET \
      -H "X-Adzerk-ApiKey:<APIKEY>" \
      -H "Content-Type:application/x-www-form-urlencoded" \
      http://api.adzerk.net/v1/campaign
+```
+
+```
+curl -X GET \
+     -H "X-Adzerk-ApiKey:<APIKEY>" \
+     -H "Content-Type:application/x-www-form-urlencoded" \
+     http://api.adzerk.net/v1/campaign?isArchived=true
 ```
 
 ## Create Campaign
