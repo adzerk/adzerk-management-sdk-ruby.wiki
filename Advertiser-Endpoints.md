@@ -18,6 +18,7 @@ This returns a JSON object of all the advertisers in your network. Here is the r
             "Title":"Test advertiser",
             "IsActive":true
             "IsDeleted":false,
+            "PlacementLimit":null
         }
       ]
     }
@@ -43,6 +44,7 @@ You should post the properties below wrapped in a 'advertiser' object. For examp
       "Title":"Test advertiser",
       "IsDeleted":false,
       "IsActive":true
+      "PlacementLimit":0
     }
 
 Properties:
@@ -53,6 +55,9 @@ Properties:
 
 **IsActive** - boolean - (optional) - The property that determines if the advertiser is running. Defaults to `false` if not set.
 
+**PlacementLimit** - integer - (optional) - How many placements the advertiser's ads are allowed to fill per request.
+
+
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
     {
@@ -60,6 +65,7 @@ The result will include the unique advertiser ID that can be used to update or r
     "Title": "Test advertiser",
     "IsActive": true,
     "IsDeleted": false,
+    "PlacementLimit":0
     }
 
 curl:
@@ -82,7 +88,8 @@ You should submit the properties below wrapped in a 'advertiser' object. For exa
       "Id":123,
       "Title":"Test advertiser",
       "IsDeleted":false,
-      "IsActive":true
+      "IsActive":true,
+      "PlacementLimit":3
     }
 
 Properties:
@@ -95,7 +102,8 @@ The result will include the unique advertiser ID that can be used to update or r
       "Id":123,
       "Title":"Test advertiser",
       "IsActive":true,
-      "IsDeleted":false
+      "IsDeleted":false,
+      "PlacementLimit":3
     }
 
 curl:
@@ -120,7 +128,8 @@ The result will include the unique advertiser ID that can be used to update or r
       "Id":123,
       "Title":"Test advertiser",
       "IsActive":true,
-      "IsDeleted":false
+      "IsDeleted":false,
+      "PlacementLimit":null
     }
 
 curl:
@@ -159,6 +168,7 @@ Here is the result of that call in JSON if an advertiser meets the criteria:
                 "Title": "Nike",
                 "IsActive": true,
                 "IsDeleted": false,   
+                "PlacementLimit":null
             }
         ]
     }
