@@ -203,7 +203,9 @@ _**Note:**_ Scheduled reporting is in Beta. Contact your account manager or Adze
 
 **POST http://api.adzerk.net/v1/report/schedule**
 
-This endpoint creates a report that will be returned at a future date/time and will recur at a regular interval. The report will be delivered as a UI link to the account associated with the `LoginId`. The link will contain the GUID of the report.
+This endpoint schedules a report to be generated and delivered at a future date and time. The report can be set to recur daily, weekly, or monthly.
+
+The report will be delivered in an email to the account associated with the `LoginId`. The email includes a link to the reporting page in the UI, and the link contains the GUID of the report.
 
 This endpoint uses the same `criteria` object as a queued report.
 
