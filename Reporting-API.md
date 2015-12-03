@@ -203,7 +203,7 @@ _**Note:**_ Scheduled reporting is in Beta. Contact your account manager or Adze
 
 **POST http://api.adzerk.net/v1/report/schedule**
 
-This endpoint creates a report that is returned at a future date/time and recurs at a regular interval. The report will be delivered as a link to the UI via an email to the account associated with the `LoginId`. The link will contain the GUID of the report.
+This endpoint creates a report that is returned at a future date/time and recurs at a regular interval. The report will be delivered as a UI link to the account associated with the `LoginId`. The link will contain the GUID of the report.
 
 This endpoint uses the same `criteria` object as in a queued report.
 
@@ -234,7 +234,7 @@ Returns an object with the properties of the scheduled report, including its Id:
 
 	{  
 	    "Id":1234,
-	    "Name":"It's Like a Boomerang",
+	    "Name":"Like a Boomerang",
 	    "Criteria":{  
 	        "StartDate":"2016-01-01T00:00:00",
 	        "EndDate":"2017-01-01T00:00:00",
@@ -260,3 +260,105 @@ Returns an object with the properties of the scheduled report, including its Id:
 curl:
 
 `curl -i -H 'X-Adzerk-ApiKey:<APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule' -X POST -d 'scheduledReport={ "Name": "Test", "LoginId": 12345, "KickoffDate": "11/30/2015", "SchedulingWindow": 1, "RecurrenceType": 1, "Criteria": { "StartDate": "11/28/2015", "EndDate": "11/28/2015", "Parameters": [{"siteId":12345}], "GroupBy": ["day"] } }'`
+
+## Get a scheduled report
+***
+
+**GET http://api.adzerk.net/v1/report/schedule/123**
+
+This returns the properties of a scheduled report given a ScheduledReportId. 
+
+###Parameters
+
+No parameters are needed. As long as the URL has the ScheduledReportId and it belongs to your network, you'll receive the report object you requested.
+
+The result will include the unique ScheduledReportId that can be used to update the login in the future. Here is a sample result:
+    
+	{  
+	    "Id":1234,
+	    "Name":"My Report",
+	    "Criteria":{  
+	        "StartDate":"2015-01-01T00:00:00",
+	        "EndDate":"2016-01-01T00:00:00",
+	        "Parameters":[  
+	            {  
+	                "siteId":123456
+	            }
+	        ],
+	        "GroupBy":[  
+	            "day"
+	        ],
+	        "Top30countries":false,
+	        "Exclude3rdParty":false,
+	        "IsTotal":false
+	    },
+	    "LoginId":12345,
+	    "KickoffDate":"2015-12-03T00:00:00",
+	    "SchedulingWindow":0,
+	    "RecurrenceType":3,
+	    "IsDeleted":false
+	}
+
+curl:
+
+`curl -i -H 'X-Adzerk-ApiKey: <APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule/1234'`
+
+## List scheduled reports
+***
+
+**GET http://api.adzerk.net/v1/report/schedule**
+
+This returns a list of all scheduled reports in your account.
+
+Here is the result of that call in JSON:
+
+	{  
+	    "page":1,
+	    "pageSize":10,
+	    "totalPages":2,
+	    "totalItems":15,
+	    "items":[  
+	        {  
+	            "Id":12345,
+	            "Criteria":{  
+	                "StartDate":"2015-11-28T00:00:00",
+	                "EndDate":"2015-11-28T00:00:00",
+	                "Parameters":[  
+	                    {  
+	                        "siteId":123456
+	                    }
+	                ],
+	                "GroupBy":[  
+	                    "day"
+	                ],
+	                "Top30countries":false,
+	                "Exclude3rdParty":false,
+	                "IsTotal":false
+	            },
+	            "LoginId":1234,
+	            "KickoffDate":"2015-11-30T00:00:00",
+	            "SchedulingWindow":1,
+	            "RecurrenceType":1,
+	            "IsDeleted":false
+	        },...
+
+curl:
+
+`curl -i -H 'X-Adzerk-ApiKey: <APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule'`
+
+## Delete scheduled reports
+***
+
+**GET http://api.adzerk.net/v1/report/schedule/1234/delete**
+
+This removes a scheduled report from your account.
+
+###Parameters
+
+No parameters are needed. As long as the URL has the ScheduledReportId and it belongs to your network, you'll receive the message:
+
+`"Successfully Deleted"`
+
+curl:
+
+`curl -i -H 'X-Adzerk-ApiKey: KEY' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule/1234/delete`
