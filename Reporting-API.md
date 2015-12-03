@@ -195,3 +195,68 @@ Note that **Revenue** is a deprecated field, and that **TrueRevenue** contains t
 curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/report/queue/45d9ff8b-0211-4c1f-b628-8e4a9b06ce66`
+
+## Create a scheduled report
+***
+
+_**Note:**_ Scheduled reporting is in Beta. Contact your account manager or Adzerk support to get started.
+
+**POST http://api.adzerk.net/v1/report/schedule**
+
+This endpoint creates a report that is returned at a future date/time and recurs at a regular interval. The report will be delivered as a link to the UI via an email to the account associated with the `LoginId`. The link will contain the GUID of the report.
+
+This endpoint uses the same `criteria` object as in a queued report.
+
+###Parameters
+
+**Name** - string - (optional) A friendly name for the report, e.g. "Monthly Report for Nike".
+
+**LoginId** - integer - The `LoginId` for the user who should receive the report. Refer to the [login endpoints](https://github.com/adzerk/adzerk-api/wiki/Login-Endpoints).
+
+**KickoffDate** - string - The date to begin generating the report. We will use this date and the `RecurrenceType` to determine when the report should recur.
+
+**SchedulingWindow** - integer - The timeframe in which the report should be delivered. All times are in GMT:
+    0 = Midnight to 6:00AM
+    1 = Between 6:00AM and Noon
+    2 = Between Noon and 6:00PM (18:00)
+    3 = Between 6:00PM (18:00) and Midnight
+
+**RecurrenceType** - integer - How often the report should be delivered. We will use the `RecurrenceType` to adjust the `StartDate` and `EndDate` from the `criteria` object with each recurring report. 
+    0 = no recurrence (not yet implemented)
+    1 = daily
+    2 = weekly
+    3 = monthly
+
+**criteria** - object - Use the criteria documented under "Create a queued report" to set the contents of the report. 
+
+### Result
+Returns an object with the properties of the scheduled report, including its Id:
+
+	{  
+	    "Id":1234,
+	    "Name":"It's Like a Boomerang",
+	    "Criteria":{  
+	        "StartDate":"2016-01-01T00:00:00",
+	        "EndDate":"2017-01-01T00:00:00",
+	        "Parameters":[  
+	            {  
+	                "siteId":123456
+	            }
+	        ],
+	        "GroupBy":[  
+	            "day"
+	        ],
+	        "Top30countries":false,
+	        "Exclude3rdParty":false,
+	        "IsTotal":false
+	    },
+	    "LoginId":12345,
+	    "KickoffDate":"2015-12-03T00:00:00",
+	    "SchedulingWindow":0,
+	    "RecurrenceType":3,
+	    "IsDeleted":false
+	}
+
+curl:
+
+`curl -i -H 'X-Adzerk-ApiKey:<APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule' -X POST -d 'scheduledReport={ "Name": "Test", "LoginId": 12345, "KickoffDate": "11/30/2015", "SchedulingWindow": 1, "RecurrenceType": 1, "Criteria": { "StartDate": "11/28/2015", "EndDate": "11/28/2015", "Parameters": [{"siteId":12345}], "GroupBy": ["day"] } }'`
