@@ -46,7 +46,9 @@ You should post the properties below wrapped in a 'priority' object. For example
       "ChannelId":1234,
       "Weight":10,
       "IsDeleted":false,
-      "SelectionAlgorithm": 0
+      "SelectionAlgorithm": 1,
+      "IsSecondPricing": true,
+      "FloorPrice": 1
     }
 
 Properties:
@@ -67,6 +69,10 @@ Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/20333007
     1 Auction
     2 Adchain Ordered
     3 Adchain Optimized
+
+**IsSecondPricing** - boolean (optional) - Indicates that the flight uses the second-price auction model. This can only be set to `true` for an Auction-type `SelectionMethod`: 1 or 3.
+
+**FloorPrice** - float (optional) - Sets a floor price for second-price auction priority. If `FloorPrice` is not set and `IsSecondPricing` is false, it will be set to `null`. If `FloorPrice` is not set and `IsSecondPricing` is true, it will be set to $0.01.
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
@@ -142,7 +148,9 @@ The result will include the unique priority ID that can be used to update or rem
       "ChannelId":1234,
       "Weight":10,
       "IsDeleted":false,
-      "SelectionAlgorithm": 0
+      "SelectionAlgorithm": 0,
+      "IsSecondPricing":null,
+      "FloorPrice":null
     }
 
 curl:
