@@ -30,7 +30,8 @@ Here is the result of that call in JSON:
                 "IsHTMLJS": true,
                 "ScriptBody": "The Great API Content",
                 "ImageLink": "http://somecdn.com/somelongstring.jpg",
-                "Metadata": JSON object as string
+                "Metadata": JSON object as string,
+                "IsNoTrack": true
             },...
 
 curl:
@@ -59,7 +60,8 @@ You should post the properties below wrapped in a 'creative' object. For example
       "Alt":"test",
       "IsActive":true,
       "Metadata": JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg"
+      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "IsNoTrack":true
     }
 
 Properties:
@@ -101,6 +103,8 @@ You must urlencode the entire Metadata string to support URLs and special charac
 
 **ImageLink** - string - The URL of an image hosted remotely. Use if you are serving an image file without uploading it to Adzerk's CDN or calling it in the `ScriptBody`. 
 
+**IsNoTrack** - boolean (optional) -  Indicates that a creative originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account. 
+
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future:
 
@@ -119,7 +123,8 @@ The result will include the unique creative ID that can be used to update or rem
       "IsHTMLJS": true,
       "ScriptBody":"<a href=\"{{url}}\">Click here to redirect to Url</a>",
       "Metadata":"{\"something\":true}",
-      "ImageLink":"http://somecdn.com/somelongstring.jpg"
+      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "IsNoTrack":true
     }
 
 curl:
@@ -149,7 +154,8 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Alt":"test",
       "IsActive":true,
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg"
+      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "IsNoTrack":true
     }
     
     
@@ -173,7 +179,8 @@ The result will include the unique creative ID that can be used to update or rem
       "IsSync":null,
       "IsHTMLJS": false,
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg"
+      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "IsNoTrack":true
     }
 
 curl:
@@ -208,7 +215,8 @@ The result will include the unique creative ID that can be used to update or rem
       "IsHTMLJS":true,
       "ScriptBody": "The Great API Content",
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg"
+      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "IsNoTrack":true
     }
 
 curl:
