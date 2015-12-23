@@ -17,11 +17,11 @@ First, the budget caps feature must be enabled for your account. Contact your ac
 ### Setting Up an Advertiser Budget
 
 * Create or update an advertiser object. In the JSON payload, set the `CapType` to `4` to represent Budget Caps.
-* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is US Dollars in cents. For example:
+* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is in US Dollars. For example:
 
 `"DailyCapAmount":200`
 
-Sets a daily cap of $2.00.
+Sets a daily cap of $200.
 * Note that if you set a `CapType` to any value other than `4` for an advertiser, we will return a 400 error.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
@@ -34,11 +34,11 @@ Sets a daily cap of $2.00.
 ### Setting Up a Campaign Budget
 
 * Create or update an campaign object. In the JSON payload, set the `CapType` to `4` to represent Budget Caps.
-* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is US Dollars in cents. For example:
+* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is in US Dollars. For example:
 
 `"DailyCapAmount":200`
 
-Sets a daily cap of $2.00.
+Sets a daily cap of $200.
 * Note that if you set a `CapType` to any value other than `4` for an advertiser, we will return a 400 error.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
@@ -52,11 +52,11 @@ Sets a daily cap of $2.00.
 ### Setting Up a Flight Budget
 
 * Create or update a flight object. In the JSON payload, set the `CapType` to `4` to represent Budget Caps.
-* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is US Dollars in cents. For example:
+* Set an integer for a `DailyCapAmount` or a `LifetimeCapAmount` or both. The value is in US Dollars. For example:
 
 `"DailyCapAmount":200`
 
-Sets a daily cap of $2.00.
+Sets a daily cap of $200.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
     
