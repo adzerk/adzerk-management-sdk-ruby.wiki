@@ -106,6 +106,10 @@ The result will include the unique advertiser ID that can be used to update or r
       "PlacementLimit":3
     }
 
+_**Note:**_ Once you set `IsDeleted` on an advertiser object to `true`, you cannot set it to `false` again. Instead, the API will return:
+
+`{"message":"This advertiser is deleted."}`
+
 curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345 -d 'advertiser={"Id":12345,"Title":"Test advertiser","IsActive":true}'`
