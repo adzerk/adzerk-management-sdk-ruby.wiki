@@ -360,7 +360,7 @@ A good way to understand frequency capping is to use the following sentence:
 
 **ECPMBurnInImpressions** - The amount of impressions per creative to show before using the calculated eCPM over the default eCPM.
 
-**IsArchived** - boolean (optional) - Sets whether the flight is archived. This prevents it from serving and removes it from the list of flights (both in the UI and when you GET flight for your account).
+**IsArchived** - boolean (optional) -  BETA - Sets whether the flight is archived. This prevents it from serving and removes it from the list of flights (both in the UI and when you GET flight for your account).
 
 **DeliveryStatus** - integer - read-only - this value corresponds to the status of the flight:
 
