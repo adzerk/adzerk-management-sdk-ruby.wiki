@@ -70,7 +70,7 @@ Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/20333007
     2 Adchain Ordered
     3 Adchain Optimized
 
-**IsSecondPricing** - boolean (optional) - Indicates that the flight uses the second-price auction model. This can only be set to `true` for an Auction-type `SelectionMethod`: 1 or 3.
+**IsSecondPricing** - boolean (optional) - BETA - Indicates that the flight uses the second-price auction model. This can only be set to `true` for an Auction-type `SelectionMethod`: 1 or 3.
 
 **FloorPrice** - float (optional) - Sets a floor price for second-price auction priority. If `FloorPrice` is not set and `IsSecondPricing` is false, it will be set to `null`. If `FloorPrice` is not set and `IsSecondPricing` is true, it will be set to $0.01.
 
