@@ -103,7 +103,7 @@ You must urlencode the entire Metadata string to support URLs and special charac
 
 **ImageLink** - string - The URL of an image hosted remotely. Use if you are serving an image file without uploading it to Adzerk's CDN or calling it in the `ScriptBody`. 
 
-**IsNoTrack** - boolean (optional) -  Indicates that a creative originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account. 
+**IsNoTrack** - boolean (optional) -  BETA - Indicates that a creative originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account. 
 
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future:
