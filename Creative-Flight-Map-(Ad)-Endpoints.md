@@ -191,11 +191,11 @@ Properties:
 
 > Note about IsGoalOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the flight-level goal is being overridden by an ad-level goal. When creating or updating a creative flight map, however, you do not need to explicitly set IsGoalOverride -- it is set automatically based on whether or not you are supplying GoalType and Goal.
 
-**FreqCap** - integer (optional) - the cap of the frequency cap, if you are using ad-level frequency caps
+**FreqCap** - integer (optional) - BETA - the cap of the frequency cap, if you are using ad-level frequency caps
 
-**FreqCapDuration** - integer (optional) - how long the frequency cap should apply
+**FreqCapDuration** - integer (optional) - BETA - how long the frequency cap should apply
 
-**FreqCapType** - integer (optional) - the unit for the frequency cap:
+**FreqCapType** - integer (optional) - BETA - the unit for the frequency cap:
 
     1 = Hour
     2 = Day
