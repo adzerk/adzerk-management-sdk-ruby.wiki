@@ -385,6 +385,12 @@ A good way to understand frequency capping is to use the following sentence:
 
 **TargetingOptimizationType** - integer - BETA - The type of inventory that is competing for your flight. For example, if you are optimizing performance across sites, set the `TargetingOptimizationType` to 1.
 
+**TargetingOptimizationTargetType** - integer - BETA The performance metric you are optimizing for. For example, if you are optimizing for CTR, set the TargetingOptimizationTargetType to 1.
+
+**TargetingOptimizationBurnIn** - integer - BETA - The number of impressions to serve before optimization takes place. This allows us to establish a baseline of performance. The number of BurnIn impressions will depend on your traffic volume, but you shouldn’t optimize using less than 1000 impressions at the minimum.
+
+**TargetingOptimizationCanMiss** - boolean - BETA - _coming soon_ - Sets whether the ad engine is allowed to exceed the goals of the flight/ad in order to reach the targeting optimization goal. Defaults to false. (Note that caps cannot be overridden.)
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
