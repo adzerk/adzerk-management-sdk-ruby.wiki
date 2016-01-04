@@ -379,6 +379,12 @@ A good way to understand frequency capping is to use the following sentence:
 
 **CreativeMaps** - array (**deprecated**) - displays creative flight maps (ads) for the flight. This is useful when viewing a list of flights, but adding creative flight maps using a POST or PUT is **no longer supported**. 
 
+**IsTargetingOptimized** - boolean - BETA - Sets whether the flight is targeting optimized.
+
+**TargetingOptimizationTarget** - float - BETA - The goal value you are targeting. If you want to serve a 0.75% CTR, set the `TargetingOptimizationTarget` to 0.75.
+
+**TargetingOptimizationType** - integer - BETA - The type of inventory that is competing for your flight. For example, if you are optimizing performance across sites, set the `TargetingOptimizationType` to 1.
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
