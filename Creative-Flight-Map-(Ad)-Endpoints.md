@@ -164,13 +164,13 @@ Properties:
 
 **Iframe** - boolean - True or false value that should indicate whether the Creative should use an iframe.
 
-**Impressions** - integer - The number of impressions that you want this create to run at.
+**Impressions** - integer - The number of impressions that you want this creative to run at.
 
 **IsActive** - boolean - True or false value that should indicate whether the ad should serve.
 
-**IsDeleted** - boolean - True or false value that should indicate whether the Creative should be deleted.
+**IsDeleted** - boolean - True or false value that should indicate whether the creative should be deleted.
 
-**Percentage** - integer - The percentage that you want the campaign to run.
+**Percentage** - integer - The percentage that you want the ad to run.
 
 **PublisherAccountId** - integer - The id found using [[Publisher Endpoints]].
 
