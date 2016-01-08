@@ -344,7 +344,11 @@ A good way to understand frequency capping is to use the following sentence:
 
 -- **IsExclude** - boolean - whether or not the site is included or excluded
 
-**CustomTargeting** - string - Zerkel query string used to target ads in this flight
+**CustomTargeting** - string - Zerkel query string used to target ads in this flight. Note that the maximum string length is 1000 characters. If a request exceeds this length, we will return a 400 status with the message:
+
+```{
+    "message": "Error: CustomTargeting for flights is limited to a max of 1000 characters. You entered XXXX characters."
+}```
 
 **IsECPMOptimized** - boolean - whether ECPM Optimization is enabled for the flight.
 
