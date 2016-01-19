@@ -188,3 +188,26 @@ If no advertiser is found, the result will contain an empty `Items` object:
     }
 
 Example curl request: `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
+
+## Get Conversion Tracking Pixel for an Advertiser
+***
+
+**GET http://api.adzerk.net/v1/advertiser/12345/trackingCode**
+
+This returns a conversion tracking pixel wrapped in JavaScript that should be placed on an HTML page to track conversions for the advertiser's campaigns. When a user loads the JavaScript, Adzerk will track a conversion for the creative, flight, campaign, and advertiser that referred the user to the conversion page.
+
+_**Note**_: Conversion tracking must be enabled on a flight for a conversion to be counted.
+
+**Parameters**
+
+No parameters are needed. As long as the URL has the advertiser Id and it belongs to your network, you'll receive the tracking pixel object you requested.
+
+Here is the result of that call in JSON:
+
+    {
+	   "trackingCode": "<script type=\"text/javascript\">var it=document.createElement(\"img\");var u=\"http://engine.adzerk.net/e/1234/12345/e.gif\";var t=new Date().getTime();var ut=u+\"?_=\"+t;it.src=ut;it.border=0;</script>"
+    }
+
+curl:
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345/trackingCode`
