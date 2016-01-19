@@ -218,7 +218,8 @@ You should post the properties below wrapped in a 'flight' object. For example, 
           "storeCategoriesFromFlightAsInterest": true
         }
       }
-      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
+      "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
+      "IsTrackingConversions": true
     }
 
 Properties:
@@ -395,6 +396,8 @@ A good way to understand frequency capping is to use the following sentence:
 
 **TargetingOptimizationCanMiss** - boolean - BETA - _coming soon_ - Sets whether the ad engine is allowed to exceed the goals of the flight/ad in order to reach the targeting optimization goal. Defaults to false. (Note that caps cannot be overridden.)
 
+**IsTrackingConversions** - boolean (optional) - Sets whether conversion tracking endpoints or pixels are enabled for this flight, which allows you to report on conversions. 
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -463,7 +466,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationTarget": null,
       "TargetingOptimizationBurnIn": null,
       "TargetingOptimizationCanMiss": null,
-      "IsArchived": null
+      "IsArchived": null,
+      "IsTrackingConversions": false
     }
 
 
