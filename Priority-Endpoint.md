@@ -74,6 +74,8 @@ Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/20333007
 
 **FloorPrice** - float (optional) - Sets a floor price for second-price auction priority. If `FloorPrice` is not set and `IsSecondPricing` is false, it will be set to `null`. If `FloorPrice` is not set and `IsSecondPricing` is true, it will be set to $0.01.
 
+**IsKeywordOptimized** - boolean (optional) - Choose whether the priority is optimized for responding to large numbers of keyword requests. **Note**: This may only be set on creation, and this field cannot be updated. 
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -82,7 +84,8 @@ The result will include the unique flight ID that can be used to update or remov
       "ChannelId":1234,
       "Weight":10,
       "IsDeleted":false,
-      "SelectionAlgorithm": 0
+      "SelectionAlgorithm": 0,
+      "IsKeywordOptimized":true
     }
 
 curl:
