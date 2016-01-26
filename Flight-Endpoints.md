@@ -58,7 +58,7 @@ Here is the result of that call in JSON:
                 "FreqCapType":0,
                 "DeliveryStatus":1,
                 "IsArchived":null
-                "StartDateISO":"2012-06-29T15:41:00",
+                "StartDateISO":"2012-06-29T15:41:00.0000000",
             },...
 
 You can also append a querystring to the URL to view archived flight. By default, the API does *not* return archived flights.
@@ -149,13 +149,13 @@ This call lists all flights for a particular campaign.
                 "TargetingOptimizationBurnIn":null,
                 "TargetingOptimizationCanMiss":null,
                 "IsArchived":null
-                "StartDateISO":"2015-06-08T00:00:00.000Z"
+                "StartDateISO":"2015-06-08T00:00:00.0000000"
             },...
          "IsDeleted":false,
          "SalespersonId":null,
          "CustomFieldsJson":null,
          "IsArchived":null
-         "StartDateISO":"2011-01-01T00:00:00.000Z"
+         "StartDateISO":"2011-01-01T00:00:00.0000000"
     }
 
 curl:
@@ -223,8 +223,8 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       }
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
       "IsTrackingConversions": true,
-      "StartDateISO":"2011-01-01T00:00:00.000Z"
-      "EndDateISO":"2011-12-31T00:00:00.000Z"
+      "StartDateISO":"2011-01-01T00:00:00.00.0000000"
+      "EndDateISO":"2011-12-31T00:00:00.00.0000000"
     }
 
 Properties:
@@ -235,9 +235,13 @@ Properties:
 
 **EndDate** - string - The end date for the flight. Deprecated in favor of `EndDateISO`. 
 
-**StartDateISO ** - string (optional) - The start date of the flight in ISO 8601 format. If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take precedence.
+**StartDateISO** - string (optional) - The start date of the flight in ISO 8601 format. Format:
 
-**EndDateISO ** - string (optional) - The ennd date of the flight in ISO 8601 format. If an `EndDateISO` contradicts the `EndDate`, the `EndDateISO` will take precedence.
+    YYYY-MM-DDTHH:MM:SS.SSSSSSS
+
+If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take precedence.
+
+**EndDateISO** - string (optional) - The end date of the flight in ISO 8601 format. If an `EndDateISO` contradicts the `EndDate`, the `EndDateISO` will take precedence.
 
 **Price** - float/decimal - The price for the flight.
 
@@ -320,6 +324,10 @@ A good way to understand frequency capping is to use the following sentence:
 **DatePartingStartTime** - string (optional) - An 8 character string that indicates when Day Parting should start. It should use the format of HH:MM:SS, or 21:00:00.
 
 **DatePartingEndTime** - string (optional) - An 8 character string that indicates when Day Parting should end. It should use the format of HH:MM:SS, or 21:00:00.
+
+**DatePartingStartTimeISO** - string (optional) - The date parting start time in ISO 8601 format. If a `DatePartingStartTimeISO` contradicts the `DatePartingStartTime`, the `DatePartingStartTimeISO` will take precedence.
+
+**DatePartingEndTimeISO** - string (optional) - The date parting end time in ISO 8601 format. If a `DatePartingEndTimeISO` contradicts the `DatePartingEndTime`, the `DatePartingEndTimeISO` will take precedence.
 
 **IsSunday** - boolean (optional) - If you choose to only show your flight on Sunday, this value should be true.
 
@@ -452,6 +460,8 @@ The result will include the unique flight ID that can be used to update or remov
       "EffectiveCPMOverride": null,
       "DatePartingStartTime": null,
       "DatePartingEndTime": null,
+      "DatePartingStartTimeISO": null,
+      "DatePartingEndTimeISO": null,
       "IsSunday": null,
       "IsMonday": null,
       "IsTuesday": null,
@@ -477,8 +487,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationCanMiss": null,
       "IsArchived": null,
       "IsTrackingConversions": false,
-      "StartDateISO": "2015-01-01T00:00:00.000Z",
-      "EndDateISO": "2015-12-01T00:00:00.000Z"
+      "StartDateISO": "2015-01-01T00:00:00.0000000",
+      "EndDateISO": "2015-12-01T00:00:00.0000000"
     }
 
 
@@ -583,8 +593,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationBurnIn": null,
       "TargetingOptimizationCanMiss": null,
       "IsArchived":true,
-      "StartDateISO":"2015-01-01T00:00:00.000Z",
-      "EndDateISO":"2015-12-01T00:00:00.000Z"
+      "StartDateISO":"2015-01-01T00:00:00.0000000",
+      "EndDateISO":"2015-12-01T00:00:00.0000000"
     }
 
 curl:
@@ -728,7 +738,7 @@ The result will include the unique flight ID that can be used to update or remov
         "TargetingOptimizationBurnIn":null,
         "TargetingOptimizationCanMiss":null,
         "IsArchived":null,
-        "StartDateISO":"2015-06-08T00:00:00.000Z"
+        "StartDateISO":"2015-06-08T00:00:00.0000000"
     }
 
 curl:
