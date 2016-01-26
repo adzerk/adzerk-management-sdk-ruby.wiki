@@ -13,9 +13,19 @@ You can specify the criteria for the report using an object titled "criteria".
 
 Properties:
 
-**StartDate** - Date - The start date for the report. Format is `MM/DD/YYYY`. **Required**
+**StartDate** - string - The start date for the report. Format is `MM/DD/YYYY`. Deprecated in favor of `StartDateISO`. **Required**
 
-**EndDate** - Date - The end date for the report. Format is `MM/DD/YYYY`. **Required**
+**EndDate** - string - The end date for the report. Format is `MM/DD/YYYY`. Deprecated in favor of `EndDateISO`. **Required**
+
+**StartDateISO** - string (optional) - The start date of the flight in ISO 8601 format. Format:
+
+    YYYY-MM-DDTHH:MM:SS
+
+If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take precedence. Note that time is not implemented in this version of Adzerk reporting, so your report requests should use midnight GMT, such as:
+
+    2016-06-01T00:00:00
+
+**EndDateISO** - string (optional) - The end date of the flight in ISO 8601 format. If an `EndDateISO` contradicts the `EndDate`, the `EndDateISO` will take precedence.
 
 **GroupBy** - List of strings - Break out the data in the report by one or more values. The possible values here are day, week, month, brandId, campaignId, optionId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
 
@@ -176,6 +186,8 @@ Returns an object with the following properties:
                     ],
                     "IsTotal":false,
                     "ReportId":"00000000-0000-0000-0000-000000000000",
+                    "StartDateISO": "2014-03-01T00:00:00.0000000",
+                    "EndDateISO": "2014-03-31T00:00:00.0000000",
                     "TotalImpressions":19,
                     "TotalClicks":0,
                     "TotalFraudulentClicks":0,
@@ -363,4 +375,4 @@ No parameters are needed. As long as the URL has the ScheduledReportId and it be
 
 curl:
 
-`curl -i -H 'X-Adzerk-ApiKey: KEY' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule/1234/delete`
+`curl -i -H 'X-Adzerk-ApiKey: KEY' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/report/schedule/1234/delete'`
