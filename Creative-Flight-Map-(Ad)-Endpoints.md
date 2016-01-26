@@ -54,6 +54,8 @@ Here is the result of that call in JSON. Note that depending on the settings of 
             "FreqCapType": 0,
             "StartDate": "2015-10-01T00:00:00",
             "EndDate": "2015-10-22T00:00:00",
+            "StartDateISO": "2015-10-01T00:00:00.0000000",
+            "EndDateISO": "2015-10-22T00:00:00.0000000",
             "GoalType": 2,
             "IsGoalOverride": true,
             "IsStartEndDateOverride": true,
@@ -67,7 +69,7 @@ Here is the result of that call in JSON. Note that depending on the settings of 
 ```
 curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/flight/193456/creatives`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/flight/12345/creatives`
 
 
 ## Create Ad
@@ -116,7 +118,9 @@ You should post the properties below wrapped in a 'creative' object. For example
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
-      "EndDate": "6/30/2015"
+      "EndDate": "6/30/2015",
+      "StartDateISO": "2015-06-01T00:00:00.0000000",
+      "EndDateISO": "2015-06-30T00:00:00.0000000"
     }
 
 ### Using an Existing Creative
@@ -145,7 +149,9 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
-      "EndDate": "6/30/2015"
+      "EndDate": "6/30/2015",
+      "StartDateISO": "2015-06-01T00:00:00.0000000",
+      "EndDateISO": "2015-06-30T00:00:00.0000000"
     }
 
 Properties:
@@ -200,9 +206,13 @@ Properties:
     1 = Hour
     2 = Day
 
-**StartDate** - date (optional) - The start date for this ad.
+**StartDate** - string (optional) - The start date for this ad.
 
-**EndDate** - date (optional) - The end date for this ad.
+**EndDate** - string (optional) - The end date for this ad.
+
+**StartDateISO** - string (optional) - The start date for this ad in ISO 8601 format.
+
+**EndDateISO** - string (optional) - The end date for this ad in ISO 8601 format.
 
 > Note about IsStartEndDateOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the ad has its own start/end dates. When creating or updating a creative flight map, however, you do not need to explicitly set IsStartEndDateOverride -- it is set automatically based on whether or not you are supplying StartDate and EndDate. 
 
@@ -241,7 +251,9 @@ The result will include the unique creative ID that can be used to update or rem
       "Impressions": 200000,
       "IsStartEndDateOverride": true,
       "StartDate": "/Date(1430481600000)/",
-      "EndDate": "/Date(1430827200000)/"
+      "EndDate": "/Date(1430827200000)/",
+      "StartDateISO": "2015-05-01T12:00:00.0000000",
+      "EndDateISO": "2015-05-05T12:00:00.0000000"
     }
 
 curl:
@@ -292,7 +304,9 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
-      "EndDate": "6/30/2015"
+      "EndDate": "6/30/2015",
+      "StartDateISO": "2015-06-01T12:00:00.0000000",
+      "EndDateISO": "2015-06-30T12:00:00.0000000"
     }
    
 Alternatively, you can pass in just a single Id for the Creative object if you've already created one using [[Creative Endpoints]]. An example is provided below:
@@ -317,7 +331,9 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "GoalType": 1,
       "Goal": 200000,
       "StartDate": "6/1/2015",
-      "EndDate": "6/30/2015"
+      "EndDate": "6/30/2015",
+      "StartDateISO": "2015-06-01T12:00:00.0000000",
+      "EndDateISO": "2015-06-30T12:00:00.0000000"
     }
 
     
