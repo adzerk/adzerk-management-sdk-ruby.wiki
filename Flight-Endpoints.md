@@ -58,6 +58,7 @@ Here is the result of that call in JSON:
                 "FreqCapType":0,
                 "DeliveryStatus":1,
                 "IsArchived":null
+                "StartDateISO":"2012-06-29T15:41:00",
             },...
 
 You can also append a querystring to the URL to view archived flight. By default, the API does *not* return archived flights.
@@ -148,11 +149,13 @@ This call lists all flights for a particular campaign.
                 "TargetingOptimizationBurnIn":null,
                 "TargetingOptimizationCanMiss":null,
                 "IsArchived":null
+                "StartDateISO":"2015-06-08T00:00:00.000Z"
             },...
          "IsDeleted":false,
          "SalespersonId":null,
          "CustomFieldsJson":null,
          "IsArchived":null
+         "StartDateISO":"2011-01-01T00:00:00.000Z"
     }
 
 curl:
@@ -219,16 +222,22 @@ You should post the properties below wrapped in a 'flight' object. For example, 
         }
       }
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
-      "IsTrackingConversions": true
+      "IsTrackingConversions": true,
+      "StartDateISO":"2011-01-01T00:00:00.000Z"
+      "EndDateISO":"2011-12-31T00:00:00.000Z"
     }
 
 Properties:
 
 **Name** - string - The name used to describe the flight. **Required**
 
-**StartDate** - date - The start date for the flight. **Required**
+**StartDate** - string - The start date for the flight. Deprecated in favor of `StartDateISO`. **Required**
 
-**EndDate** - date - The end date for the flight.
+**EndDate** - string - The end date for the flight. Deprecated in favor of `EndDateISO`. 
+
+**StartDateISO ** - string (optional) - The start date of the flight in ISO 8601 format. If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take precedence.
+
+**EndDateISO ** - string (optional) - The ennd date of the flight in ISO 8601 format. If an `EndDateISO` contradicts the `EndDate`, the `EndDateISO` will take precedence.
 
 **Price** - float/decimal - The price for the flight.
 
@@ -467,14 +476,16 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationBurnIn": null,
       "TargetingOptimizationCanMiss": null,
       "IsArchived": null,
-      "IsTrackingConversions": false
+      "IsTrackingConversions": false,
+      "StartDateISO": "2015-01-01T00:00:00.000Z",
+      "EndDateISO": "2015-12-01T00:00:00.000Z"
     }
 
 
 curl:
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight
- -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":258367,"PriorityId":70640,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'`
+ -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'`
 
 
 ## Update Flight
@@ -571,13 +582,15 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationTarget": null,
       "TargetingOptimizationBurnIn": null,
       "TargetingOptimizationCanMiss": null,
-      "IsArchived":true
+      "IsArchived":true,
+      "StartDateISO":"2015-01-01T00:00:00.000Z",
+      "EndDateISO":"2015-12-01T00:00:00.000Z"
     }
 
 curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345
- -d 'flight={"Id":829676,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":258367,"PriorityId":70640,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}'`
+ -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}'`
 
 ## Get Flight
 ***
@@ -714,7 +727,8 @@ The result will include the unique flight ID that can be used to update or remov
         "TargetingOptimizationTarget":null,
         "TargetingOptimizationBurnIn":null,
         "TargetingOptimizationCanMiss":null,
-        "IsArchived":null
+        "IsArchived":null,
+        "StartDateISO":"2015-06-08T00:00:00.000Z"
     }
 
 curl:
