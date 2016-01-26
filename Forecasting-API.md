@@ -15,9 +15,20 @@ You can specify the criteria for the report using an object titled "criteria".
 
 Properties:
 
-**StartDate** - string - The start date for the forecast. Must be in the future.
+**StartDate** - string - The start date for the forecast. Must be in the future. Deprecated in favor of `StartDateISO`.
 
-**EndDate** - string - The end date for the forecast. Must be in the future.
+**EndDate** - string - The end date for the forecast. Must be in the future. Deprecated in favor of `EndDateISO`.
+
+**StartDateISO** - string (optional) - The start date of the forecast in ISO 8601 format. Format:
+
+    YYYY-MM-DDTHH:MM:SS
+
+If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take precedence. Note that time is not implemented in this version of Adzerk forecasting, so your report requests should use midnight GMT, such as:
+
+    2016-06-01T00:00:00
+
+**EndDateISO** - string (optional) - The end date of the forecast in ISO 8601 format. If an `EndDateISO` contradicts the `EndDate`, the `EndDateISO` will take precedence.
+
 
 **Parameters** - List of Crit objects - An unlimited number of criteria that can be applied to a forecast. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
 
@@ -94,6 +105,7 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
              "Weight":1.0,
              "PassbackPriority":0,
              "DateString":"6/25/2015 - No End Date"
+             "StartDateISO":"2015-06-25T18:10:00.0000000"
           }
        ],
        "MediaPlans":[
@@ -117,6 +129,8 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
              "Weight":1.0,
              "PassbackPriority":0,
              "DateString":"8/22/2014 - 8/27/2014"
+             "StartDateISO":"2014-08-22T00:00:00.0000000",
+             "EndDateISO":""2014-08-27T00:00:00.0000000"
           }
        ],
         "Criteria":[
