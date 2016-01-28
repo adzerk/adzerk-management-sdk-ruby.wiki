@@ -29,6 +29,8 @@ If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take pr
 
 **GroupBy** - List of strings - Break out the data in the report by one or more values. The possible values here are day, week, month, brandId, campaignId, optionId, creativeId, adTypeId, siteId, zoneId, countryCode, metroCode, keyword.
 
+Note: If you choose to GroupBy `optionId`, your report will also be grouped by `RateTypeId`. This is to break out data on separate lines if your flight changed RateType during the time period. 
+
 **Exclude3rdParty** - Boolean - If set to true will exclude HTML/Javascript ads from the report.
 
 **Parameters** - List of Crit objects - An unlimited number of criteria that will filter the report. The possible terms are advertiserId, campaignId, flightId, creativeId, channelId, adTypeId, siteId, zoneId, countryCode, metroCode, and keyword.
