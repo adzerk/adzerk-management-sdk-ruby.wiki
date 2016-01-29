@@ -9,7 +9,7 @@ This endpoint lists all the flights in your network.
 
 **Query Parameters**
 
-**?isArchived** - boolean (optional) - If true, returns only archived flights. `isArchived` defaults to false.
+**?isArchived** - boolean (optional) - If true, returns only archived flights. If you do not add the parameter, `isArchived` defaults to false.
 
 Here is the result of that call in JSON:
 
