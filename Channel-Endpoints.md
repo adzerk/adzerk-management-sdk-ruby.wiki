@@ -31,10 +31,28 @@ This returns a list of all channels in your network. Here is the result of that 
            },...
      }
 
+### Adding Pagination
+
+You can paginate the list of channels.To paginate the channels, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/channel?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the channels in your network.
 
 curl: 
 
-`curl -X GET -H "X-Adzerk-ApiKey:708B86FBA86AEA4927A90B9A91BB00C43475" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel`
 
 
 ## Create Channel
