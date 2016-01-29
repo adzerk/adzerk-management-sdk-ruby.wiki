@@ -67,6 +67,26 @@ Here is the result of that call in JSON. Note that depending on the settings of 
     ]
 }
 ```
+
+### Adding Pagination
+
+You can paginate the list of creatives for a given flight. This is especially useful if a flight has more than several hundred creatives.
+
+To paginate the creatives, use the query parameters:
+
+- `&pageSize` = how many results to return per page
+- `?page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25?page=2```
+
+If you do not add pagination parameters, we will return all the ads in the flight.
+
 curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/flight/12345/creatives`
