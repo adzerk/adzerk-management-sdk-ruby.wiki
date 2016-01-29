@@ -26,6 +26,7 @@ The result will include the unique Category ID that can be used to remove the Ca
       "Name":"stuff"
     }
 
+
 curl:
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/123456/category -d 'category={"Id":123456,"Name":"stuff"}'`
@@ -57,6 +58,25 @@ The result will look like this:
       ]
     }
 
+### Adding Pagination
+
+You can paginate the list of categories for a given flight. To paginate the categories, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/category?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/category?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the categories in the flight.
+
 curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/123456/categories`
@@ -80,6 +100,24 @@ This endpoint lists all categories for your network.
                 "Name": "stuff"
             },...
 
+### Adding Pagination
+
+You can paginate the list of categories for a your network. To paginate the categories, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/categories?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/categories?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the categories in your network.
 curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/categories`
