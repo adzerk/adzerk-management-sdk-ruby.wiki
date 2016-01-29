@@ -23,6 +23,27 @@ This returns a JSON object of all the advertisers in your network. Here is the r
       ]
     }
 
+### Adding Pagination
+
+You can paginate the list of advertisers. This is especially useful if your network has more than several dozen advertisers.
+
+To paginate the advertisers, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/advertiser?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the advertisers in your network.
+
 curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser`
