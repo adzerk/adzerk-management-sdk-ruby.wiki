@@ -7,6 +7,10 @@
 
 This endpoint lists all the flights in your network. 
 
+**Query Parameters**
+
+**?isArchived** - boolean (optional) - If true, returns only archived flights. `isArchived` defaults to false.
+
 Here is the result of that call in JSON:
 
     {  
@@ -60,10 +64,6 @@ Here is the result of that call in JSON:
                 "IsArchived":null
                 "StartDateISO":"2012-06-29T15:41:00.0000000",
             },...
-
-You can also append a querystring to the URL to view archived flight. By default, the API does *not* return archived flights.
-
-GET http://api.adzerk.net/v1/flight?isArchived=true
 
 curl:
 
@@ -609,9 +609,9 @@ curl:
 
 This returns the parameters for a specific flight.
 
-**Parameters**
+**Query Parameters**
 
-No parameters are needed. As long as the URL has the flight Id and it belongs to your network, you'll receive the flight object you requested.
+**?excludeAds** - boolean (optional) - If true, the endpoint returns only the flight metadata without ad objects. This is useful if your flight contains more than several hundred ads. `excludeAds` defaults to false.
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
@@ -744,3 +744,5 @@ The result will include the unique flight ID that can be used to update or remov
 curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345`
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345?excludeAds=true`
