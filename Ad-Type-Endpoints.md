@@ -58,9 +58,27 @@ This will list out all of the ad types available to your network.  Here is a sam
       ]
     }
 
+### Adding Pagination
+
+You can paginate the list of ad types. To paginate the ad types, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/adtypes?pageSize=25&page=2'```
+
+If you do not add pagination parameters, we will return all the ad types in your network.
+
+
 curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes`
+```curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes```
 
 [[Ruby client|Getting Started with the Adzerk API Ruby Client]]:
 
