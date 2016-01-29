@@ -73,6 +73,8 @@ This returns the second page of 25 items per response:
 
 ```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/adtypes?pageSize=25&page=2'```
 
+We will also return the `totalPages` and `totalItems` of the list.
+
 If you do not add pagination parameters, we will return all the ad types in your network.
 
 
