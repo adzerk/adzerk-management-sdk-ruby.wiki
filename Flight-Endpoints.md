@@ -7,9 +7,11 @@
 
 This endpoint lists all the flights in your network. 
 
-**Query Parameters**
+### Query Parameters
 
 **?isArchived** - boolean (optional) - If true, returns only archived flights. If you do not add the parameter, `isArchived` defaults to false.
+
+### Response
 
 Here is the result of that call in JSON:
 
@@ -65,7 +67,29 @@ Here is the result of that call in JSON:
                 "StartDateISO":"2012-06-29T15:41:00.0000000",
             },...
 
-curl:
+### Adding Pagination
+
+You can paginate the list of flights. This is especially useful if your network has hundreds of flights.
+
+To paginate the flights, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the flights in your network.
+
+
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight`
 
@@ -78,6 +102,8 @@ curl:
 **GET http://api.adzerk.net/v1/campaign/1234/flight**
 
 This call lists all flights for a particular campaign.
+
+### Response
 
     {  
         "Id":1234,
@@ -158,7 +184,28 @@ This call lists all flights for a particular campaign.
          "StartDateISO":"2011-01-01T00:00:00.0000000"
     }
 
-curl:
+### Adding Pagination
+
+You can paginate the list of flights for a given campaign. This is especially useful if a campaign has hundreds of flights.
+
+To paginate the flights, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/campaign/1234/flight?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/campaign/1234/flight?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the ads in the flight.
+
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/1234` 
 
@@ -169,7 +216,7 @@ curl:
 
 This adds a new flight to your network.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'flight' object. For example, the following could be used to create a new flight:
 
@@ -227,7 +274,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "EndDateISO":"2011-12-31T00:00:00.00.0000000"
     }
 
-Properties:
+### Properties:
 
 **Name** - string - The name used to describe the flight. **Required**
 
@@ -415,6 +462,8 @@ A good way to understand frequency capping is to use the following sentence:
 
 **IsTrackingConversions** - boolean (optional) - Sets whether conversion tracking endpoints or pixels are enabled for this flight, which allows you to report on conversions. 
 
+### Response
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -492,7 +541,7 @@ The result will include the unique flight ID that can be used to update or remov
     }
 
 
-curl:
+### curl:
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight
  -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'`
@@ -503,7 +552,7 @@ curl:
 
 **PUT http://api.adzerk.net/v1/flight/12345**
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'flight' object. For example, the following is the minimum used to update a flight:
 
@@ -520,7 +569,7 @@ You should submit the properties below wrapped in a 'flight' object. For example
         "IsArchived":true
     }
 
-Properties:
+### Properties:
 
 See the properties in the Create section above.
 
@@ -597,7 +646,7 @@ The result will include the unique flight ID that can be used to update or remov
       "EndDateISO":"2015-12-01T00:00:00.0000000"
     }
 
-curl:
+### curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345
  -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}'`
@@ -609,9 +658,11 @@ curl:
 
 This returns the parameters for a specific flight.
 
-**Query Parameters**
+### Query Parameters
 
 **?excludeAds** - boolean (optional) - If true, the endpoint returns only the flight metadata without ad objects. This is useful if your flight contains more than several hundred ads. `excludeAds` defaults to false.
+
+### Response
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
@@ -741,7 +792,7 @@ The result will include the unique flight ID that can be used to update or remov
         "StartDateISO":"2015-06-08T00:00:00.0000000"
     }
 
-curl:
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345`
 
