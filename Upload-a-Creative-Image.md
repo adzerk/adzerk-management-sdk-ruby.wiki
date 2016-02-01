@@ -15,6 +15,8 @@ For example, this uploads the image `helloworld.gif` from the current directory:
 
 `curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" http://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
 
+### Response
+
 As a response, we will return the JSON `creative` object, showing the path to the uploaded image in Adzerk's CDN as the `ImageLink`:
 
     {  
@@ -33,3 +35,7 @@ As a response, we will return the JSON `creative` object, showing the path to th
         "Metadata":null,
         "ImageLink":"https://static.adzerk.net/Advertisers/99b3fbedd2e9491195c9d0e5dc4d5a2f.gif"
     }
+
+### curl
+
+`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" http://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`

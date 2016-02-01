@@ -44,7 +44,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the advertisers in your network.
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser`
 
@@ -57,7 +57,7 @@ curl:
 
 This creates a new advertiser for your network.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'advertiser' object. For example, the following could be used to create a new advertiser:
 
@@ -68,7 +68,7 @@ You should post the properties below wrapped in a 'advertiser' object. For examp
       "PlacementLimit":0
     }
 
-Properties:
+### Properties
 
 **Title** - string - The name used to describe the advertiser. **Required.**
 
@@ -78,6 +78,7 @@ Properties:
 
 **PlacementLimit** - integer - (optional) - How many placements the advertiser's ads are allowed to fill per request.
 
+### Response
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
@@ -89,7 +90,7 @@ The result will include the unique advertiser ID that can be used to update or r
     "PlacementLimit":0
     }
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true}'`
 
@@ -101,7 +102,7 @@ curl:
 
 This updates the properties of an advertiser in your network that has already been created.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'advertiser' object. For example, the following could be used to update a advertiser:
 
@@ -113,9 +114,11 @@ You should submit the properties below wrapped in a 'advertiser' object. For exa
       "PlacementLimit":3
     }
 
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
@@ -131,7 +134,7 @@ _**Note:**_ Once you set `IsDeleted` on an advertiser object to `true`, you cann
 
 `{"message":"This advertiser is deleted."}`
 
-curl:
+### curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345 -d 'advertiser={"Id":12345,"Title":"Test advertiser","IsActive":true}'`
 
@@ -143,9 +146,11 @@ curl:
 
 This returns the properties of an advertiser.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the advertiser Id and it belongs to your network, you'll receive the advertiser object you requested.
+
+### Response
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
 
@@ -157,7 +162,7 @@ The result will include the unique advertiser ID that can be used to update or r
       "PlacementLimit":null
     }
 
-curl:
+### curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser/123`
 
@@ -168,7 +173,7 @@ curl:
 
 This returns advertiser properties via a search on the advertiser's `Title`.
 
-**Parameters**
+### Parameters
 
 You'll need to pass in a single string with a key of "advertiserName". The value should be the term you want to search for. Note that this is a wildcard search.
 
@@ -179,6 +184,8 @@ To search for a single word:
 To search for multiple words, use urlencoding:
 
     advertiserName=20th%20Century%20Fox
+
+### Response
 
 Here is the result of that call in JSON if an advertiser meets the criteria:
 
@@ -208,7 +215,10 @@ If no advertiser is found, the result will contain an empty `Items` object:
         "Items": []
     }
 
-Example curl request: `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
+
+### curl
+
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
 
 ## Get Conversion Tracking Pixel for an Advertiser
 ***
@@ -219,9 +229,11 @@ This returns a conversion tracking pixel wrapped in JavaScript that should be pl
 
 _**Note**_: Conversion tracking must be enabled on a flight for a conversion to be counted.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the advertiser Id and it belongs to your network, you'll receive the tracking pixel object you requested.
+
+### Response
 
 Here is the result of that call in JSON:
 
@@ -229,6 +241,6 @@ Here is the result of that call in JSON:
 	   "trackingCode": "<script type=\"text/javascript\">var it=document.createElement(\"img\");var u=\"http://engine.adzerk.net/e/1234/12345/e.gif\";var t=new Date().getTime();var ut=u+\"?_=\"+t;it.src=ut;it.border=0;</script>"
     }
 
-curl:
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345/trackingCode`

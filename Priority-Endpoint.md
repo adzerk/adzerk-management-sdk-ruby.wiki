@@ -10,6 +10,8 @@ Priorities belong to a channel. They determine the order of flights the ad engin
 
 This lists all the priorities in your network, along with the channel ID the priorities belong to.
 
+### Response
+
 Here is the result of that call in JSON:
 
     {
@@ -26,7 +28,29 @@ Here is the result of that call in JSON:
                 "IsDeleted": false
             },...
 
-curl:
+### Adding Pagination
+
+You can paginate the list of creatives for a given flight. This is especially useful if a flight has more than several hundred creatives.
+
+To paginate the creatives, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the ads in the flight.
+
+
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority`
 
@@ -37,7 +61,7 @@ curl:
 
 This adds a new priority to a channel.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'priority' object. For example, the following could be used to create a new priority:
 
@@ -51,7 +75,7 @@ You should post the properties below wrapped in a 'priority' object. For example
       "FloorPrice": 1
     }
 
-Properties:
+### Properties:
 
 **Name** - string - The name used to describe the flight. **Required**
 
@@ -76,6 +100,8 @@ Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/20333007
 
 **IsKeywordOptimized** - boolean (optional) - Choose whether the priority is optimized for responding to large numbers of keyword requests. **Note**: This may only be set on creation, and this field cannot be updated. 
 
+### Response
+
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
 
     {
@@ -88,7 +114,7 @@ The result will include the unique flight ID that can be used to update or remov
       "IsKeywordOptimized":true
     }
 
-curl:
+### curl:
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority -d 'priority={"Name":"Fun Priority","ChannelId":1234,"Weight":10,"IsDeleted":"false","SelectionAlgorithm":3}'`
 
@@ -99,7 +125,7 @@ curl:
 
 This updates a priority with new properties.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'priority' object. For example, the following could be used to update a priority:
 
@@ -111,11 +137,13 @@ You should submit the properties below wrapped in a 'priority' object. For examp
       "IsDeleted":false
     }
 
-Properties:
+### Properties:
 
 **Note**: SelectionAlgorithm cannot be updated after the priority is created
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique priority ID that can be used to update or remove the priority in the future. Here is a sample result:
 
@@ -128,7 +156,7 @@ The result will include the unique priority ID that can be used to update or rem
       "SelectionAlgorithm": 0
     }
 
-curl:
+### curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345 -d 'priority={"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'`
 
@@ -139,9 +167,11 @@ curl:
 
 This returns properties for a specific priority.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the priority Id and it belongs to your network, you'll receive the priority object you requested.
+
+### Response
 
 The result will include the unique priority ID that can be used to update or remove the priority in the future. Here is a sample result:
 
@@ -156,7 +186,7 @@ The result will include the unique priority ID that can be used to update or rem
       "FloorPrice":null
     }
 
-curl:
+### curl:
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345` 
 
 
@@ -167,8 +197,10 @@ curl:
 
 This removes a priority from the channel.
 
-**Parameters**
+### Parameters
 None. 
+
+### Response
 
 This will return the message:
 
@@ -176,6 +208,6 @@ This will return the message:
 
 **Note**: Deleting a priority will cause all ads in the priority to stop serving.
 
-curl:
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345/delete` 

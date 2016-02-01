@@ -7,9 +7,11 @@
 
 This returns a list of all campaigns in your account.
 
-**Query Parameters**
+### Query Parameters
 
 **?isArchived** - boolean (optional) - If true, returns only archived flights. If you do not add the parameter, `isArchived` defaults to false.
+
+### Response
 
 Here is the result of that call in JSON:
 
@@ -54,7 +56,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the campaigns in your network.
 
-curl:
+### curl
 
 ```
 curl -X GET \
@@ -77,7 +79,7 @@ curl -X GET \
 
 This creates a new campaign in your network. You can include pre-existing flights, or you can pass in a blank array.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'campaign' object. For example, the following could be used to create a new campaign:
 
@@ -96,7 +98,7 @@ You should post the properties below wrapped in a 'campaign' object. For example
     }
 
 
-Properties:
+### Properties
 
 **Name** - string - The name used to describe the campaign. **Required**
 
@@ -122,6 +124,8 @@ Properties:
 
 **IsArchived** - boolean (optional) - Sets whether the campaign is archived. This prevents it from serving and removes it from the list of campaigns (both in the UI and when you `GET` campaigns for your account).
 
+### Response
+
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
     {
@@ -140,7 +144,7 @@ The result will include the unique campaign ID that can be used to update or rem
     }
 
 
-curl: 
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign -d 'campaign={"Name":"test","StartDate":"1/1/2011","AdvertiserId":12345,"Price":0.1,"IsActive":true,"flights":[]}'`
 
@@ -152,7 +156,7 @@ curl:
 
 Updates a pre-existing campaign with new parameters.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'campaign' object. Name, Id, StartDate, and AdvertiserId are required. For example, the following could be used to update a campaign:
 
@@ -169,9 +173,11 @@ You should submit the properties below wrapped in a 'campaign' object. Name, Id,
       "IsArchived":true
     }
 
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique campaign ID that can be used to update or remove the campaign in the future. Here is a sample result:
 
@@ -190,7 +196,7 @@ The result will include the unique campaign ID that can be used to update or rem
         "IsArchived":true
     }
 
-curl:
+### curl
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/123456 -d 'campaign={"Name":"Test2","Id":123456,"StartDate":"1/1/2015","AdvertiserId":12345,"IsActive":true}'`
 
@@ -202,9 +208,11 @@ curl:
 
 This returns parameters for a given campaignId. 
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the campaign Id and it belongs to your network, you'll receive the campaign object you requested.
+
+### Response
 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
 
@@ -223,7 +231,7 @@ The result will include the unique site ID that can be used to update or remove 
       "IsArchived":null
     }
 
-curl:
+### curl
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/12345`
 
@@ -234,11 +242,13 @@ curl:
 
 This returns campaign properties via a search on the campaign's Name.
 
-**Parameters**
+### Parameters
 
 You'll need to pass in a single named parameter with a key of "campaignName". The value should be the encoded version of the term you want to search for. An example is provided below:
 
     "campaignName=Test%20Campaign"
+
+### Response
 
 The result will be a JSON list of all campaigns for which the value of campaignName is contained in the name property (aka wildcard search). An example is show below:
 
@@ -273,6 +283,6 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 	    }]
     }
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/search -d 'campaignName=test'`

@@ -5,7 +5,11 @@
 
 **GET http://api.adzerk.net/v1/channel**
 
-This returns a list of all channels in your network. Here is the result of that call in JSON:
+This returns a list of all channels in your network. 
+
+### Response
+
+Here is the result of that call in JSON:
 
     {
        "page": 1,
@@ -50,7 +54,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the channels in your network.
 
-curl: 
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel`
 
@@ -62,7 +66,7 @@ curl:
 
 This adds a new channel to your network. By default, an `All Sites` channel is created with your network, which cannot be deleted.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'channel' object. For example, the following could be used to create a new channel:
 
@@ -76,7 +80,7 @@ You should post the properties below wrapped in a 'channel' object. For example,
       "CustomTargeting":"\"something\" = true"
     }
 
-Properties:
+### Properties
 
 **Title** - string - The title of the channel. **Required**
 
@@ -121,6 +125,8 @@ Properties:
 
 **Custom Targeting** - string - A Zerkel query that filters all requests eligible to serve to the channel.
 
+### Response
+
 The result will include the unique channel ID that can be used to update or remove the channel in the future. Here is a sample result:
 
     {
@@ -135,7 +141,7 @@ The result will include the unique channel ID that can be used to update or remo
       "CustomTargeting":"\"something\" = true"
     }
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel -d 'channel={"Title":"Test channel","Engine":"0","AdTypes":[5]}'`
 
@@ -147,7 +153,7 @@ curl:
 
 This sets a pre-existing channel with new properties.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'channel' object. For example, the following could be used to update a channel:
 
@@ -161,9 +167,11 @@ You should submit the properties below wrapped in a 'channel' object. For exampl
       "AdTypes":[0,1,2,3,4]
     }
 
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique channel ID that can be used to update or remove the channel in the future. Here is a sample result:
 
@@ -179,7 +187,7 @@ The result will include the unique channel ID that can be used to update or remo
       "CustomTargeting": null
     }
 
-curl:
+### curl
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel/12345 -d 'channel={"Id":19882,"Title":"New Channel Name","Engine":"0","AdTypes":[5]}'`
 
@@ -191,9 +199,11 @@ curl:
 
 This returns the properties for a given channelId.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive the channel object you requested.
+
+### Response
 
 The result will include the unique channel ID that can be used to update or remove the channel in the future. Here is a sample result:
 
@@ -209,7 +219,7 @@ The result will include the unique channel ID that can be used to update or remo
       "CustomTargeting": null
     }
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/19882`
 
@@ -221,13 +231,17 @@ This removes a channel from your network.
 
 **GET http://api.adzerk.net/v1/channel/12345/delete**
 
-**Parameters**
+### Parameters
 
-No parameters are needed. As long as the URL has the channel Id and it belongs to your network, you'll receive the message:
+No parameters are needed. 
+
+### Response 
+
+As long as the URL has the channel Id and it belongs to your network, you'll receive the message:
 
 `"Successfully deleted"`
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/delete`
 
@@ -238,11 +252,11 @@ This lists all the priorities for a given channel.  Check out the [[Priority End
 
 **GET http://api.adzerk.net/v1/channel/12345/priorities**
 
-**Parameters**
+### Parameters
 
 No parameters, aside from the channel id in the url.
 
-**Sample Result**
+### Response
 
 
 ```
@@ -258,7 +272,7 @@ No parameters, aside from the channel id in the url.
 ]
 ```
 
-Properties:
+### Properties
 
 **Weight** - integer - The ranking of a priority within a channel. Priorities with lower numbers will be given the first chance to serve. Range is from 1 to 100. 
 
@@ -270,6 +284,6 @@ Properties:
     (3) Ad Chain Optimized
     (4) Lottery With Outbid
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/priorities`

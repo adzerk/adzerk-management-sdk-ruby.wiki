@@ -7,6 +7,8 @@
 
 This returns properties of all the creatives for a given advertiser.
 
+### Response
+
 Here is the result of that call in JSON:
 
     {
@@ -55,7 +57,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the creatives in the advertiser.
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser/12345/creatives`
 
@@ -67,7 +69,7 @@ curl:
 
 This creates a new creative under an advertiser. Note that you will still need to link a creative to a flight (via a creative flight map or "ad") before the creative is able to serve.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new creative:
 
@@ -85,7 +87,7 @@ You should post the properties below wrapped in a 'creative' object. For example
       "IsNoTrack":true
     }
 
-Properties:
+### Properties
 
 **Title** - string - A short description of the creative. **Required** 
 
@@ -126,6 +128,7 @@ You must urlencode the entire Metadata string to support URLs and special charac
 
 **IsNoTrack** - boolean (optional) -  BETA - Indicates that a creative originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account. 
 
+### Response
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future:
 
@@ -148,7 +151,7 @@ The result will include the unique creative ID that can be used to update or rem
       "IsNoTrack":true
     }
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/creative -d 'creative={"AdvertiserId":12345,"Title":"Name1","ImageName":"http://filegoeshere.com","Url":"http://adzerk.com","Body":"","IsActive":true,"AdTypeId":5,"Alt":"Yo","IsHTMLJS":true,"ScriptBody":"Script Body","Metadata":"{\"something\":true}","ImageLink":"http://imagesgoeshere.jpg"}'`
 
@@ -160,7 +163,7 @@ curl:
 
 This updates a creative with new parameters.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'creative' object. For example, the following could be used to update a creative:
 
@@ -180,9 +183,11 @@ You should submit the properties below wrapped in a 'creative' object. For examp
     }
     
     
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
@@ -204,7 +209,7 @@ The result will include the unique creative ID that can be used to update or rem
       "IsNoTrack":true
     }
 
-curl:
+### curl
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/creative/12345 -d 'creative={"Id":12345,"AdvertiserId":12345,"Title":"The Great API Creative","Url":"http://www.adzerk.com","Body":"\"\"","IsActive":true,"AdTypeId":5,"Alt":"New alt tag"}'`
 
@@ -215,9 +220,11 @@ curl:
 
 This returns the properties for a specific creative.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the creative Id and it belongs to your network, you'll receive the creative object you requested.
+
+### Response
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
@@ -240,6 +247,6 @@ The result will include the unique creative ID that can be used to update or rem
       "IsNoTrack":true
     }
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/creative/123456`

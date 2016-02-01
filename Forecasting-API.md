@@ -13,7 +13,7 @@ This returns a GUID for the forecast. Refer to the [Reporting API](https://githu
 
 You can specify the criteria for the report using an object titled "criteria".
 
-Properties:
+### Properties
 
 **StartDate** - string - The start date for the forecast. Must be in the future. Deprecated in favor of `StartDateISO`.
 
@@ -48,7 +48,7 @@ Returns an object with a single property, Id, which represents the GUID of the q
 
 Note: Report ids will only persist for 30 days from creation.
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/forecast/queue -d 'criteria={"StartDate":"11/01/2015","EndDate":"11/30/2015", "Parameters":[{"advertiserId":12345}]}'`
 
@@ -154,6 +154,6 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
 
 **MediaPlanBookedPct** - An integer indicating how likely a media plan will be booked.
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/forecast/queue/97cc474a-5b80-4d8a-828c-b04c90f028e6`

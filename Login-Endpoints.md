@@ -9,6 +9,8 @@ Logins are users in an Adzerk account.
 
 This returns a list of all users in your account.
 
+### Response
+
 Here is the result of that call in JSON:
 
     {  
@@ -26,7 +28,26 @@ Here is the result of that call in JSON:
 
 Note that passwords are not returned in the response, but are represented by empty strings.
 
-curl:
+### Adding Pagination
+
+You can paginate the list of logins. To paginate the logins, use the query parameters:
+
+- `?pageSize` = how many results to return per page
+- `&page` = the current page of the results
+
+For example, this curl command returns the first page of 50 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login?pageSize=50```
+
+This returns the second page of 25 items per response:
+
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/login?pageSize=25&page=2'```
+
+We will also return the `totalPages` and `totalItems` of the list.
+
+If you do not add pagination parameters, we will return all the logins in your network.
+
+### curl:
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login`
 
@@ -38,11 +59,11 @@ curl:
 
 This adds a new user to your account. 
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
-Properties:
+### Properties:
 
 **Email** - string - The email used to login and used for alerts and notifications. The API doesn't validate for domains or `@`, but if these are not included the user will not receive emails from Adzerk, including newsletters and ad serving alerts. **Required**
 
@@ -51,6 +72,8 @@ Properties:
 **Password** - string
 
 The result will include the unique login ID that can be used to update or remove the login in the future. **Required** 
+
+### Response
 
 Here is a sample result:
 
@@ -65,7 +88,7 @@ If a user with that email address already exists, a new login will not be create
 
 Note that the password will be returned as plaintext! Do **not** use this endpoint without HTTPS!
 
-curl:
+### curl:
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
@@ -77,13 +100,15 @@ curl:
 
 This updates the name, email address, or password of a user.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique login ID that can be used to update or remove the login in the future. Here is a sample result:
 
@@ -96,7 +121,7 @@ The result will include the unique login ID that can be used to update or remove
 
 The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without HTTPS!
 
-curl:
+### curl:
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
@@ -108,9 +133,11 @@ curl:
 
 This returns the data for a specific user.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. As long as the URL has the login Id and it belongs to your network, you'll receive the login object you requested.
+
+### Response
 
 The result will include the unique login ID that can be used to update the login in the future. Here is a sample result:
 
@@ -121,6 +148,6 @@ The result will include the unique login ID that can be used to update the login
       "Name":"Don Draper"
     }
 
-curl:
+### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234`

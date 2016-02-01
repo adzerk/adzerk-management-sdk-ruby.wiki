@@ -10,7 +10,7 @@ To create RTB advertisers and ads via the Management API, you must set additiona
 
 Use the endpoint **POST http://api.adzerk.net/v1/advertiser**. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/). 
 
-RTB Properties:
+### RTB Properties:
 
 **PartnerId** - integer - The enum value of the RTB provider that will be delivering ads as the Adzerk advertiser. **Required.** Key:
 
@@ -25,7 +25,7 @@ We will update this documentation with new values as we add new providers.
 
 **RtbCustomFields** - string - JSON data provided by the RTB partner. If this is not sent by the provider, your account manager will supply you with the data for this property. **Required**.
 
-curl: 
+### curl: 
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true,"PartnerId":1,"RtbCustomFields:"{"something":true}"}'`
 
@@ -45,10 +45,10 @@ For more information, refer to the [Campaign Endpoints](https://github.com/adzer
 
 Use the endpoint **POST http://api.adzerk.net/v1/flight/{flightId}/creative** to create a new RTB ad. You can create a new creative, or use a pre-existing creative. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Creative-Flight-Map-%28Ad%29-Endpoints/).
 
-Creative RTB Properties:
+### Creative RTB Properties:
 
 **RtbCustomFields** - string - JSON data provided by the RTB partner. Note that this is different than the advertiser-level `RtbCustomFields`. This should also be provided by the RTB provider or your account manager.
 
-curl:
+### curl:
 
 `curl 'X-Adzerk-ApiKey:<APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/flight/12345/creative' -X POST -d 'creative={ "CampaignId":123456, "DistributionType":1, "IsActive":true, "FlightId":12345, "Creative":{"AdTypeId":5}, "RtbCustomFields":"{"something":true}" }'`

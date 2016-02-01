@@ -26,7 +26,7 @@ Sets a daily cap of $200.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
 
-**curl:**
+#### curl
 
  `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Budget cap","IsDeleted":false,"IsActive":true,"CapType":4, "DailyCapAmount":200}'`
 
@@ -43,7 +43,7 @@ Sets a daily cap of $200.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
 
-**curl:**
+#### curl
 
 ` curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign -d 'campaign={"Name":"Budget cap","StartDate":"1/1/2011","AdvertiserId":12345,"Price":0.1,"IsActive":true,"flights":[],"CapType":4,"DailyCapAmount":200}'`
 
@@ -60,7 +60,7 @@ Sets a daily cap of $200.
 * Any cap types you do not set will be returned in the response with a value of `null`. 
 
     
-**curl:**
+#### curl
 
 ` curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight -d 'flight={"Name":"Budget cap","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false,"CapType":4,"DailyCapAmount":200}'`
 

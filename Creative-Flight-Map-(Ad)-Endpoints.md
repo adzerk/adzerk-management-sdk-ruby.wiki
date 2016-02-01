@@ -10,6 +10,8 @@ This lists all the ads for a given flight.
 
 **GET http://api.adzerk.net/v1/flight/1234/creatives**
 
+### Response
+
 Here is the result of that call in JSON. Note that depending on the settings of the ad, not all of these properties will be present (such as `IsGoalOverride`):
 
 ```
@@ -89,7 +91,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the ads in the flight.
 
-curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" api.adzerk.net/v1/flight/12345/creatives`
 
@@ -101,7 +103,7 @@ curl:
 
 This creates an ad, linking a creative to a flight. Use the flightId in the URL to create the ad.
 
-**Parameters**
+### Parameters
 
 You should post the properties below wrapped in a 'creative' object. For example, the following could be used to create a new ad:
 
@@ -176,7 +178,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
       "EndDateISO": "2015-06-30T00:00:00.0000000"
     }
 
-Properties:
+### Properties
 
 **ActiveKeywords** - array of strings (optional) - Keyword targeting for this ad. Note that keyword targeting can also be accomplished via the **CustomTargeting** property. When both methods are used for keyword targeting they both must match&mdash;either one failing to match will prevent the ad from being served.
 
@@ -238,6 +240,8 @@ Properties:
 
 > Note about IsStartEndDateOverride: You will see this field in the results of a GET request for a creative flight map -- this indicates whether or not the ad has its own start/end dates. When creating or updating a creative flight map, however, you do not need to explicitly set IsStartEndDateOverride -- it is set automatically based on whether or not you are supplying StartDate and EndDate. 
 
+### Response
+
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
     {
@@ -278,7 +282,7 @@ The result will include the unique creative ID that can be used to update or rem
       "EndDateISO": "2015-05-05T12:00:00.0000000"
     }
 
-curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/creative -d 'creative={"CampaignId":12345,"Creative":{"AdvertiserId":1234,"Body":"test","Url":"http://adzerk.com","Title":"my name","AdTypeId":5,"IsHTMLJS":true,"ScriptBody":"this"},"FlightId":12345,"GoalType":1, "Goal":100}'`
 
@@ -290,7 +294,7 @@ curl:
 
 This updates the ad with new properties.
 
-**Parameters**
+### Parameters
 
 You should submit the properties below wrapped in a 'creative' object. For example, the following could be used to update a creative:
 
@@ -359,9 +363,11 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
     }
 
     
-Properties:
+### Properties
 
 See the properties in the Create section above.
+
+### Response
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future. Here is a sample result:
 
@@ -415,7 +421,7 @@ The result will include the unique creative ID that can be used to update or rem
 
 **CAUTION: Any fields you do not include in a PUT request will be given the default values null, false, 0, or empty array, depending on the field. This will overwrite any existing values. When making a PUT request, make sure you are supplying all of the fields that should have values.**
 
-curl:
+### curl
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"Id":123456}, "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
 
@@ -424,9 +430,13 @@ curl:
 
 **GET http://api.adzerk.net/v1/flight/1234/creative/12345**
 
-**Parameters**
+### Parameters
 
-No parameters are needed. The Flight-Creative Map Id (Ad Id) is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  Here is a sample result:
+No parameters are needed. The Flight-Creative Map Id (Ad Id) is required in the URL, not the Creative Id.  The result will include the Flight Id, Creative Id, and Flight-Creative Map Id.  
+
+### Response
+
+Here is a sample result:
 
     {  
         "Id":1227159,
@@ -479,7 +489,7 @@ No parameters are needed. The Flight-Creative Map Id (Ad Id) is required in the 
     }
 
 
-curl:   
+### curl   
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456`
 
@@ -491,13 +501,17 @@ curl:
 
 This removes the map between creative and flight, deleting the ad. However, it does remove the creative itself.
 
-**Parameters**
+### Parameters
 
-No parameters are needed. As long as the URL has the Category Id and it belongs to your network, you'll receive the message:
+No parameters are needed. 
+
+### Response
+
+As long as the URL has the Category Id and it belongs to your network, you'll receive the message:
 
 `"This creative map has been deleted"`
 
-curl:
+### curl
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/delete`
 
@@ -509,11 +523,11 @@ curl:
 
 This returns the a `StaticClickUrl` for tracking clicks with the ad, as well as a `ImpressionPixelUrl` for tracking impressions. This is most useful for static text link ads that cannot be served by JavaScript ad code or the Native Ads API.
 
-**Parameters**
+### Parameters
 
 No parameters are needed. The Flight id and Flight Creative Map id are required in the url.
 
-**Result**
+### Result
 
 Returns an object containing the Flight Creative Map id, the static click url, and the impression pixel url.
 
@@ -525,7 +539,7 @@ Returns an object containing the Flight Creative Map id, the static click url, a
 }
 ```
 
-curl:
+### curl
 
 ` curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/trackingPixel`
 
