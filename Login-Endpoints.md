@@ -47,7 +47,7 @@ We will also return the `totalPages` and `totalItems` of the list.
 
 If you do not add pagination parameters, we will return all the logins in your network.
 
-### curl:
+### curl
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login`
 
@@ -88,7 +88,7 @@ If a user with that email address already exists, a new login will not be create
 
 Note that the password will be returned as plaintext! Do **not** use this endpoint without HTTPS!
 
-### curl:
+### curl
 
 `curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
@@ -121,7 +121,7 @@ The result will include the unique login ID that can be used to update or remove
 
 The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without HTTPS!
 
-### curl:
+### curl
 
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
@@ -148,6 +148,6 @@ The result will include the unique login ID that can be used to update the login
       "Name":"Don Draper"
     }
 
-### curl:
+### curl
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234`
