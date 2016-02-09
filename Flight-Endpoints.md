@@ -63,7 +63,9 @@ Here is the result of that call in JSON:
                 "FreqCapDuration":0,
                 "FreqCapType":0,
                 "DeliveryStatus":1,
-                "IsArchived":null
+                "IsArchived":null,
+                "CanPassback":true,
+                "PassbackSortOrder":1,
                 "StartDateISO":"2012-06-29T15:41:00.0000000",
             },...
 
@@ -174,7 +176,9 @@ This call lists all flights for a particular campaign.
                 "TargetingOptimizationTarget":null,
                 "TargetingOptimizationBurnIn":null,
                 "TargetingOptimizationCanMiss":null,
-                "IsArchived":null
+                "IsArchived":null,
+                "CanPassback":true,
+                "PassbackSortOrder":1,
                 "StartDateISO":"2015-06-08T00:00:00.0000000"
             },...
          "IsDeleted":false,
@@ -270,6 +274,8 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       }
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
       "IsTrackingConversions": true,
+      "CanPassback":true,
+      "PassbackSortOrder":1,
       "StartDateISO":"2011-01-01T00:00:00.00.0000000"
       "EndDateISO":"2011-12-31T00:00:00.00.0000000"
     }
@@ -462,6 +468,15 @@ A good way to understand frequency capping is to use the following sentence:
 
 **IsTrackingConversions** - boolean (optional) - Sets whether conversion tracking endpoints or pixels are enabled for this flight, which allows you to report on conversions. 
 
+**CanPassback** - boolean (optional) - Sets whether a flight in an adChained-enabled priority can pass back to the next flight in the adChain.
+
+**PassbackSortOrder** - integer (optional) - Sets the order of a flight in the adChain. 
+
+Setting two flights to the same `PassbackSortOrder` will cause the flights to be chosen randomly. 
+
+Setting `PassbackSortOrder` to 0 will cause the flight to appear as "--" in the UI, but the flight will still be part of the adChain. This is *not* recommended.
+
+
 ### Response
 
 The result will include the unique flight ID that can be used to update or remove the flight in the future. Here is a sample result:
@@ -536,6 +551,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationCanMiss": null,
       "IsArchived": null,
       "IsTrackingConversions": false,
+      "CanPassback":true,
+      "PassbackSortOrder":1,
       "StartDateISO": "2015-01-01T00:00:00.0000000",
       "EndDateISO": "2015-12-01T00:00:00.0000000"
     }
@@ -642,6 +659,8 @@ The result will include the unique flight ID that can be used to update or remov
       "TargetingOptimizationBurnIn": null,
       "TargetingOptimizationCanMiss": null,
       "IsArchived":true,
+      "CanPassback":true,
+      "PassbackSortOrder":1,
       "StartDateISO":"2015-01-01T00:00:00.0000000",
       "EndDateISO":"2015-12-01T00:00:00.0000000"
     }
@@ -789,6 +808,8 @@ The result will include the unique flight ID that can be used to update or remov
         "TargetingOptimizationBurnIn":null,
         "TargetingOptimizationCanMiss":null,
         "IsArchived":null,
+        "CanPassback":true,
+        "PassbackSortOrder":1,
         "StartDateISO":"2015-06-08T00:00:00.0000000"
     }
 
