@@ -476,6 +476,8 @@ Setting two flights to the same `PassbackSortOrder` will cause the flights to be
 
 Setting `PassbackSortOrder` to 0 will cause the flight to appear as "--" in the UI, but the flight will still be part of the adChain. This is *not* recommended.
 
+Note that `PassbackSortOrder` is a transient value that can be modified by internal processes in the UI. Although the value may change, the actual sort order of flights in the adChain will remain consistent. 
+
 
 ### Response
 
