@@ -63,6 +63,13 @@ This adds a new user to your account.
 
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
+```{  
+    "Id":19290,
+    "Email":"ddraper@adzerk.com",
+    "Name":"Don Draper",
+    "Password":"password"
+}```
+
 ### Properties:
 
 **Email** - string - The email used to login and used for alerts and notifications. The API doesn't validate for domains or `@`, but if these are not included the user will not receive emails from Adzerk, including newsletters and ad serving alerts. **Required**
@@ -103,6 +110,13 @@ This updates the name, email address, or password of a user.
 ### Parameters
 
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
+
+```{  
+    "Id":19290,
+    "Email":"ddraper@adzerk.com",
+    "Name":"Don Draper",
+    "Password":"password"
+}```
 
 ### Properties
 
