@@ -212,6 +212,12 @@ This returns parameters for a given campaignId.
 
 No parameters are needed. As long as the URL has the campaign Id and it belongs to your network, you'll receive the campaign object you requested.
 
+### Query Parameters
+
+**?excludeFlights** - boolean (optional) - If true, the endpoint returns only the campaign metadata without flight objects. This is useful if your campaign contains many flights.
+
+Instead of returning flight objects, the `Flights` parameter will return with a value of `null`.  `excludeFlights` defaults to false.
+
 ### Response
 
 The result will include the unique site ID that can be used to update or remove the site in the future. Here is a sample result:
