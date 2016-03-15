@@ -3,7 +3,7 @@
 ## List Channel Site Maps
 ***
 
-**GET http://api.adzerk.net/v1/channelSite**
+**GET https://api.adzerk.net/v1/channelSite**
 
 Returns a list of all channel site maps (associations between a site and channels) in your account. 
 
@@ -33,11 +33,11 @@ You can paginate the list of channel site maps. To paginate channel site maps, u
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -46,13 +46,13 @@ If you do not add pagination parameters, we will return all the channel site map
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channelSite`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channelSite`
 
 
 ## Create Channel Site Map
 ***
 
-**POST http://api.adzerk.net/v1/channelSite**
+**POST https://api.adzerk.net/v1/channelSite**
 
 Creating a channel site map links a site to a channel, which makes ads that have been targeted to a channel eligible to serve to the site. 
 
@@ -95,7 +95,7 @@ Here is a sample result:
 ## Update Channel Site Map
 ***
 
-**PUT http://api.adzerk.net/v1/channelSite**
+**PUT https://api.adzerk.net/v1/channelSite**
 
 This is used to update a channel site map with a new priority.
 
@@ -132,7 +132,7 @@ Here is a sample result:
 ## Get Channel Site Map
 ***
 
-**GET http://api.adzerk.net/v1/channel/1234/site/2345**
+**GET https://api.adzerk.net/v1/channel/1234/site/2345**
 
 Returns the channel site map for a specific siteId and channelId.
 
@@ -153,13 +153,13 @@ Here is a sample result:
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/site/123456`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/12345/site/123456`
 
 
 ## List Sites in a Channel
 ***
 
-**GET http://api.adzerk.net/v1/sitesInChannel/1234**
+**GET https://api.adzerk.net/v1/sitesInChannel/1234**
 
 This returns all SiteIds associated with a given Channel.
 
@@ -177,12 +177,12 @@ Here is a sample result:
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/sitesInChannel/12345`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/sitesInChannel/12345`
 
 ## List Channels for a Site
 ***
 
-**GET http://api.adzerk.net/v1/channelsInSite/1234**
+**GET https://api.adzerk.net/v1/channelsInSite/1234**
 
 This returns all ChannelIds associated with a given Site.
 
@@ -200,12 +200,12 @@ Here is a sample result:
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channelsInSite/123456`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channelsInSite/123456`
 
 ## Delete Channel Site Map
 ***
 
-**GET http://api.adzerk.net/v1/channel/1234/site/123/delete**
+**GET https://api.adzerk.net/v1/channel/1234/site/123/delete**
 
 This removes the association of a site and channel.
 
@@ -221,4 +221,4 @@ You'll receive the message:
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/site/123456/delete`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/12345/site/123456/delete`

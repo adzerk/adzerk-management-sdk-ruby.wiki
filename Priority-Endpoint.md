@@ -6,7 +6,7 @@ Priorities belong to a channel. They determine the order of flights the ad engin
 ## List Priorities
 ***
 
-**GET http://api.adzerk.net/v1/priority**
+**GET https://api.adzerk.net/v1/priority**
 
 This lists all the priorities in your network, along with the channel ID the priorities belong to.
 
@@ -39,11 +39,11 @@ To paginate the creatives, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -52,12 +52,12 @@ If you do not add pagination parameters, we will return all the ads in the fligh
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/priority`
 
 ## Create Priority
 ***
 
-**POST http://api.adzerk.net/v1/priority**
+**POST https://api.adzerk.net/v1/priority**
 
 This adds a new priority to a channel.
 
@@ -87,7 +87,7 @@ You should post the properties below wrapped in a 'priority' object. For example
 
 **SelectionAlgorithm** - integer - default 0 - Choose which selector the ad engines use to select an ad from this priority.  **Note**: This may only be set on creation, and this field cannot be updated. **Required**
 
-Check out our [Knowledge Base](http://help.adzerk.com/hc/en-us/articles/203330075-Adding-Priorities) for more on the selection process.
+Check out our [Knowledge Base](https://help.adzerk.com/hc/en-us/articles/203330075-Adding-Priorities) for more on the selection process.
 
     0 Lottery
     1 Auction
@@ -116,12 +116,12 @@ The result will include the unique flight ID that can be used to update or remov
 
 ### curl:
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority -d 'priority={"Name":"Fun Priority","ChannelId":1234,"Weight":10,"IsDeleted":"false","SelectionAlgorithm":3}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/priority -d 'priority={"Name":"Fun Priority","ChannelId":1234,"Weight":10,"IsDeleted":"false","SelectionAlgorithm":3}'`
 
 ## Update Priority
 ***
 
-**PUT http://api.adzerk.net/v1/priority/12345**
+**PUT https://api.adzerk.net/v1/priority/12345**
 
 This updates a priority with new properties.
 
@@ -158,12 +158,12 @@ The result will include the unique priority ID that can be used to update or rem
 
 ### curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345 -d 'priority={"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/priority/12345 -d 'priority={"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'`
 
 ## Get Priority
 ***
 
-**GET http://api.adzerk.net/v1/priority/12345**
+**GET https://api.adzerk.net/v1/priority/12345**
 
 This returns properties for a specific priority.
 
@@ -187,13 +187,13 @@ The result will include the unique priority ID that can be used to update or rem
     }
 
 ### curl:
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345` 
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/priority/12345` 
 
 
 ## Delete Priority
 ***
 
-**GET http://api.adzerk.net/v1/priority/12345/delete**
+**GET https://api.adzerk.net/v1/priority/12345/delete**
 
 This removes a priority from the channel.
 
@@ -210,4 +210,4 @@ This will return the message:
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/priority/12345/delete` 
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/priority/12345/delete` 

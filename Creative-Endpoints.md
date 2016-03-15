@@ -3,7 +3,7 @@
 ## List Creatives
 ***
 
-**GET http://api.adzerk.net/v1/advertiser/1234/creatives**
+**GET https://api.adzerk.net/v1/advertiser/1234/creatives**
 
 This returns properties of all the creatives for a given advertiser.
 
@@ -21,7 +21,7 @@ Here is the result of that call in JSON:
                 "Id": 123456,
                 "Title": "The Great API Creative",
                 "ImageName": "somelongstring.jpg",
-                "Url": "http://adzerk.com",
+                "Url": "https://adzerk.com",
                 "Body": "",
                 "AdvertiserId": 123456,
                 "IsActive": true,
@@ -31,7 +31,7 @@ Here is the result of that call in JSON:
                 "IsSync": false,
                 "IsHTMLJS": true,
                 "ScriptBody": "The Great API Content",
-                "ImageLink": "http://somecdn.com/somelongstring.jpg",
+                "ImageLink": "https://somecdn.com/somelongstring.jpg",
                 "Metadata": JSON object as string,
                 "IsNoTrack": true
             },...
@@ -47,11 +47,11 @@ To paginate the creatives, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -59,13 +59,13 @@ If you do not add pagination parameters, we will return all the creatives in the
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser/12345/creatives`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/advertiser/12345/creatives`
 
 
 ## Create Creative
 ***
 
-**POST http://api.adzerk.net/v1/creative**
+**POST https://api.adzerk.net/v1/creative**
 
 This creates a new creative under an advertiser. Note that you will still need to link a creative to a flight (via a creative flight map or "ad") before the creative is able to serve.
 
@@ -76,14 +76,14 @@ You should post the properties below wrapped in a 'creative' object. For example
     creative={
       "AdvertiserId":123,
       "Body":"Test",
-      "Url":"http://adzerk.com",
+      "Url":"https://adzerk.com",
       "Title":"Test creative",
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
       "Metadata": JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true
     }
 
@@ -136,7 +136,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Id":1234,
       "Title":"Test creative",
       "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
+      "Url":"https://adzerk.com",
       "Body":"",
       "AdvertiserId":123,
       "IsActive":true,
@@ -147,19 +147,19 @@ The result will include the unique creative ID that can be used to update or rem
       "IsHTMLJS": true,
       "ScriptBody":"<a href=\"{{url}}\">Click here to redirect to Url</a>",
       "Metadata":"{\"something\":true}",
-      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true
     }
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/creative -d 'creative={"AdvertiserId":12345,"Title":"Name1","ImageName":"http://filegoeshere.com","Url":"http://adzerk.com","Body":"","IsActive":true,"AdTypeId":5,"Alt":"Yo","IsHTMLJS":true,"ScriptBody":"Script Body","Metadata":"{\"something\":true}","ImageLink":"http://imagesgoeshere.jpg"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/creative -d 'creative={"AdvertiserId":12345,"Title":"Name1","ImageName":"https://filegoeshere.com","Url":"https://adzerk.com","Body":"","IsActive":true,"AdTypeId":5,"Alt":"Yo","IsHTMLJS":true,"ScriptBody":"Script Body","Metadata":"{\"something\":true}","ImageLink":"https://imagesgoeshere.jpg"}'`
 
 
 ## Update Creative
 ***
 
-**PUT http://api.adzerk.net/v1/creative/12345**
+**PUT https://api.adzerk.net/v1/creative/12345**
 
 This updates a creative with new parameters.
 
@@ -171,14 +171,14 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "Id":123
       "AdvertiserId":123,
       "Body":"Test",
-      "Url":"http://adzerk.com",
+      "Url":"https://adzerk.com",
       "Title":"Test creative",
       "IsDeleted":false,
       "AdTypeId":1,
       "Alt":"test",
       "IsActive":true,
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true
     }
     
@@ -195,7 +195,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Id":1234,
       "Title":"Test creative",
       "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
+      "Url":"https://adzerk.com",
       "Body":"Test",
       "AdvertiserId":123,
       "IsActive":true,
@@ -205,18 +205,18 @@ The result will include the unique creative ID that can be used to update or rem
       "IsSync":null,
       "IsHTMLJS": false,
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true
     }
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/creative/12345 -d 'creative={"Id":12345,"AdvertiserId":12345,"Title":"The Great API Creative","Url":"http://www.adzerk.com","Body":"\"\"","IsActive":true,"AdTypeId":5,"Alt":"New alt tag"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/creative/12345 -d 'creative={"Id":12345,"AdvertiserId":12345,"Title":"The Great API Creative","Url":"https://www.adzerk.com","Body":"\"\"","IsActive":true,"AdTypeId":5,"Alt":"New alt tag"}'`
 
 ## Get Creative
 ***
 
-**GET http://api.adzerk.net/v1/creative/12345**
+**GET https://api.adzerk.net/v1/creative/12345**
 
 This returns the properties for a specific creative.
 
@@ -232,7 +232,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Id":1234,
       "Title":"Test creative",
       "ImageName":"somelongstring.jpg",
-      "Url":"http://adzerk.com",
+      "Url":"https://adzerk.com",
       "Body":"Test",
       "AdvertiserId":123,
       "IsActive":true,
@@ -243,10 +243,10 @@ The result will include the unique creative ID that can be used to update or rem
       "IsHTMLJS":true,
       "ScriptBody": "The Great API Content",
       "Metadata":JSON object as string,
-      "ImageLink":"http://somecdn.com/somelongstring.jpg",
+      "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true
     }
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/creative/123456`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/creative/123456`

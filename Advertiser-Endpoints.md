@@ -3,7 +3,7 @@
 ## List Advertisers
 ***
 
-**GET http://api.adzerk.net/v1/advertiser**
+**GET https://api.adzerk.net/v1/advertiser**
 
 This returns a JSON object of all the advertisers in your network. Here is the result of that call in JSON:
 
@@ -34,11 +34,11 @@ To paginate the advertisers, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/advertiser?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/advertiser?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/advertiser?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -46,14 +46,14 @@ If you do not add pagination parameters, we will return all the advertisers in y
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/advertiser`
 
 
 
 ## Create Advertiser
 ***
 
-**POST http://api.adzerk.net/v1/advertiser**
+**POST https://api.adzerk.net/v1/advertiser**
 
 This creates a new advertiser for your network.
 
@@ -92,13 +92,13 @@ The result will include the unique advertiser ID that can be used to update or r
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true}'`
 
 
 ## Update Advertiser
 ***
 
-**PUT http://api.adzerk.net/v1/advertiser/123**
+**PUT https://api.adzerk.net/v1/advertiser/123**
 
 This updates the properties of an advertiser in your network that has already been created.
 
@@ -136,13 +136,13 @@ _**Note:**_ Once you set `IsDeleted` on an advertiser object to `true`, you cann
 
 ### curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345 -d 'advertiser={"Id":12345,"Title":"Test advertiser","IsActive":true}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/advertiser/12345 -d 'advertiser={"Id":12345,"Title":"Test advertiser","IsActive":true}'`
 
 
 ## Get Advertiser
 ***
 
-**GET http://api.adzerk.net/v1/advertiser/123**
+**GET https://api.adzerk.net/v1/advertiser/123**
 
 This returns the properties of an advertiser.
 
@@ -164,12 +164,12 @@ The result will include the unique advertiser ID that can be used to update or r
 
 ### curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/advertiser/123`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/advertiser/123`
 
 ## Search Advertiser
 ***
 
-**POST http://api.adzerk.net/v1/advertiser/search**
+**POST https://api.adzerk.net/v1/advertiser/search**
 
 This returns advertiser properties via a search on the advertiser's `Title`.
 
@@ -218,12 +218,12 @@ If no advertiser is found, the result will contain an empty `Items` object:
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/advertiser/search -d "advertiserName=Test”`
 
 ## Get Conversion Tracking Pixel for an Advertiser
 ***
 
-**GET http://api.adzerk.net/v1/advertiser/12345/trackingCode**
+**GET https://api.adzerk.net/v1/advertiser/12345/trackingCode**
 
 This returns a conversion tracking pixel wrapped in JavaScript that should be placed on an HTML page to track conversions for the advertiser's campaigns. When a user loads the JavaScript, Adzerk will track a conversion for the creative, flight, campaign, and advertiser that referred the user to the conversion page.
 
@@ -238,9 +238,9 @@ No parameters are needed. As long as the URL has the advertiser Id and it belong
 Here is the result of that call in JSON:
 
     {
-	   "trackingCode": "<script type=\"text/javascript\">var it=document.createElement(\"img\");var u=\"http://engine.adzerk.net/e/1234/12345/e.gif\";var t=new Date().getTime();var ut=u+\"?_=\"+t;it.src=ut;it.border=0;</script>"
+	   "trackingCode": "<script type=\"text/javascript\">var it=document.createElement(\"img\");var u=\"https://engine.adzerk.net/e/1234/12345/e.gif\";var t=new Date().getTime();var ut=u+\"?_=\"+t;it.src=ut;it.border=0;</script>"
     }
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser/12345/trackingCode`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/advertiser/12345/trackingCode`

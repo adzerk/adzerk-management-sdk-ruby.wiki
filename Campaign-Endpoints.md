@@ -3,7 +3,7 @@
 ## List Campaigns
 ***
 
-**GET http://api.adzerk.net/v1/campaign**
+**GET https://api.adzerk.net/v1/campaign**
 
 This returns a list of all campaigns in your account.
 
@@ -46,11 +46,11 @@ To paginate the campaigns, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/campaign?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/campaign?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/campaign?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/campaign?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -62,20 +62,20 @@ If you do not add pagination parameters, we will return all the campaigns in you
 curl -X GET \
      -H "X-Adzerk-ApiKey:<APIKEY>" \
      -H "Content-Type:application/x-www-form-urlencoded" \
-     http://api.adzerk.net/v1/campaign
+     https://api.adzerk.net/v1/campaign
 ```
 
 ```
 curl -X GET \
      -H "X-Adzerk-ApiKey:<APIKEY>" \
      -H "Content-Type:application/x-www-form-urlencoded" \
-     http://api.adzerk.net/v1/campaign?isArchived=true
+     https://api.adzerk.net/v1/campaign?isArchived=true
 ```
 
 ## Create Campaign
 ***
 
-**POST http://api.adzerk.net/v1/campaign**
+**POST https://api.adzerk.net/v1/campaign**
 
 This creates a new campaign in your network. You can include pre-existing flights, or you can pass in a blank array.
 
@@ -146,13 +146,13 @@ The result will include the unique campaign ID that can be used to update or rem
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign -d 'campaign={"Name":"test","StartDate":"1/1/2011","AdvertiserId":12345,"Price":0.1,"IsActive":true,"flights":[]}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign -d 'campaign={"Name":"test","StartDate":"1/1/2011","AdvertiserId":12345,"Price":0.1,"IsActive":true,"flights":[]}'`
 
 
 ## Update Campaign
 ***
 
-**PUT http://api.adzerk.net/v1/campaign/12345**
+**PUT https://api.adzerk.net/v1/campaign/12345**
 
 Updates a pre-existing campaign with new parameters.
 
@@ -198,13 +198,13 @@ The result will include the unique campaign ID that can be used to update or rem
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/123456 -d 'campaign={"Name":"Test2","Id":123456,"StartDate":"1/1/2015","AdvertiserId":12345,"IsActive":true}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/123456 -d 'campaign={"Name":"Test2","Id":123456,"StartDate":"1/1/2015","AdvertiserId":12345,"IsActive":true}'`
 
 
 ## Get Campaign
 ***
 
-**GET http://api.adzerk.net/v1/campaign/12345**
+**GET https://api.adzerk.net/v1/campaign/12345**
 
 This returns parameters for a given campaignId. 
 
@@ -239,12 +239,12 @@ The result will include the unique site ID that can be used to update or remove 
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/12345`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/12345`
 
 ## Search Campaigns
 ***
 
-**POST http://api.adzerk.net/v1/campaign/search**
+**POST https://api.adzerk.net/v1/campaign/search**
 
 This returns campaign properties via a search on the campaign's Name.
 
@@ -291,4 +291,4 @@ The result will be a JSON list of all campaigns for which the value of campaignN
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/search -d 'campaignName=test'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/search -d 'campaignName=test'`

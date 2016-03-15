@@ -8,7 +8,7 @@ Creative flight maps link creatives to a specific flight, which enables them to 
 
 This lists all the ads for a given flight.
 
-**GET http://api.adzerk.net/v1/flight/1234/creatives**
+**GET https://api.adzerk.net/v1/flight/1234/creatives**
 
 ### Response
 
@@ -37,7 +37,7 @@ Here is the result of that call in JSON. Note that depending on the settings of 
                 "Id": 1234567,
                 "Title": "This is My Name",
                 "ImageName": "",
-                "Url": "http://www.thisismyurl.com",
+                "Url": "https://www.thisismyurl.com",
                 "Body": "",
                 "AdvertiserId": 12345,
                 "IsActive": true,
@@ -48,7 +48,7 @@ Here is the result of that call in JSON. Note that depending on the settings of 
                 "IsHTMLJS": true,
                 "ScriptBody": "JS or HTML content",
                 "Metadata": "{\"something\":true}",
-                "ImageLink": "https://static.adzerk.net/Advertisers/"
+                "ImageLink": "httpss://static.adzerk.net/Advertisers/"
             },
             "CustomTargeting": "\"something\" = true",
             "FreqCap": 0,
@@ -81,11 +81,11 @@ To paginate the creatives, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight/12345/creatives?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/creatives?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -99,7 +99,7 @@ If you do not add pagination parameters, we will return all the ads in the fligh
 ## Create Ad
 ***
 
-**POST http://api.adzerk.net/v1/flight/1234/creative**
+**POST https://api.adzerk.net/v1/flight/1234/creative**
 
 This creates an ad, linking a creative to a flight. Use the flightId in the URL to create the ad.
 
@@ -119,7 +119,7 @@ You should post the properties below wrapped in a 'creative' object. For example
         "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
-        "Url":"http://adzerk.com",
+        "Url":"https://adzerk.com",
         "Title":"Test creative",
         "IsSync":false,
         "Id":12345,
@@ -128,7 +128,7 @@ You should post the properties below wrapped in a 'creative' object. For example
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg",
-        "ImageLink":"http://yourcdn.com/longstring.jpg"
+        "ImageLink":"https://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"rory\"",
       "DistributionType":1,
@@ -186,7 +186,7 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
 **Creative** - [[Creative Endpoints]] object - One creative object should be passed in to link the flight to the creative. **Required**
 
-**CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](http://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
+**CustomTargeting** - string (optional) - a Zerkel query for custom targeting. See [the Adzerk docs](https://help.adzerk.com/hc/en-us/articles/203194385-Zerkel-Queries) for more information on Zerkel queries.
 
 **DistributionType** - integer - Determine how the creative is distributed.  1 = Auto-Balanced, 2 = Percentage, 3 = Fixed number of Impressions (only works with impression goal flights)
 
@@ -255,7 +255,7 @@ The result will include the unique creative ID that can be used to update or rem
         "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
-        "Url":"http://adzerk.com",
+        "Url":"https://adzerk.com",
         "Title":"Test creative",
         "IsSync":false,
         "Id":12345,
@@ -264,7 +264,7 @@ The result will include the unique creative ID that can be used to update or rem
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg",
-        "ImageLink":"http://yourcdn.com/longstring.jpg"
+        "ImageLink":"https://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
@@ -284,13 +284,13 @@ The result will include the unique creative ID that can be used to update or rem
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/creative -d 'creative={"CampaignId":12345,"Creative":{"AdvertiserId":1234,"Body":"test","Url":"http://adzerk.com","Title":"my name","AdTypeId":5,"IsHTMLJS":true,"ScriptBody":"this"},"FlightId":12345,"GoalType":1, "Goal":100}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345/creative -d 'creative={"CampaignId":12345,"Creative":{"AdvertiserId":1234,"Body":"test","Url":"https://adzerk.com","Title":"my name","AdTypeId":5,"IsHTMLJS":true,"ScriptBody":"this"},"FlightId":12345,"GoalType":1, "Goal":100}'`
 
 
 ## Update Ad
 ***
 
-**PUT http://api.adzerk.net/v1/flight/1234/creative/12345**
+**PUT https://api.adzerk.net/v1/flight/1234/creative/12345**
 
 This updates the ad with new properties.
 
@@ -310,7 +310,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "AdvertiserId":123,
         "Body":"Test",
         "SiteId":123,
-        "Url":"http://adzerk.com",
+        "Url":"https://adzerk.com",
         "Title":"Test creative",
         "IsSync":false,
         "Id":12345,
@@ -319,7 +319,7 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg"
-        "ImageLink":"http://yourcdn.com/longstring.jpg"
+        "ImageLink":"https://yourcdn.com/longstring.jpg"
       },
       "CustomTargeting":"$keywords contains \"max\"",
       "DistributionType":1,
@@ -388,7 +388,7 @@ The result will include the unique creative ID that can be used to update or rem
             "Id":123456,
             "Title":"Test creative",
             "ImageName":"",
-            "Url":"http://adzerk.com",
+            "Url":"https://adzerk.com",
             "Body":"Test",
             "AdvertiserId":1234,
             "IsActive":true,
@@ -399,7 +399,7 @@ The result will include the unique creative ID that can be used to update or rem
             "IsHTMLJS":true,
             "ScriptBody":"Flight Creative Map",
             "Metadata":null,
-            "ImageLink":"https://static.adzerk.net/Advertisers/"
+            "ImageLink":"httpss://static.adzerk.net/Advertisers/"
         },
         "CustomTargeting":"$keywords contains \"max\"",
         "FreqCap":null,
@@ -423,12 +423,12 @@ The result will include the unique creative ID that can be used to update or rem
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"Id":123456}, "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/1234/creative/123456 -d 'creative={"Id":123456, "SizeOverride":false, "CampaignId":12345, "IsDeleted":false, "Iframe":false, "Creative":{"Id":123456}, "DistributionType":1, "IsActive":true, "FlightId":1234, "ActiveKeywords":[], "GoalType": 1, "Goal": 200000, "StartDate": "6/1/2015", "EndDate": "12/30/2015"}'`
 
 ## Get Ad
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/creative/12345**
+**GET https://api.adzerk.net/v1/flight/1234/creative/12345**
 
 ### Parameters
 
@@ -455,7 +455,7 @@ Here is a sample result:
             "Id":1163487,
             "Title":"my name",
             "ImageName":"",
-            "Url":"http://adzerk.com",
+            "Url":"https://adzerk.com",
             "Body":"duh",
             "AdvertiserId":84825,
             "IsActive":null,
@@ -466,7 +466,7 @@ Here is a sample result:
             "IsHTMLJS":true,
             "ScriptBody":"this",
             "Metadata":null,
-            "ImageLink":"https://static.adzerk.net/Advertisers/"
+            "ImageLink":"httpss://static.adzerk.net/Advertisers/"
         },
         "CustomTargeting":"$keywords contains \"sookie\"",
         "FreqCap":null,
@@ -491,13 +491,13 @@ Here is a sample result:
 
 ### curl   
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   https://api.adzerk.net/v1/flight/12345/creative/123456`
 
 
 ## Delete Ad
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/creative/12345/delete**
+**GET https://api.adzerk.net/v1/flight/1234/creative/12345/delete**
 
 This removes the map between creative and flight, deleting the ad. However, it does remove the creative itself.
 
@@ -513,13 +513,13 @@ As long as the URL has the Category Id and it belongs to your network, you'll re
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/delete`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   https://api.adzerk.net/v1/flight/12345/creative/123456/delete`
 
 
 ## Get Ad Tracking Pixel and ClickUrl
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/creative/12345/trackingPixel**
+**GET https://api.adzerk.net/v1/flight/1234/creative/12345/trackingPixel**
 
 This returns the a `StaticClickUrl` for tracking clicks with the ad, as well as a `ImpressionPixelUrl` for tracking impressions. This is most useful for static text link ads that cannot be served by JavaScript ad code or the Native Ads API.
 
@@ -534,12 +534,12 @@ Returns an object containing the Flight Creative Map id, the static click url, a
 ```
 {   
   "Id":12345,
-  "StaticClickUrl":"http://engine.adzerk.net/r?e=eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwidXIiOiJlbmNvc2lhLmNvbSIsInJlIjoxfQ&s=YMA6pTLxVb1s4fTtUCdkQQIGyMQ",
-  "ImpressionPixelUrl":"http://engine.adzerk.net/p/eyJhdiI6Njk3MTUsImF0Ijo0LCJidCI6MCwiY20iOjI3MzY2NiwiY2giOjM1NDcsImNrIjp7fSwiY3IiOjk0ODMxMSwiZG0iOjQsImZjIjo5OTczODgsImZsIjo2NzczOTQsImlwIjoiNTQuMjI3LjI2LjQxIiwibnciOjE2MzYsInBjIjoxMDAwLCJwciI6NzM4NzIsInJ0IjoyLCJzdCI6MCwiYmYiOnRydWUsInBuIjoiYXprcHJldmlldyIsInJlIjoxfQ/i.gif"
+  "StaticClickUrl":"https://engine.adzerk.net/r?e=eyJhdiI6MzkxLCJhdCI6NCwiY20iOjgyMCwiY2giOjExMjcsImNyIjoyMzEwLCJkbSI6NCwiZmMiOjE5OTksImZsIjoyMzUwLCJudyI6MjMsInBjIjoxMDAsInByIjo3NTYsInJ0IjowLCJzdCI6MCwidXIiOiJlbmNvc2lhLmNvbSIsInJlIjoxfQ&s=YMA6pTLxVb1s4fTtUCdkQQIGyMQ",
+  "ImpressionPixelUrl":"https://engine.adzerk.net/p/eyJhdiI6Njk3MTUsImF0Ijo0LCJidCI6MCwiY20iOjI3MzY2NiwiY2giOjM1NDcsImNrIjp7fSwiY3IiOjk0ODMxMSwiZG0iOjQsImZjIjo5OTczODgsImZsIjo2NzczOTQsImlwIjoiNTQuMjI3LjI2LjQxIiwibnciOjE2MzYsInBjIjoxMDAwLCJwciI6NzM4NzIsInJ0IjoyLCJzdCI6MCwiYmYiOnRydWUsInBuIjoiYXprcHJldmlldyIsInJlIjoxfQ/i.gif"
 }
 ```
 
 ### curl
 
-` curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   http://api.adzerk.net/v1/flight/12345/creative/123456/trackingPixel`
+` curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>'   https://api.adzerk.net/v1/flight/12345/creative/123456/trackingPixel`
 

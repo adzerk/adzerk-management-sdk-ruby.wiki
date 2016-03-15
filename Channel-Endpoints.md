@@ -3,7 +3,7 @@
 ## List Channels
 ***
 
-**GET http://api.adzerk.net/v1/channel**
+**GET https://api.adzerk.net/v1/channel**
 
 This returns a list of all channels in your network. 
 
@@ -44,11 +44,11 @@ You can paginate the list of channels.To paginate the channels, use the query pa
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/channel?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/channel?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -56,13 +56,13 @@ If you do not add pagination parameters, we will return all the channels in your
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel`
 
 
 ## Create Channel
 ***
 
-**POST http://api.adzerk.net/v1/channel**
+**POST https://api.adzerk.net/v1/channel**
 
 This adds a new channel to your network. By default, an `All Sites` channel is created with your network, which cannot be deleted.
 
@@ -143,13 +143,13 @@ The result will include the unique channel ID that can be used to update or remo
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel -d 'channel={"Title":"Test channel","Engine":"0","AdTypes":[5]}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/channel -d 'channel={"Title":"Test channel","Engine":"0","AdTypes":[5]}'`
 
 
 ## Update Channel
 ***
 
-**PUT http://api.adzerk.net/v1/channel/12345**
+**PUT https://api.adzerk.net/v1/channel/12345**
 
 This sets a pre-existing channel with new properties.
 
@@ -189,13 +189,13 @@ The result will include the unique channel ID that can be used to update or remo
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel/12345 -d 'channel={"Id":19882,"Title":"New Channel Name","Engine":"0","AdTypes":[5]}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/channel/12345 -d 'channel={"Id":19882,"Title":"New Channel Name","Engine":"0","AdTypes":[5]}'`
 
 
 ## Get Channel
 ***
 
-**GET http://api.adzerk.net/v1/channel/12345**
+**GET https://api.adzerk.net/v1/channel/12345**
 
 This returns the properties for a given channelId.
 
@@ -221,7 +221,7 @@ The result will include the unique channel ID that can be used to update or remo
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/19882`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/19882`
 
 
 ## Delete Channel
@@ -229,7 +229,7 @@ The result will include the unique channel ID that can be used to update or remo
 
 This removes a channel from your network. 
 
-**GET http://api.adzerk.net/v1/channel/12345/delete**
+**GET https://api.adzerk.net/v1/channel/12345/delete**
 
 ### Parameters
 
@@ -243,14 +243,14 @@ As long as the URL has the channel Id and it belongs to your network, you'll rec
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/delete`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/12345/delete`
 
 ## Get Priorities for a Channel
 ***
 
 This lists all the priorities for a given channel.  Check out the [[Priority Endpoints|Priority Endpoint]] for more information on priorities.
 
-**GET http://api.adzerk.net/v1/channel/12345/priorities**
+**GET https://api.adzerk.net/v1/channel/12345/priorities**
 
 ### Parameters
 
@@ -286,4 +286,4 @@ No parameters, aside from the channel id in the url.
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/12345/priorities`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/12345/priorities`

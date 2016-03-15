@@ -3,7 +3,7 @@
 ## List Sites
 ***
 
-**GET http://api.adzerk.net/v1/site**
+**GET https://api.adzerk.net/v1/site**
 
 This endpoint returns a list of all the sites in your network.
 
@@ -35,11 +35,11 @@ To paginate the sites, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/site?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/site?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/site?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/site?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -47,13 +47,13 @@ If you do not add pagination parameters, we will return all the sites in your ne
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/site`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/site`
 
 
 ## Create Site
 ***
 
-**POST http://api.adzerk.net/v1/site**
+**POST https://api.adzerk.net/v1/site**
 
 This adds a new site to your network. 
 
@@ -70,7 +70,7 @@ You should post the properties below wrapped in a 'site' object. For example, th
 
 **Title** - string - The name used to describe the site. **Required**
 
-**Url** - string - The address link to the new site. Must be in the format `http://path of URL`. **Required**
+**Url** - string - The address link to the new site. Must be in the format `https://path of URL`. **Required**
 
 **PublisherAccountId** - integer - (Deprecated) - The Id for the publisher account you want linked to this site. This field is optional. Only set it if you know for certain what publisher account should be linked. It can be obtained using the Publisher endpoints. If you try to set the id to a publisher account not linked to your network, it will not be set.
 
@@ -88,13 +88,13 @@ The result will include the unique site ID that can be used to update or remove 
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/site -d 'Site={"Title":"Adzerk","URL":"http://adzerk.com"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/site -d 'Site={"Title":"Adzerk","URL":"https://adzerk.com"}'`
 
 
 ## Update Site
 ***
 
-**PUT http://api.adzerk.net/v1/site/12345**
+**PUT https://api.adzerk.net/v1/site/12345**
 
 This updates a site with a new URL and/or title. You can also set `"IsDeleted":true` to delete a site.
 
@@ -130,12 +130,12 @@ If you delete a site, we will return the object:
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/site/12345 -d 'Site={"Id":12345,"Url":"http://www.adzerk.com","Title":"New Title","IsDeleted":"false"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/site/12345 -d 'Site={"Id":12345,"Url":"http://www.adzerk.com","Title":"New Title","IsDeleted":"false"}'`
 
 ## Get Site
 ***
 
-**GET http://api.adzerk.net/v1/site/12345**
+**GET https://api.adzerk.net/v1/site/12345**
 
 This returns the properties of a single site.
 
@@ -156,4 +156,4 @@ The result will include the unique site ID that can be used to update or remove 
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/site/12345`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/site/12345`

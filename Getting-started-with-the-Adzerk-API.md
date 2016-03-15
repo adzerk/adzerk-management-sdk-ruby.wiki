@@ -23,7 +23,7 @@ Although it is only required for certain applications, you should specify the `c
 
 ## Endpoints
 
-The base domain of the management API is `http://api.adzerk.net/`. The current version is v1, so all requests in this documentation will be made to: `http://api.adzerk.net/v1/`.
+The base domain of the management API is `https://api.adzerk.net/`. The current version is v1, so all requests in this documentation will be made to: `https://api.adzerk.net/v1/`.
 
 ## Data
 
@@ -31,13 +31,13 @@ The Management API uses GET, POST, and PUT.
 
 For POST and PUT endpoints, the data payload is structured as a form key (such as `criteria`) and a JSON object. The API takes the serialized data and passes it as form encoded where the key is the type of the data (in this case, `criteria`).
 
-For example, POSTing to the endpoint `http://api.adzerk.net/v1/report/queue` to queue a report uses the following:
+For example, POSTing to the endpoint `https://api.adzerk.net/v1/report/queue` to queue a report uses the following:
 
 `criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}`
 
 In curl:
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/report/queue -d 'criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/report/queue -d 'criteria={"StartDate":"01/01/2015","EndDate":"02/02/2015","GroupBy":["campaignId"], "Parameters":[{"siteId":123456}]}'`
 
 
 ## Response
@@ -59,7 +59,7 @@ An example of pulling a report with RestSharp:
 
 
     var client = new RestClient();
-    client.BaseUrl = "http://api.adzerk.net/v1/";
+    client.BaseUrl = "https://api.adzerk.net/v1/";
     client.AddDefaultHeader("X-Adzerk-ApiKey", "0223F375AE09CA4E55A82FFA241A23282485");
 
     var request = new RestRequest();

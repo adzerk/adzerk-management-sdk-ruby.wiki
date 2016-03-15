@@ -3,7 +3,7 @@
 ## List Flights
 ***
 
-**GET http://api.adzerk.net/v1/flight**
+**GET https://api.adzerk.net/v1/flight**
 
 This endpoint lists all the flights in your network. 
 
@@ -80,11 +80,11 @@ To paginate the flights, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -93,15 +93,15 @@ If you do not add pagination parameters, we will return all the flights in your 
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight`
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight?isArchived=true`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight?isArchived=true`
 
 
 ## List Flights for a Campaign Id
 ***
 
-**GET http://api.adzerk.net/v1/campaign/1234/flight**
+**GET https://api.adzerk.net/v1/campaign/1234/flight**
 
 This call lists all flights for a particular campaign.
 
@@ -199,11 +199,11 @@ To paginate the flights, use the query parameters:
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/campaign/1234/flight?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/campaign/1234/flight?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/campaign/1234/flight?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/campaign/1234/flight?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -211,12 +211,12 @@ If you do not add pagination parameters, we will return all the ads in the fligh
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/campaign/1234` 
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/1234` 
 
 ## Create Flight
 ***
 
-**POST http://api.adzerk.net/v1/flight**
+**POST https://api.adzerk.net/v1/flight**
 
 This adds a new flight to your network.
 
@@ -399,7 +399,7 @@ A good way to understand frequency capping is to use the following sentence:
 
 **GeoTargeting** - a List of GeoTargeting objects, you can also use IsExclude to exclude locations:
 
--- The following identifiers can be accessed by using your API key in a get request to [http://api.adzerk.net/v1/countries](http://api.adzerk.net/v1/countries) or [http://api.adzerk.net/v1/region/{regionCode}](http://api.adzerk.net/v1/regions/{regionCode}/)
+-- The following identifiers can be accessed by using your API key in a get request to [https://api.adzerk.net/v1/countries](https://api.adzerk.net/v1/countries) or [https://api.adzerk.net/v1/region/{regionCode}](https://api.adzerk.net/v1/regions/{regionCode}/)
 
 -- **CountryCode** - string - The 2-3 character string that denotes the country you want to target
 
@@ -562,14 +562,14 @@ The result will include the unique flight ID that can be used to update or remov
 
 ### curl:
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight
  -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'`
 
 
 ## Update Flight
 ***
 
-**PUT http://api.adzerk.net/v1/flight/12345**
+**PUT https://api.adzerk.net/v1/flight/12345**
 
 ### Parameters
 
@@ -669,13 +669,13 @@ The result will include the unique flight ID that can be used to update or remov
 
 ### curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345
  -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}'`
 
 ## Get Flight
 ***
 
-**GET http://api.adzerk.net/v1/flight/12345**
+**GET https://api.adzerk.net/v1/flight/12345**
 
 This returns the parameters for a specific flight.
 
@@ -775,7 +775,7 @@ The result will include the unique flight ID that can be used to update or remov
                     "Id":12345,
                     "Title":"The Great API Creative",
                     "ImageName":"99b3fbfdd2e8491295c9d0d5dc4d5a2f.gif",
-                    "Url":"http://adzerk.com",
+                    "Url":"https://adzerk.com",
                     "Body":"\"\"",
                     "AdvertiserId":12345,
                     "IsActive":true,
@@ -785,7 +785,7 @@ The result will include the unique flight ID that can be used to update or remov
                     "IsSync":null,
                     "IsHTMLJS":false,
                     "Metadata":null,
-                    "ImageLink":"https://static.adzerk.net/Advertisers/99b3fbfdd2e8491295c9d0d5dc4d5a2f.gif"
+                    "ImageLink":"httpss://static.adzerk.net/Advertisers/99b3fbfdd2e8491295c9d0d5dc4d5a2f.gif"
                 },
                 "CustomTargeting":"",
                 "FreqCap":0,
@@ -817,6 +817,6 @@ The result will include the unique flight ID that can be used to update or remov
 
 ### curl:
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345`
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345?excludeAds=true`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345?excludeAds=true`

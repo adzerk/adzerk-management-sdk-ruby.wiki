@@ -8,7 +8,7 @@ To create RTB advertisers and ads via the Management API, you must set additiona
 
 ## Creating an RTB Advertiser
 
-Use the endpoint **POST http://api.adzerk.net/v1/advertiser**. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/). 
+Use the endpoint **POST https://api.adzerk.net/v1/advertiser**. Include [all required properties](httpss://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/). 
 
 ### RTB Properties:
 
@@ -27,23 +27,23 @@ We will update this documentation with new values as we add new providers.
 
 ### curl: 
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true,"PartnerId":1,"RtbCustomFields:"{"something":true}"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/advertiser -d 'advertiser={"Title":"Test advertiser","IsDeleted":false,"IsActive":true,"PartnerId":1,"RtbCustomFields:"{"something":true}"}'`
 
 ## Updating an RTB Advertiser
 
-You can update properties of an RTB advertiser using the **PUT http://api.adzerk.net/v1/advertiser/{advertiserId}** endpoint. Refer to the [Advertiser Endpoints](https://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/) page.
+You can update properties of an RTB advertiser using the **PUT https://api.adzerk.net/v1/advertiser/{advertiserId}** endpoint. Refer to the [Advertiser Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/) page.
 
 ## Creating RTB Flights and Campaigns
 
-Use the endpoints **POST http://api.adzerk.net/v1/campaign** to create a new campaign and **POST http://api.adzerk.net/v1/flight** to create a new flight. Include all required properties.
+Use the endpoints **POST https://api.adzerk.net/v1/campaign** to create a new campaign and **POST https://api.adzerk.net/v1/flight** to create a new flight. Include all required properties.
 
 The only requirement to enable these flights and campaigns for RTB is to use an `AdvertiserId` that has been set up with an RTB `PartnerId`.
 
-For more information, refer to the [Campaign Endpoints](https://github.com/adzerk/adzerk-api/wiki/Campaign-Endpoints/) and the [Flight Endpoints](https://github.com/adzerk/adzerk-api/wiki/Flight-Endpoints/).
+For more information, refer to the [Campaign Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Campaign-Endpoints/) and the [Flight Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Flight-Endpoints/).
 
 ## Creating RTB Creatives and Ads
 
-Use the endpoint **POST http://api.adzerk.net/v1/flight/{flightId}/creative** to create a new RTB ad. You can create a new creative, or use a pre-existing creative. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Creative-Flight-Map-%28Ad%29-Endpoints/).
+Use the endpoint **POST https://api.adzerk.net/v1/flight/{flightId}/creative** to create a new RTB ad. You can create a new creative, or use a pre-existing creative. Include [all required properties](httpss://github.com/adzerk/adzerk-api/wiki/Creative-Flight-Map-%28Ad%29-Endpoints/).
 
 ### Creative RTB Properties:
 
@@ -51,4 +51,4 @@ Use the endpoint **POST http://api.adzerk.net/v1/flight/{flightId}/creative** to
 
 ### curl:
 
-`curl 'X-Adzerk-ApiKey:<APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'http://api.adzerk.net/v1/flight/12345/creative' -X POST -d 'creative={ "CampaignId":123456, "DistributionType":1, "IsActive":true, "FlightId":12345, "Creative":{"AdTypeId":5}, "RtbCustomFields":"{"something":true}" }'`
+`curl 'X-Adzerk-ApiKey:<APIKEY>' -H 'Content-Type: application/x-www-form-urlencoded' 'https://api.adzerk.net/v1/flight/12345/creative' -X POST -d 'creative={ "CampaignId":123456, "DistributionType":1, "IsActive":true, "FlightId":12345, "Creative":{"AdTypeId":5}, "RtbCustomFields":"{"something":true}" }'`

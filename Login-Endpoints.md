@@ -5,7 +5,7 @@ Logins are users in an Adzerk account.
 ## List logins
 ***
 
-**GET http://api.adzerk.net/v1/login**
+**GET https://api.adzerk.net/v1/login**
 
 This returns a list of all users in your account.
 
@@ -37,11 +37,11 @@ You can paginate the list of logins. To paginate the logins, use the query param
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/login?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/login?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/login?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -49,13 +49,13 @@ If you do not add pagination parameters, we will return all the logins in your n
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/login`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/login`
 
 
 ## Create login
 ***
 
-**POST http://api.adzerk.net/v1/login**
+**POST https://api.adzerk.net/v1/login**
 
 This adds a new user to your account. 
 
@@ -95,17 +95,17 @@ Here is a sample result:
 
 If a user with that email address already exists, a new login will not be created and the API will return: `{"message":"\"There is already an account associated with this email\""}`
 
-Note that the password will be returned as plaintext! Do **not** use this endpoint without HTTPS!
+Note that the password will be returned as plaintext! Do **not** use this endpoint without httpsS!
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
 
 ## Update Login
 ***
 
-**PUT http://api.adzerk.net/v1/login/1234**
+**PUT https://api.adzerk.net/v1/login/1234**
 
 This updates the name, email address, or password of a user.
 
@@ -137,17 +137,17 @@ The result will include the unique login ID that can be used to update or remove
       "Name":"Don Draper"
     }
 
-The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without HTTPS!
+The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without httpsS!
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
 
 ## Get Login
 ***
 
-**GET http://api.adzerk.net/v1/login/12345**
+**GET https://api.adzerk.net/v1/login/12345**
 
 This returns the data for a specific user.
 
@@ -168,4 +168,4 @@ The result will include the unique login ID that can be used to update the login
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login/1234`

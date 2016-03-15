@@ -5,7 +5,7 @@ Geo-targeting endpoints target flights to serve to specific geographical locatio
 ## Create Geo-Targeting
 ***
 
-**POST http://api.adzerk.net/v1/flight/1234/geotargeting**
+**POST https://api.adzerk.net/v1/flight/1234/geotargeting**
 
 This targets a flight to a geographical area, either inclusively (only show the flight in this area) or exclusively (show the flight everywhere except this area). 
 
@@ -50,17 +50,17 @@ The result will include the unique geo-targeting ID that can be used to update o
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/geotargeting -d 'geotargeting={"FlightId":12345,"CountryCode":"US","Region":"NC","MetroCode":560}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345/geotargeting -d 'geotargeting={"FlightId":12345,"CountryCode":"US","Region":"NC","MetroCode":560}'`
 
 ### List Geo-Location Codes
 
-To view a list of all geographical areas and codes, make a GET request to [http://api.adzerk.net/v1/countries](http://api.adzerk.net/v1/countries). This will return a ~400 KB JSON object.
+To view a list of all geographical areas and codes, make a GET request to [https://api.adzerk.net/v1/countries](https://api.adzerk.net/v1/countries). This will return a ~400 KB JSON object.
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/countries`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/countries`
 
 ### List Metro Codes in a Region
 
-You can also view the `MetroCodes` within a specific `Region` via a GET request to [http://api.adzerk.net/v1/region/{regionCode}](http://api.adzerk.net/v1/regions/{regionCode}/). For example, here are the codes for Region `NC`:
+You can also view the `MetroCodes` within a specific `Region` via a GET request to [https://api.adzerk.net/v1/region/{regionCode}](https://api.adzerk.net/v1/regions/{regionCode}/). For example, here are the codes for Region `NC`:
 
     [  
         {  
@@ -90,7 +90,7 @@ You can also view the `MetroCodes` within a specific `Region` via a GET request 
         }
     ]
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/region/NC`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/region/NC`
 
 
 ## Update Geo-Targeting
@@ -98,7 +98,7 @@ You can also view the `MetroCodes` within a specific `Region` via a GET request 
 
 This endpoint changes geo-targeting settings for a flight. 
 
-**PUT http://api.adzerk.net/v1/flight/1234/geotargeting/12345**
+**PUT https://api.adzerk.net/v1/flight/1234/geotargeting/12345**
 
 ### Parameters
 
@@ -130,13 +130,13 @@ The result will include the unique geo-targeting ID that can be used to update o
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/geotargeting/1234567 -d 'geotargeting={"FlightId":12345,"CountryCode":"US","Region":"NC","MetroCode":560, "IsExclude":true}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345/geotargeting/1234567 -d 'geotargeting={"FlightId":12345,"CountryCode":"US","Region":"NC","MetroCode":560, "IsExclude":true}'`
 
 
 ## Get Geo-Targeting
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/geotargeting/12345**
+**GET https://api.adzerk.net/v1/flight/1234/geotargeting/12345**
 
 This endpoint returns the properties for a `LocationId` and its flight.
 
@@ -159,12 +159,12 @@ The result will include the unique geo-targeting ID that can be used to update o
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/geotargeting/1234567`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345/geotargeting/1234567`
 
 ## Delete Geo-Targeting
 ***
 
-**GET http://api.adzerk.net/v1/flight/1234/geotargeting/12345/delete**
+**GET https://api.adzerk.net/v1/flight/1234/geotargeting/12345/delete**
 
 This removes a geo-targeting setting (`LocationId`) from a flight.
 
@@ -180,4 +180,4 @@ As long as the URL has the geo-targeting Id and it belongs to your network, you'
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/flight/12345/geotargeting/1234567/delete`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345/geotargeting/1234567/delete`

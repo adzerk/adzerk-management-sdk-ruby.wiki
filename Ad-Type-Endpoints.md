@@ -3,7 +3,7 @@
 ## List Ad Types (Network)
 ***
 
-**GET http://api.adzerk.net/v1/adtypes**
+**GET https://api.adzerk.net/v1/adtypes**
 
 This will list out all of the ad types available to your network.  
 
@@ -71,11 +71,11 @@ You can paginate the list of ad types. To paginate the ad types, use the query p
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/adtypes?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/adtypes?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/adtypes?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -84,7 +84,7 @@ If you do not add pagination parameters, we will return all the ad types in your
 
 ### curl
 
-```curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes```
+```curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/adtypes```
 
 ### Ruby client
 
@@ -95,7 +95,7 @@ result = client.ad_types.list
 ## List Ad Types (Channel)
 ***
 
-**GET http://api.adzerk.net/v1/channel/1234/adtypes**
+**GET https://api.adzerk.net/v1/channel/1234/adtypes**
 
 This will list out all of the ad types that are enabled for a specific channel.  
 
@@ -139,11 +139,11 @@ You can paginate the list of ad types in a channel. To paginate the ad types, us
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/1234/adtypes?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/1234/adtypes?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/channel/1234/adtypes?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/channel/1234/adtypes?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -151,7 +151,7 @@ If you do not add pagination parameters, we will return all the ad types in your
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/1234/adtypes`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/1234/adtypes`
 
 
 ### Ruby client
@@ -163,11 +163,11 @@ result = client.ad_types.list(channel_id)
 ## Create Ad Type (Network)
 ***
 
-**POST http://api.adzerk.net/v1/adtypes**
+**POST https://api.adzerk.net/v1/adtypes**
 
 ### Parameters
 
-This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. [This list](https://github.com/adzerk/adzerk-api/wiki/Ad-Types) shows adTypeIDs for standard IAB types.
+This will create an ad type at the network level.  That means it will be available to enable on any channel. You should post the properties below wrapped in an 'adtype' object.  If the ad type already exists, it will return the existing ad type. [This list](httpss://github.com/adzerk/adzerk-api/wiki/Ad-Types) shows adTypeIDs for standard IAB types.
 
 For example, the following could be used to create a new ad type:
 
@@ -197,7 +197,7 @@ Here is a sample result:
 
 ### curl:
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/adtypes -d "adtype={"Width":300,"Height":250}"`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/adtypes -d "adtype={"Width":300,"Height":250}"`
 
 
 ### Ruby client
@@ -213,13 +213,13 @@ result = client.ad_types.create({
 ## Create Ad Type (Channel)
 ***
 
-**POST http://api.adzerk.net/v1/channel/1234/adtype**
+**POST https://api.adzerk.net/v1/channel/1234/adtype**
 
 The parameters are exactly the same as the Network Create.  This request will create the Ad Type at the Network level if necessary, and enable it for the channel specified.
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/channel/1234/adtype -d "adtype={"Width":300,"Height":250}"`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/channel/1234/adtype -d "adtype={"Width":300,"Height":250}"`
 
 
 ### Ruby client
@@ -235,14 +235,14 @@ result = client.ad_types.create({
 ## Delete Ad Type (Network)
 ***
 
-**GET http://api.adzerk.net/v1/adtypes/123/delete**
+**GET https://api.adzerk.net/v1/adtypes/123/delete**
 
 ### Parameters
 This will remove an ad type from your network.  Any channels with the ad type enabled will no longer have it.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/adtypes/123/delete`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/adtypes/123/delete`
 
 ### Ruby client
 
@@ -253,14 +253,14 @@ result = client.ad_types.delete(ad_type_id)
 ## Delete Ad Type (Channel)
 ***
 
-**GET http://api.adzerk.net/v1/channel/1234/adtypes/123/delete**
+**GET https://api.adzerk.net/v1/channel/1234/adtypes/123/delete**
 
 ### Parameters
 This will remove an ad type from the specified channel.  You will get a "Successfully Deleted" message or a "No Record to Delete" message if nothing was deleted.
 
 ### curl:
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/channel/1234/adtypes/123/delete`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/channel/1234/adtypes/123/delete`
 
 ### Ruby client
 

@@ -3,7 +3,7 @@
 ## List Zones
 ***
 
-**GET http://api.adzerk.net/v1/zone**
+**GET https://api.adzerk.net/v1/zone**
 
 This returns a list of all the zones in your network. 
 
@@ -38,11 +38,11 @@ You can paginate the list of zones. To paginate the zones, use the query paramet
 
 For example, this curl command returns the first page of 50 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/flight/12345/zone?pageSize=50```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/flight/12345/zone?pageSize=50```
 
 This returns the second page of 25 items per response:
 
-```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'http://api.adzerk.net/v1/flight/12345/zone?pageSize=25&page=2'```
+```curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' -H "Content-Type=application/x-www-form-urlencoded" 'https://api.adzerk.net/v1/flight/12345/zone?pageSize=25&page=2'```
 
 We will also return the `totalPages` and `totalItems` of the list.
 
@@ -51,13 +51,13 @@ If you do not add pagination parameters, we will return all the zones in the net
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone`
 
 
 ## Create Zone
 ***
 
-**POST http://api.adzerk.net/v1/zone**
+**POST https://api.adzerk.net/v1/zone**
 
 This adds a new zone to your network. You can choose to create a zone as either a Site Zone (used by only a single site) or a Network Zone (available to any site in your network.) 
 
@@ -91,12 +91,12 @@ The result will include the unique zone ID that can be used to update or remove 
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone -d 'zone={"Name":"Test zone","SiteId":1234}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone -d 'zone={"Name":"Test zone","SiteId":1234}'`
 
 ## Update Zone
 ***
 
-**PUT http://api.adzerk.net/v1/zone/12345**
+**PUT https://api.adzerk.net/v1/zone/12345**
 
 This endpoint can change the name of the zone or the SiteId is it targeted to. It can also be used to delete the zone.
 
@@ -127,13 +127,13 @@ The result will include the unique zone ID that can be used to update or remove 
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone/1234 -d 'zone={"IsDeleted":true}'`  
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone/1234 -d 'zone={"IsDeleted":true}'`  
 
 
 ## Get Zone
 ***
 
-**GET http://api.adzerk.net/v1/zone/12345**
+**GET https://api.adzerk.net/v1/zone/12345**
 
 This returns the properties for a specific zone.
 
@@ -154,5 +154,5 @@ The result will include the unique zone ID that can be used to update or remove 
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/zone/1234`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone/1234`
 

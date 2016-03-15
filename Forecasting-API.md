@@ -5,7 +5,7 @@ Forecasts return a report that shows projected and booked impressions over a fut
 ## Create a queued forecast
 ***
 
-**POST http://api.adzerk.net/v1/forecast/queue**
+**POST https//api.adzerk.net/v1/forecast/queue**
 
 This returns a GUID for the forecast. Refer to the [Reporting API](https://github.com/adzerk/adzerk-api/wiki/Reporting-API/) for more details.
 
@@ -50,12 +50,12 @@ Note: Report ids will only persist for 30 days from creation.
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' http://api.adzerk.net/v1/forecast/queue -d 'criteria={"StartDate":"11/01/2015","EndDate":"11/30/2015", "Parameters":[{"advertiserId":12345}]}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https//api.adzerk.net/v1/forecast/queue -d 'criteria={"StartDate":"11/01/2015","EndDate":"11/30/2015", "Parameters":[{"advertiserId":12345}]}'`
 
 ## Poll for the result of a queued forecast
 ***
 
-**GET http://api.adzerk.net/v1/forecast/queue/{id}**
+**GET https//api.adzerk.net/v1/forecast/queue/{id}**
 
 This returns a finished report from the GUID.
 
@@ -156,4 +156,4 @@ Note that a forecast will include both Flights (Options) and MediaPlans if the S
 
 ### curl
 
-`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/forecast/queue/97cc474a-5b80-4d8a-828c-b04c90f028e6`
+`curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https//api.adzerk.net/v1/forecast/queue/97cc474a-5b80-4d8a-828c-b04c90f028e6`
