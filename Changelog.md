@@ -1,3 +1,11 @@
+### 3/22/2016 (v0.7)
+
+The Adzerk API Ruby gem now uses https by default.
+
+### 6/22/2015 (v0.6)
+
+Updated tests to reflect the current state of the API.
+
 ### 3/6/2015 (v0.5)
 Updated tests to reflect the current state of the API.
 
