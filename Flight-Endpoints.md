@@ -11,6 +11,8 @@ This endpoint lists all the flights in your network.
 
 **?isArchived** - boolean (optional) - If true, returns only archived flights. If you do not add the parameter, `isArchived` defaults to false.
 
+**?isActive** - boolean (optional) - If true, returns only active flights. If you do not add the parameter, the endpoint will return both active and inactive flights. 
+
 ### Response
 
 Here is the result of that call in JSON:
@@ -97,6 +99,9 @@ If you do not add pagination parameters, we will return all the flights in your 
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight?isArchived=true`
 
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight?isActive=true&pageSize=5&page=4`
+
+
 
 ## List Flights for a Campaign Id
 ***
@@ -104,6 +109,10 @@ If you do not add pagination parameters, we will return all the flights in your 
 **GET https://api.adzerk.net/v1/campaign/1234/flight**
 
 This call lists all flights for a particular campaign.
+
+### Query Parameters
+
+**?isActive** - boolean (optional) - If true, returns only active flights. If you do not add the parameter, the endpoint will return both active and inactive flights. 
 
 ### Response
 
@@ -212,6 +221,9 @@ If you do not add pagination parameters, we will return all the ads in the fligh
 ### curl:
 
 `curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/1234` 
+
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/campaign/1234?isActive=true` 
+
 
 ## Create Flight
 ***
