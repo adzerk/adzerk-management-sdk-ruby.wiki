@@ -38,4 +38,4 @@ As a response, we will return the JSON `creative` object, showing the path to th
 
 ### curl
 
-`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https//api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
+`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
