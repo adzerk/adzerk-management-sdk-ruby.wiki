@@ -1,7 +1,7 @@
 # Upload Creative Image
 ***
 
-**POST https//api.adzerk.net/v1/creative/12345/upload**
+**POST https://api.adzerk.net/v1/creative/12345/upload**
 
 This endpoint attaches an image to a creative object.
 
@@ -13,7 +13,7 @@ You will need to attach the image as a form submission to the form-field `image`
 
 For example, this uploads the image `helloworld.gif` from the current directory:
 
-`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https//api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
+`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
 
 ### Response
 
