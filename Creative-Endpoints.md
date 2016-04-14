@@ -33,7 +33,8 @@ Here is the result of that call in JSON:
                 "ScriptBody": "The Great API Content",
                 "ImageLink": "https://somecdn.com/somelongstring.jpg",
                 "Metadata": JSON object as string,
-                "IsNoTrack": true
+                "IsNoTrack": true,
+                "IsNetworkAd": false
             },...
 
 ### Adding Pagination
@@ -84,7 +85,8 @@ You should post the properties below wrapped in a 'creative' object. For example
       "IsActive":true,
       "Metadata": JSON object as string,
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
-      "IsNoTrack":true
+      "IsNoTrack":true,
+      "IsNetworkAd":false
     }
 
 ### Properties
@@ -128,6 +130,8 @@ You must urlencode the entire Metadata string to support URLs and special charac
 
 **IsNoTrack** - boolean (optional) -  BETA - Indicates that a creative originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account. 
 
+**IsNetworkAd** - boolean (optional) - BETA - Indicates that a creative originates from a third-party source (such as an ad network) that will serve multiple ads. If set to true, clicks from the creative will not be sorted in the Duplicate IP Address Clicks bucket in reporting. 
+
 ### Response
 
 The result will include the unique creative ID that can be used to update or remove the creative in the future:
@@ -148,7 +152,8 @@ The result will include the unique creative ID that can be used to update or rem
       "ScriptBody":"<a href=\"{{url}}\">Click here to redirect to Url</a>",
       "Metadata":"{\"something\":true}",
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
-      "IsNoTrack":true
+      "IsNoTrack":true,
+      "IsNetworkAd": false
     }
 
 ### curl
@@ -179,7 +184,8 @@ You should submit the properties below wrapped in a 'creative' object. For examp
       "IsActive":true,
       "Metadata":JSON object as string,
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
-      "IsNoTrack":true
+      "IsNoTrack":true,
+      "IsNetworkAd":false
     }
     
     
@@ -206,7 +212,8 @@ The result will include the unique creative ID that can be used to update or rem
       "IsHTMLJS": false,
       "Metadata":JSON object as string,
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
-      "IsNoTrack":true
+      "IsNoTrack":true,
+      "IsNetworkAd":false
     }
 
 ### curl
@@ -244,7 +251,8 @@ The result will include the unique creative ID that can be used to update or rem
       "ScriptBody": "The Great API Content",
       "Metadata":JSON object as string,
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
-      "IsNoTrack":true
+      "IsNoTrack":true,
+      "IsNetworkAd":false
     }
 
 ### curl
