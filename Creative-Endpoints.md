@@ -153,7 +153,7 @@ The result will include the unique creative ID that can be used to update or rem
       "Metadata":"{\"something\":true}",
       "ImageLink":"https://somecdn.com/somelongstring.jpg",
       "IsNoTrack":true,
-      "IsNetworkAd": false
+      "IsNetworkAd":false
     }
 
 ### curl
