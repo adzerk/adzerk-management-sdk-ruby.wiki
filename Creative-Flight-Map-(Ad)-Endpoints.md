@@ -48,7 +48,9 @@ Here is the result of that call in JSON. Note that depending on the settings of 
                 "IsHTMLJS": true,
                 "ScriptBody": "JS or HTML content",
                 "Metadata": "{\"something\":true}",
-                "ImageLink": "httpss://static.adzerk.net/Advertisers/"
+                "ImageLink": "httpss://static.adzerk.net/Advertisers/",
+                "IsNoTrack":true,
+                "IsNetworkAd":false
             },
             "CustomTargeting": "\"something\" = true",
             "FreqCap": 0,
@@ -129,6 +131,8 @@ You should post the properties below wrapped in a 'creative' object. For example
         "IsActive":true,
         "ImageName":"longstring.jpg",
         "ImageLink":"https://yourcdn.com/longstring.jpg"
+        "IsNoTrack":true,
+        "IsNetworkAd":false
       },
       "CustomTargeting":"$keywords contains \"rory\"",
       "DistributionType":1,
@@ -200,6 +204,10 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
 **IsDeleted** - boolean - True or false value that should indicate whether the creative should be deleted.
 
+**IsNetworkAd** - boolean - BETA - Indicates that an ad originating from a third-party (i.e. it uses third-party ad tags) for use with the Click Bucketing feature. Ads with `IsNetworkAd` set to true will have multiple clicks from the same IP address counted as Unique Clicks.
+
+**IsNoTrack** - boolean - BETA - Indicates that an ad originating from a third-party (i.e. it uses third-party ad tags) is EFF Do Not Track compliant. Can only be used if DNT is enabled for your account.
+
 **Percentage** - integer - The percentage that you want the ad to run.
 
 **PublisherAccountId** - integer - The id found using [[Publisher Endpoints]].
@@ -264,7 +272,9 @@ The result will include the unique creative ID that can be used to update or rem
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg",
-        "ImageLink":"https://yourcdn.com/longstring.jpg"
+        "ImageLink":"https://yourcdn.com/longstring.jpg",
+        "IsNoTrack":true,
+        "IsNetworkAd":false
       },
       "CustomTargeting":"$keywords contains \"dean\"",
       "DistributionType":1,
@@ -319,7 +329,9 @@ You should submit the properties below wrapped in a 'creative' object. For examp
         "Alt":"test",
         "IsActive":true,
         "ImageName":"longstring.jpg"
-        "ImageLink":"https://yourcdn.com/longstring.jpg"
+        "ImageLink":"https://yourcdn.com/longstring.jpg",
+        "IsNoTrack":true,
+        "IsNetworkAd":false
       },
       "CustomTargeting":"$keywords contains \"max\"",
       "DistributionType":1,
@@ -399,7 +411,9 @@ The result will include the unique creative ID that can be used to update or rem
             "IsHTMLJS":true,
             "ScriptBody":"Flight Creative Map",
             "Metadata":null,
-            "ImageLink":"httpss://static.adzerk.net/Advertisers/"
+            "ImageLink":"httpss://static.adzerk.net/Advertisers/",
+            "IsNoTrack":true,
+            "IsNetworkAd":false
         },
         "CustomTargeting":"$keywords contains \"max\"",
         "FreqCap":null,
@@ -466,7 +480,9 @@ Here is a sample result:
             "IsHTMLJS":true,
             "ScriptBody":"this",
             "Metadata":null,
-            "ImageLink":"httpss://static.adzerk.net/Advertisers/"
+            "ImageLink":"httpss://static.adzerk.net/Advertisers/",
+            "IsNoTrack":true,
+            "IsNetworkAd":false
         },
         "CustomTargeting":"$keywords contains \"sookie\"",
         "FreqCap":null,
