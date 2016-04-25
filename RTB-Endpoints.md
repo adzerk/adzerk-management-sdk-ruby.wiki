@@ -8,7 +8,7 @@ To create RTB advertisers and ads via the Management API, you must set additiona
 
 ## Creating an RTB Advertiser
 
-Use the endpoint **POST https://api.adzerk.net/v1/advertiser**. Include [all required properties](httpss://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/). 
+Use the endpoint **POST https://api.adzerk.net/v1/advertiser**. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/). 
 
 ### RTB Properties:
 
@@ -18,7 +18,7 @@ Use the endpoint **POST https://api.adzerk.net/v1/advertiser**. Include [all req
     2 = unassigned
     3 = Bidtellect
     4 = unassigned
-    5 = unassigned
+    5 = Zemanta
     6 = Pubmatic (Native)
 
 We will update this documentation with new values as we add new providers.
@@ -31,7 +31,7 @@ We will update this documentation with new values as we add new providers.
 
 ## Updating an RTB Advertiser
 
-You can update properties of an RTB advertiser using the **PUT https://api.adzerk.net/v1/advertiser/{advertiserId}** endpoint. Refer to the [Advertiser Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/) page.
+You can update properties of an RTB advertiser using the **PUT https://api.adzerk.net/v1/advertiser/{advertiserId}** endpoint. Refer to the [Advertiser Endpoints](https://github.com/adzerk/adzerk-api/wiki/Advertiser-Endpoints/) page.
 
 ## Creating RTB Flights and Campaigns
 
@@ -39,15 +39,31 @@ Use the endpoints **POST https://api.adzerk.net/v1/campaign** to create a new ca
 
 The only requirement to enable these flights and campaigns for RTB is to use an `AdvertiserId` that has been set up with an RTB `PartnerId`.
 
-For more information, refer to the [Campaign Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Campaign-Endpoints/) and the [Flight Endpoints](httpss://github.com/adzerk/adzerk-api/wiki/Flight-Endpoints/).
+For more information, refer to the [Campaign Endpoints](https://github.com/adzerk/adzerk-api/wiki/Campaign-Endpoints/) and the [Flight Endpoints](https://github.com/adzerk/adzerk-api/wiki/Flight-Endpoints/).
 
 ## Creating RTB Creatives and Ads
 
-Use the endpoint **POST https://api.adzerk.net/v1/flight/{flightId}/creative** to create a new RTB ad. You can create a new creative, or use a pre-existing creative. Include [all required properties](httpss://github.com/adzerk/adzerk-api/wiki/Creative-Flight-Map-%28Ad%29-Endpoints/).
+Use the endpoint **POST https://api.adzerk.net/v1/flight/{flightId}/creative** to create a new RTB ad. You can create a new creative, or use a pre-existing creative. Include [all required properties](https://github.com/adzerk/adzerk-api/wiki/Creative-Flight-Map-%28Ad%29-Endpoints/).
 
 ### Creative RTB Properties:
 
 **RtbCustomFields** - string - JSON data provided by the RTB partner. Note that this is different than the advertiser-level `RtbCustomFields`. This should also be provided by the RTB provider or your account manager.
+
+#### rtbFormat
+
+Setting the `rtbFormat` in the `RtbCustomFields` string enables you to choose whether the RTB ad's source is an image or a custom native string that uses Adzerk macros to supply ad data. 
+
+##### String Values:
+
+**"Image"** - Requests and responds with an image ad.
+
+**"Custom Native Format (default)"** - Requests and responds with a native ad. 
+
+Custom native ads should also include an `adTemplate` that uses macros to define the custom template. Refer to the Zemanta example in the curl example below:
+
+```curl -X POST -H 'X-Adzerk-ApiKey:<API-KEY>' -H 'Content-Type: application/x-www-form-urlencoded'  -d 'creative={ "CampaignId":12345, "DistributionType":1, "IsActive":true, "FlightId":12345, "Creative":{"AdTypeId":5}, "RtbCustomFields":"{\"rtbFormat\":\"Custom Native Format (default)\",\"adTemplate\":\"URL: {{url}}\\nTITLE: {{title}}\\nIMAGE: {{externalUrl}}`\",\"auctionType\":\"Second Price (default)\",\"floorPrice\":\"0.01\",\"imageWidth\":\"300\",\"imageHeight\":\"250\",\"pubId\":\"12345\",\"pubName\":\"mazda\"}"}' http://api.adzerk.net/v1/flight/12345/creative```
+
+
 
 ### curl:
 
