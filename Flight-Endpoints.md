@@ -681,8 +681,8 @@ The result will include the unique flight ID that can be used to update or remov
 
 ### curl:
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/flight/12345
- -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' 
+ -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}' https://api.adzerk.net/v1/flight/12345`
 
 ## Get Flight
 ***
