@@ -39,6 +39,8 @@ Use the endpoints **POST https://api.adzerk.net/v1/campaign** to create a new ca
 
 The only requirement to enable these flights and campaigns for RTB is to use an `AdvertiserId` that has been set up with an RTB `PartnerId`.
 
+*Note* that if you attempt to set a `RateType` in a flight other than 2 (CPM), we will override the `RateType` and set it as 2. This is the only option for RTB flights.
+
 For more information, refer to the [Campaign Endpoints](https://github.com/adzerk/adzerk-api/wiki/Campaign-Endpoints/) and the [Flight Endpoints](https://github.com/adzerk/adzerk-api/wiki/Flight-Endpoints/).
 
 ## Creating RTB Creatives and Ads
