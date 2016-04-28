@@ -74,4 +74,4 @@ An example of pulling a report with RestSharp:
 
 ## API Explorer
 
-Coming soon - an API Explorer that enables you to GET, POST and PUT to any of the API endpoints via a web form. [Follow Adzerk on Twitter](http://twitter.com/adzerk) or watch your inbox for the newsletter to learn when the API Explorer is available.
+[We also offer an API Explorer](https://api-explorer.adzerk.com) that enables you to GET, POST and PUT to any of the API endpoints via a web form. 
