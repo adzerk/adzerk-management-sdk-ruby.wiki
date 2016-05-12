@@ -64,6 +64,7 @@ Here is the result of that call in JSON:
                 "FreqCap":0,
                 "FreqCapDuration":0,
                 "FreqCapType":0,
+                "DontAffectParentFreqCap": true,
                 "DeliveryStatus":1,
                 "IsArchived":null,
                 "CanPassback":true,
@@ -374,6 +375,8 @@ A good way to understand frequency capping is to use the following sentence:
     Display this flight {{FreqCap}} times per {{FreqCapDuration}} {{FreqCapType}}.
     
     Or Display this flight 3 times per 6 hours.
+
+**DontAffectParentFreqCap** - boolean (optional) - Sets whether the flight can "opt-out" of frequency cap settings imposed on it by an advertiser or campaign frequency cap.
 
 **IsCompanion** - boolean (optional) - True to enable companion ads for this flight.
 
