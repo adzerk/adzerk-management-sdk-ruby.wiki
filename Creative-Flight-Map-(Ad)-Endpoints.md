@@ -56,6 +56,7 @@ Here is the result of that call in JSON. Note that depending on the settings of 
             "FreqCap": 0,
             "FreqCapDuration": 0,
             "FreqCapType": 0,
+            "DontAffectParentFreqCap": true,
             "StartDate": "2015-10-01T00:00:00",
             "EndDate": "2015-10-22T00:00:00",
             "StartDateISO": "2015-10-01T00:00:00.0000000",
@@ -237,6 +238,8 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
 
     1 = Hour
     2 = Day
+
+**DontAffectParentFreqCap** - boolean (optional) - Sets whether the ad can "opt-out" of frequency cap settings imposed on it by an advertiser, campaign, or flight frequency cap.
 
 **StartDate** - string (optional) - The start date for this ad.
 
