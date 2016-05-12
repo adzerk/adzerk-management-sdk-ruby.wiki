@@ -18,7 +18,10 @@ This returns a JSON object of all the advertisers in your network. Here is the r
             "Title":"Test advertiser",
             "IsActive":true
             "IsDeleted":false,
-            "PlacementLimit":null
+            "PlacementLimit":null,
+            "FreqCap": 2,
+            "FreqCapDuration": 10,
+            "FreqCapType": 1
         }
       ]
     }
@@ -64,8 +67,11 @@ You should post the properties below wrapped in a 'advertiser' object. For examp
     advertiser={
       "Title":"Test advertiser",
       "IsDeleted":false,
-      "IsActive":true
-      "PlacementLimit":0
+      "IsActive":true,
+      "PlacementLimit":0,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1
     }
 
 ### Properties
@@ -78,6 +84,21 @@ You should post the properties below wrapped in a 'advertiser' object. For examp
 
 **PlacementLimit** - integer - (optional) - How many placements the advertiser's ads are allowed to fill per request.
 
+**FreqCap** - integer (optional) - The number of times that you would like the frequency cap to occur.
+
+**FreqCapDuration** - integer (optional) - How often the frequency cap should occur.
+
+**FreqCapType** - integer (optional) - This is an enum value to indicate which unit of time you would like frequency capping to occur. Key follows:
+
+    1 = Hour.
+    2 = Day.
+    
+A good way to understand frequency capping is to use the following sentence:
+
+    Display this advertiser {{FreqCap}} times per {{FreqCapDuration}} {{FreqCapType}}.
+    
+    Or Display this advertiser 3 times per 6 hours.
+
 ### Response
 
 The result will include the unique advertiser ID that can be used to update or remove the advertiser in the future. Here is a sample result:
@@ -87,7 +108,10 @@ The result will include the unique advertiser ID that can be used to update or r
     "Title": "Test advertiser",
     "IsActive": true,
     "IsDeleted": false,
-    "PlacementLimit":0
+    "PlacementLimit":0,
+    "FreqCap": 2,
+    "FreqCapDuration": 10,
+    "FreqCapType": 1
     }
 
 ### curl
@@ -111,7 +135,10 @@ You should submit the properties below wrapped in a 'advertiser' object. For exa
       "Title":"Test advertiser",
       "IsDeleted":false,
       "IsActive":true,
-      "PlacementLimit":3
+      "PlacementLimit":3,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1
     }
 
 ### Properties
@@ -127,7 +154,10 @@ The result will include the unique advertiser ID that can be used to update or r
       "Title":"Test advertiser",
       "IsActive":true,
       "IsDeleted":false,
-      "PlacementLimit":3
+      "PlacementLimit":3,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1
     }
 
 _**Note:**_ Once you set `IsDeleted` on an advertiser object to `true`, you cannot set it to `false` again. Instead, the API will return:
@@ -159,7 +189,10 @@ The result will include the unique advertiser ID that can be used to update or r
       "Title":"Test advertiser",
       "IsActive":true,
       "IsDeleted":false,
-      "PlacementLimit":null
+      "PlacementLimit":null,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1
     }
 
 ### curl:
@@ -200,7 +233,10 @@ Here is the result of that call in JSON if an advertiser meets the criteria:
                 "Title": "Nike",
                 "IsActive": true,
                 "IsDeleted": false,   
-                "PlacementLimit":null
+                "PlacementLimit":null,
+                "FreqCap": 2,
+                "FreqCapDuration": 10,
+                "FreqCapType": 1
             }
         ]
     }
