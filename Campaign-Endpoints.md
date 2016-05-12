@@ -28,6 +28,11 @@ Here is the result of that call in JSON:
                 "IsActive": true,
                 "Price": 0,
                 "AdvertiserId": 1234,
+                "FreqCap": 2,
+                "FreqCapDuration": 10,
+                "FreqCapType": 1,
+                "DontAffectParentFreqCap": true,
+                "CustomFieldsJson": "{\"NUM\":\"100\",\"STR\":\"test\",\"STRREQ\":\"This\"}", 
                 "IsDeleted": false,
                 "SalespersonId": 1234, 
                 "IsArchived": null
@@ -93,6 +98,10 @@ You should post the properties below wrapped in a 'campaign' object. For example
       "Price":"10.00",
       "IsActive":false,
       "SalespersonId":1234,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1,
+      "DontAffectParentFreqCap": true,
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
       "IsArchived":false
     }
@@ -118,6 +127,23 @@ You should post the properties below wrapped in a 'campaign' object. For example
 
 **SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
 
+**FreqCap** - integer (optional) - The number of times that you would like the frequency cap to occur.
+
+**FreqCapDuration** - integer (optional) - How often the frequency cap should occur.
+
+**FreqCapType** - integer (optional) - This is an enum value to indicate which unit of time you would like frequency capping to occur. Key follows:
+
+    1 = Hour.
+    2 = Day.
+    
+A good way to understand frequency capping is to use the following sentence:
+
+    Display this campaign {{FreqCap}} times per {{FreqCapDuration}} {{FreqCapType}}.
+    
+    Or Display this campaign 3 times per 6 hours.
+
+**DontAffectParentFreqCap** - boolean (optional) - Sets whether the campaign can "opt-out" of frequency cap settings imposed on it by an advertiser frequency cap.
+
 **CustomFieldsJson** - string (optional) - if your network is set up for custom fields, you can set them either via the UI or with this field in the API. You must supply a valid, escaped JSON string containing values for each of your custom fields. For example, if the only custom field you have is a drop-down box to select SKU values, and one of the possible SKU values is "ROS Sidebar", you can set the SKU of a flight to "ROS Sidebar" like this:
 
 ``"CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"``
@@ -139,6 +165,10 @@ The result will include the unique campaign ID that can be used to update or rem
       "Flights":[],
       "IsDeleted":false,
       "SalespersonId":1234,
+      "FreqCap": 2,
+      "FreqCapDuration": 10,
+      "FreqCapType": 1,
+      "DontAffectParentFreqCap": true,
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}"
       "IsArchived":false
     }
