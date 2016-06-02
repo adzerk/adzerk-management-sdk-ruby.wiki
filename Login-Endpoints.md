@@ -95,11 +95,11 @@ Here is a sample result:
 
 If a user with that email address already exists, a new login will not be created and the API will return: `{"message":"\"There is already an account associated with this email\""}`
 
-Note that the password will be returned as plaintext! Do **not** use this endpoint without httpsS!
+Note that the password will be returned as plaintext! Do **not** use this endpoint without https!
 
 ### curl
 
-`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+`curl -X POST -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login -d 'login={"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
 
 ## Update Login
@@ -137,11 +137,11 @@ The result will include the unique login ID that can be used to update or remove
       "Name":"Don Draper"
     }
 
-The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without httpsS!
+The password will be returned as an empty string. When sending passwords, do **not** use this endpoint without https!
 
 ### curl
 
-`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234 -d 'login={"Id":19290,"Email":"ddraper@adzerk.com","Name":"Don Draper","Password":"password"}'`
 
 
 ## Get Login
@@ -168,4 +168,4 @@ The result will include the unique login ID that can be used to update the login
 
 ### curl
 
-`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' httpss://api.adzerk.net/v1/login/1234`
+`curl -X GET -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/login/1234`
