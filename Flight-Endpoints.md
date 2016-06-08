@@ -40,18 +40,6 @@ Here is the result of that call in JSON:
                 "PriorityId":1234,
                 "IsDeleted":false,
                 "IsActive":true,
-                "GeoTargeting":[{
-                    "CountryCode":"US",
-                    "Region":"NC",
-                    "MetroCode":560,
-                    "IsExclude":false
-                }],
-                 "SiteZoneTargeting":[{
-                    "SiteId":123,
-                    "ZoneId":321,
-                    "IsExclude":false
-                }],
-                "CustomTargeting":"",
                 "GoalType":2,
                 "RateType":1,
                 "IsSunday":true,
