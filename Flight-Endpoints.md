@@ -40,6 +40,7 @@ Here is the result of that call in JSON:
                 "PriorityId":1234,
                 "IsDeleted":false,
                 "IsActive":true,
+                "CustomTargeting":"",
                 "GoalType":2,
                 "RateType":1,
                 "IsSunday":true,
