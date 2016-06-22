@@ -17,9 +17,9 @@ For example, this uploads the image `helloworld.gif` from the current directory:
 
 ### Size Override
 
-To upload an image that is a different dimension than the creative's `adTypeId`, add the query parameter `sizeOverride=true` to the request:
+To upload an image that is a different dimension than the creative's `adTypeId`, add the query parameter `sizeOverride=true` to the request URL:
 
-```curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif?sizeOverride=true"```
+```curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload?sizeOverride=true -F "image=@helloworld.gif"```
 
 
 ### Response
