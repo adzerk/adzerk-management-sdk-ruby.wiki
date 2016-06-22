@@ -13,7 +13,14 @@ You will need to attach the image as a form submission to the form-field `image`
 
 For example, this uploads the image `helloworld.gif` from the current directory:
 
-`curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"`
+```curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif"```
+
+### Size Override
+
+To upload an image that is a different dimension than the creative's `adTypeId`, add the query parameter `sizeOverride=true` to the request:
+
+```curl -X POST -H "X-Adzerk-ApiKey: <APIKEY>" https://api.adzerk.net/v1/creative/12345/upload -F "image=@helloworld.gif?sizeOverride=true"```
+
 
 ### Response
 
