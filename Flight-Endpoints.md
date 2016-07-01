@@ -183,7 +183,7 @@ This call lists all flights for a particular campaign.
          "IsDeleted":false,
          "SalespersonId":null,
          "CustomFieldsJson":null,
-         "IsArchived":null
+         "IsArchived":null,
          "StartDateISO":"2011-01-01T00:00:00.0000000"
     }
 
@@ -278,7 +278,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
       "IsTrackingConversions": true,
       "CanPassback":true,
       "PassbackSortOrder":1,
-      "StartDateISO":"2011-01-01T00:00:00.00.0000000"
+      "StartDateISO":"2011-01-01T00:00:00.00.0000000",
       "EndDateISO":"2011-12-31T00:00:00.00.0000000"
     }
 
