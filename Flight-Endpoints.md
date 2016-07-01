@@ -273,7 +273,7 @@ You should post the properties below wrapped in a 'flight' object. For example, 
           "stopShowingAdsFromAdvertiser": true,
           "storeCategoriesFromFlightAsInterest": true
         }
-      }
+      },
       "CustomFieldsJson": "{\"SKU\":\"ROS Sidebar\"}",
       "IsTrackingConversions": true,
       "CanPassback":true,
