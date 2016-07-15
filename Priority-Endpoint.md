@@ -93,6 +93,7 @@ Check out our [Knowledge Base](https://help.adzerk.com/hc/en-us/articles/2033300
     1 Auction
     2 Adchain Ordered
     3 Adchain Optimized
+    4 Lottery with Outbid    
 
 **IsSecondPricing** - boolean (optional) - BETA - Indicates that the flight uses the second-price auction model. This can only be set to `true` for an Auction-type `SelectionMethod`: 1 or 3.
 
