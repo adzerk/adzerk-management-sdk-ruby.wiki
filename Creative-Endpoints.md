@@ -132,7 +132,7 @@ You must urlencode the entire Metadata string to support URLs and special charac
 
 **IsNetworkAd** - boolean (optional) - BETA - Indicates that a creative originates from a third-party source (such as an ad network) that will serve multiple ads. If set to true, clicks from the creative will not be sorted in the Duplicate IP Address Clicks bucket in reporting. 
 
-**SaveEmptyCreative** - boolean (optional) - If set to `true`, this allows you to save or update a creative that contains no `ScriptBody` or `Metadata`.
+**SaveEmptyCreative** - boolean (optional) - If set to `true`, this allows you to save or update a creative that contains no `ScriptBody` or `Metadata`. Note that `SaveEmptyCreative` is not a database field on the creative object, but is instead an option when creating or updating creatives. This means that the `SaveEmptyCreative` parameter will always be returned as `null` once a creative has been created.
 
 ### Response
 
