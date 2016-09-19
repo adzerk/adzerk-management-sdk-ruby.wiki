@@ -5,7 +5,7 @@ Forecasts return a report that shows projected and booked impressions over a fut
 ## Create a queued forecast
 ***
 
-**POST https//api.adzerk.net/v1/forecast/queue**
+**POST https://api.adzerk.net/v1/forecast/queue**
 
 This returns a GUID for the forecast. Refer to the [Reporting API](https://github.com/adzerk/adzerk-api/wiki/Reporting-API/) for more details.
 
