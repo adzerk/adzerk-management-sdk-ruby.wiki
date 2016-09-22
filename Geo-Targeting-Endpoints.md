@@ -60,7 +60,7 @@ To view a list of all geographical areas and codes, make a GET request to [https
 
 ### List Metro Codes in a Region
 
-You can also view the `MetroCodes` within a specific `Region` via a GET request to [https://api.adzerk.net/v1/region/{regionCode}](https://api.adzerk.net/v1/regions/{regionCode}/). For example, here are the codes for Region `NC`:
+You can view the `MetroCodes` within a specific `Region` via a GET request to [https://api.adzerk.net/v1/region/{regionCode}](https://api.adzerk.net/v1/regions/{regionCode}/). For example, here are the codes for Region `NC`:
 
     [  
         {  
@@ -92,6 +92,49 @@ You can also view the `MetroCodes` within a specific `Region` via a GET request 
 
 `curl -X GET -H "X-Adzerk-ApiKey:<APIKEY>" -H "Content-Type=application/x-www-form-urlencoded" https://api.adzerk.net/v1/region/NC`
 
+
+### List Regions in a Country
+
+You can view the `Regions` within a specific `Country` via a GET request to [https://api.adzerk.net/v1/country/{countryCode}/regions](https://api.adzerk.net/v1/country/{countryCode}/regions). For example, here are the codes for Country `BH`:
+
+```
+{
+  "Name": "Bahrain",
+  "Code": "BH",
+  "Regions": {
+    "BH:15": {
+      "Name": "Muharraq",
+      "Code": "15",
+      "Metros": {},
+      "CountryCode": "BH"
+    },
+    "BH:13": {
+      "Name": "Capital",
+      "Code": "13",
+      "Metros": {},
+      "CountryCode": "BH"
+    },
+    "BH:14": {
+      "Name": "Southern",
+      "Code": "14",
+      "Metros": {},
+      "CountryCode": "BH"
+    },
+    "BH:16": {
+      "Name": "Central",
+      "Code": "16",
+      "Metros": {},
+      "CountryCode": "BH"
+    },
+    "BH:17": {
+      "Name": "Northern",
+      "Code": "17",
+      "Metros": {},
+      "CountryCode": "BH"
+    }
+  }
+}
+```
 
 ## Update Geo-Targeting
 ***
