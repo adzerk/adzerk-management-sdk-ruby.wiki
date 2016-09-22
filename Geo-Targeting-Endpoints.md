@@ -95,7 +95,7 @@ You can view the `MetroCodes` within a specific `Region` via a GET request to [h
 
 ### List Regions in a Country
 
-You can view the `Regions` within a specific `Country` via a GET request to [https://api.adzerk.net/v1/country/{countryCode}/regions](https://api.adzerk.net/v1/country/{countryCode}/regions). For example, here are the codes for Country `BH`:
+You can view the `Regions` within a specific `Country` via a GET request to [https://api.adzerk.net/v1/country/{countryCode}/regions?version=2](https://api.adzerk.net/v1/country/{countryCode}/regions?version=2). For example, here are the codes for Country `BH`:
 
 ```
 {
@@ -135,6 +135,10 @@ You can view the `Regions` within a specific `Country` via a GET request to [htt
   }
 }
 ```
+
+curl:
+
+```curl -X GET -H "X-Adzerk-ApiKey:<API-KEY>" -H "Content-Type=application/x-www-form-urlencoded" http://api.adzerk.net/v1/country/BH/regions?version=2```
 
 ## Update Geo-Targeting
 ***
