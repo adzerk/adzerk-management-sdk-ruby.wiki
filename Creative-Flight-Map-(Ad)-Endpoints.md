@@ -225,8 +225,8 @@ Alternatively, you can pass in just a single Id for the Creative object if you'v
     2 = Percentage
     3 = Click
     7 = Any Conversions
-    8 = Lifetime Revenue
-    9 = Daily Revenue
+    8 = Lifetime Revenue (integer)
+    9 = Daily Revenue (integer)
 
 **Goal** - integer - The goal number of "things" corresponding to the goal type. For example, if GoalType is 2 (Percentage), then a Goal of 100 represents a 100% goal. If GoalType is 1 (Impressions), then a Goal of 200000 represents a goal of 200,000 impressions. *(Note: when you GET a creative, you will see a value of "null" for Goal, and the goal should be represented as e.g. "Impressions": 200000 or "Percentage": 100. Our API does this conversion behind the scenes.)*
 
