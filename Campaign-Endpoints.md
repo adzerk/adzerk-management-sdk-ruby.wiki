@@ -125,7 +125,7 @@ You should post the properties below wrapped in a 'campaign' object. For example
 
 **flights** - array of flight objects - You can either pass in an array of flights or a blank array. The properties for this object can be found in the [[Flight Endpoints]] documentation. **Required**
 
-**SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  note: this feature is in beta and not available to all users
+**SalespersonId** - integer (optional) - This is a network-level login Id representing the user that sold the campaign.  Note: this feature is a paid add-on and not available for all users. Contact your account manager for details.
 
 **FreqCap** - integer (optional) - The number of times that you would like the frequency cap to occur.
 
