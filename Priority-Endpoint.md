@@ -168,7 +168,7 @@ The result will include the unique priority ID that can be used to update or rem
 ### curl:
 
 ```
-curl -X PUT -H "X-Adzerk-ApiKey:$ADZERK_API_KEY" https://api.adzerk.net/v1/priority/12345 -d 'priority={"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'
+curl -X PUT -H "X-Adzerk-ApiKey:$ADZERK_API_KEY" https://api.adzerk.net/v1/priority/12345 -d 'priority={"Id":12345,"Name":"Fun Priority","ChannelId":12345,"Weight":11,"IsDeleted":"false"}'
 ```
 
 ## Get Priority
