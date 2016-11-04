@@ -127,6 +127,10 @@ The result will include the unique zone ID that can be used to update or remove 
 
 ### curl
 
+Changing a Zone Name
+`curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone/1234 -d 'zone={ "Id":1234, "Name":"Test zone", "SiteId":123}'`
+
+Deleting a Zone
 `curl -X PUT -H 'X-Adzerk-ApiKey:<APIKEY>' https://api.adzerk.net/v1/zone/1234 -d 'zone={"IsDeleted":true}'`  
 
 
