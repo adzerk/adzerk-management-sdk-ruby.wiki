@@ -243,7 +243,11 @@ This endpoint uses the same `criteria` object as a queued report.
     2 = weekly
     3 = monthly
 
-**criteria** - object - Use the criteria documented under "Create a queued report" to set the contents of the report. 
+**Emails** - array - (Beta) - The external email addresses to email with the completed report. Each email address is a string.
+
+```"Emails":["1@2.com", "3@4.com"]```
+
+**Criteria** - object - Use the criteria documented under "Create a queued report" to set the contents of the report. 
 
 ### Result
 Returns an object with the properties of the scheduled report, including its Id:
