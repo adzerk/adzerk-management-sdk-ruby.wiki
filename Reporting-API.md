@@ -247,6 +247,10 @@ This endpoint uses the same `criteria` object as a queued report.
 
 ```"Emails":["1@2.com", "3@4.com"]```
 
+**ShowEvents** - boolean (Beta) - Display events (conversions, custom events, etc.) in the report. Defaults to false.
+
+**ShowRevenue** - boolean (Beta) - Display revenue in the report. Defaults to false. 
+
 **Criteria** - object - Use the criteria documented under "Create a queued report" to set the contents of the report. 
 
 ### Result
