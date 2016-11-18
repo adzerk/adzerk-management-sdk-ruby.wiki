@@ -611,19 +611,7 @@ The result will include the unique flight ID that can be used to update or remov
 curl -X POST \
      -H "X-Adzerk-ApiKey:$ADZERK_API_KEY" \
      https://api.adzerk.net/v1/flight \
-     -d 'flight={"Name":"Test Flight", \
-                 "StartDate":"1/1/2015", \
-                 "EndDate":"12/1/2015", \
-                 "CampaignId":12345, \
-                 "PriorityId":12345, \
-                 "GoalType":2, \
-                 "IsActive":true, \
-                 "Price":1, \
-                 "Impressions":100, \
-                 "Keywords":"doge,truck,wow", \
-                 "RateType":2, \
-                 "NoEndDate":false, \
-                 "IsUnlimited":false}'
+     -d 'flight={"Name":"Test Flight","StartDate":"1/1/2015","EndDate":"12/1/2015","CampaignId":12345,"PriorityId":12345,"GoalType":2,"IsActive":true,"Price":1,"Impressions":100,"Keywords":"doge,truck,wow","RateType":2,"NoEndDate":false,"IsUnlimited":false}'
 ```
 
 ## Update Flight
@@ -732,15 +720,7 @@ The result will include the unique flight ID that can be used to update or remov
 ```
 curl -X PUT \
      -H "X-Adzerk-ApiKey:$ADZERK_API_KEY" \
-     -d 'flight={"Id":12345, \
-                 "Name":"Flight Name", \
-                 "StartDate":"1/1/2015", \
-                 "CampaignId":12345, \
-                 "PriorityId":12345, \
-                 "GoalType":2, \
-                 "Impressions":100, \
-                 "NoEndDate":true, \
-                 "IsUnlimited":false}' \
+     -d 'flight={"Id":12345,"Name":"Flight Name","StartDate":"1/1/2015", "CampaignId":12345,"PriorityId":12345,"GoalType":2,"Impressions":100,"NoEndDate":true,"IsUnlimited":false}' \
      https://api.adzerk.net/v1/flight/12345
 ```
 
