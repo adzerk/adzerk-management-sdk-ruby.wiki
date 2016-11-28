@@ -53,7 +53,11 @@ Use the endpoint **POST https://api.adzerk.net/v1/flight/{flightId}/creative** t
 
 #### rtbFormat
 
-Setting the `rtbFormat` in the `RtbCustomFields` string enables you to choose whether the RTB ad's source is an image or a custom native string that uses Adzerk macros to supply ad data. 
+(Strong) Setting the `rtbFormat` in the `RtbCustomFields` string enables you to choose whether the RTB ad's source is an image or a custom native string that uses Adzerk macros to supply ad data. 
+
+#### disableSubdomain
+
+(Boolean) Sets whether the subdomain of the referrer URL will be passed to the RTB provider on the request.
 
 ##### String Values:
 
