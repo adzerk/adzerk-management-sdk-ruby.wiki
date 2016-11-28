@@ -251,6 +251,8 @@ This endpoint uses the same `criteria` object as a queued report.
 
 **ShowRevenue** - boolean (Beta) - Display revenue in the report. Defaults to false. 
 
+**ShowClickBuckets** - boolean (Beta) - Display clicks sorted by click bucketing in the report. Defaults to false. 
+
 **Criteria** - object - Use the criteria documented under "Create a queued report" to set the contents of the report. 
 
 ### Result
