@@ -57,7 +57,7 @@ Use the endpoint **POST https://api.adzerk.net/v1/flight/{flightId}/creative** t
 
 #### disableSubdomain
 
-(Boolean) Sets whether the subdomain of the referrer URL will be passed to the RTB provider on the request.
+(Boolean) Sets whether the subdomain of the referrer URL will be passed to the RTB provider on the request. Defaults to false.
 
 ##### String Values:
 
