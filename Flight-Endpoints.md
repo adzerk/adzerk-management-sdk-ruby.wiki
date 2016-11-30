@@ -382,6 +382,7 @@ If a `StartDateISO` contradicts the `StartDate`, the `StartDateISO` will take pr
     1 = Impressions
     2 = Clicks
     3 = Conversions
+    4 = Revenue 
 
 Do not set a CapType of `0` - it will be ignored. If you need to remove caps when updating a flight, set a CapType of `null`.
 
