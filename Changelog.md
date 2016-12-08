@@ -1,3 +1,19 @@
+### 12/8/2016 (v0.9)
+
+Up until now, the `create_report` function was using a deprecated Adzerk API endpoint, /v1/report.
+
+This release has a better implementation of `create_report` that uses the /v1/report/queue asynchronous reporting API instead, polling with exponential backoff and returning the report once it is retrieved.
+
+The usage of `create_report` is effectively the same -- you should not need to update any of your code, unless you want/need to add a timeout.
+
+One key difference with this new implementation is that by default, there is no timeout, and it will block indefinitely until the report comes back.
+
+You may wish to add a timeout (in ms) as the second argument to `create_report`. An error will be raised if the report does not come back within the timeout.
+
+### 8/25/2016 (v0.8)
+
+rest-client dependency upgraded/pinned to 1.6.9.
+
 ### 3/22/2016 (v0.7)
 
 The Adzerk API Ruby gem now uses https by default.
