@@ -56,7 +56,37 @@ GET https://api.adzerk.net/v1/fast/flight
 
 |Name|Data Type|Description|
 |---|---|---|
-|`fh`|string|Isn't it obvious?|
+|`LastModifiedDate`|string|TBA|
+|`CustomFieldsJson`|string|TBA|
+|`StartDate`|string|TBA|
+|`PriorityId`|int|TBA|
+|`IsDeleted`|boolean|TBA|
+|`Id`|int|TBA|
+|`IsNoDuplicates`|boolean|TBA|
+|`IsArchived`|boolean|TBA|
+|`RateType`|int|TBA|
+|`FreqCap`|int|TBA|
+|`IsCompanion`|boolean|TBA|
+|`CanPassback`|boolean|TBA|
+|`CapType`|int|TBA|
+|`Price`|int|TBA|
+|`IsActive`|boolean|TBA|
+|`FreqCapType`|int|TBA|
+|`CustomTargeting`|string|TBA|
+|`IsTrackingConversions`|boolean|TBA|
+|`FreqCapDuration`|int|TBA|
+|`PassbackSortOrder`|int|TBA|
+|`GoalType`|int|TBA|
+|`DailyCapAmount`|int|TBA|
+|`Name`|string|TBA|
+|`LifetimeCapAmount`|int|TBA|
+|`AdvertiserId`|int|TBA|
+|`Keywords`|string|TBA|
+|`EndDate`|string|TBA|
+|`AdIds`|array|TBA|
+|`Impressions`|int|TBA|
+|`CampaignId`|int|TBA|
+
 
 #### curl
 
