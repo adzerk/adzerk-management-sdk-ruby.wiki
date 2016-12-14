@@ -1,6 +1,6 @@
 # Flight Filtering Endpoints
 
-## Filter flights in an account 
+## Get flights in an account 
 
 ### Description
 
@@ -19,31 +19,82 @@ use one or more query parameters described below in Arguments.
 
 #### Filtering behavior
 
+Use the `StartDate` and `EndDate` query parameters to filter flights by a range time periods. For example, `?beforeStartDate:2017-01-01&afterStartDate:2016-11-30` returns all flights with a `StartDate` between 2016-12-01 and 2016-12-31. `?afterStartDate:2016-11-30` returns all flights with a `StartDate` of 2016-12-01 or later.
+
+You can also use `StartDate` and `EndDate` query parameters in combination, which will only return flights that fall within _both_ those ranges. 
+
+Besides `beforeEndDate` and `afterEndDate`, you can also include the `noEndDate=true` query parameter. This will return any flights without an `EndDate` set _in addition to_ any flights filtered by an `EndDate` range. 
 
 
 ### Definition
 
-GET http://URI
+GET https://api.adzerk.net/v1/fast/flight
 
 ### Arguments
 
 |Name|Data Type|Required|Description|Format|Default|
 |---|---|---|---|---|---|
-|`Start`|string|Y|First day to include in the report interval|String `"yyyy-MM-dd"` like  `"2015-12-02"`| |
+|`isActive`|boolean|N|only return flights where `IsActive` is [true/false]|boolean|true|
+|`isArchived`|boolean|N|only return flights where `IsArchived` is [true/false]|boolean|false|
+|`beforeStartDate`|string|N|only return flights where `StartDate` is before the provided date. HH:MM:SS optional|YYYY-MM-DD HH:MM:SS| |
+|`afterStartDate`|string|N|only return flights where `StartDate` is after the provided date. HH:MM:SS optional|YYYY-MM-DD HH:MM:SS| |
+|`beforeEndDate`|string|N|only return flights where `EndDate` is before the provided date. HH:MM:SS optional|YYYY-MM-DD HH:MM:SS| |
+|`afterEndDate`|string|N|only return flights where `EndDate` is after the provided date. HH:MM:SS optional|YYYY-MM-DD HH:MM:SS| |
+|`noEndDate`|boolean|N|only return flights where `EndDate` is null|boolean|results include flights with AND without an `EndDate`.|
 
-### Requests
+
+
+### Example Requests
 
 #### curl
 
-`curl http://yomamma.com`
+- `curl -N https://api.adzerk.net/v1/fast/flight -H X-Adzerk-ApiKey:<API-KEY>`
 
-### Responses
+- `curl -N "https://api.adzerk.net/v1/fast/flight&beforeStartDate=2014-01-01&noEndDate=true&isActive=false" -H X-Adzerk-ApiKey:<API-KEY>`
+
+### Example Responses
 
 |Name|Data Type|Description|
 |---|---|---|
-|`whoToGoFuck`|string|Isn't it obvious?|
+|`fh`|string|Isn't it obvious?|
 
 #### curl
 
-`{"whoToGoFuck":"yourself"}`
+```
+{
+  "LastModifiedDate": "2016-12-08T21:34:32Z",
+  "CustomFieldsJson": "{\"Currency\":\"USD: US Dollars\"}",
+  "StartDate": "2016-12-08T00:00:00Z",
+  "PriorityId": 1234,
+  "IsDeleted": false,
+  "Id": 1234567,
+  "IsNoDuplicates": false,
+  "IsArchived": null,
+  "RateType": 1,
+  "FreqCap": 0,
+  "IsCompanion": false,
+  "CanPassback": false,
+  "CapType": 1,
+  "Price": 0,
+  "IsActive": true,
+  "FreqCapType": 0,
+  "CustomTargeting": "",
+  "IsTrackingConversions": false,
+  "FreqCapDuration": 0,
+  "PassbackSortOrder": null,
+  "GoalType": 2,
+  "DailyCapAmount": null,
+  "Name": "There's a Flight",
+  "LifetimeCapAmount": null,
+  "AdvertiserId": 12345,
+  "Keywords": "",
+  "EndDate": null,
+  "AdIds": [
+    1234567
+  ],
+  "Impressions": 100,
+  "CampaignId": 123456
+}
+```
+
 
