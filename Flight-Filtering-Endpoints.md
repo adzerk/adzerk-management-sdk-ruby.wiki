@@ -56,36 +56,36 @@ GET https://api.adzerk.net/v1/fast/flight
 
 |Name|Data Type|Description|
 |---|---|---|
-|`LastModifiedDate`|string|TBA|
-|`CustomFieldsJson`|string|TBA|
-|`StartDate`|string|TBA|
-|`PriorityId`|int|TBA|
-|`IsDeleted`|boolean|TBA|
-|`Id`|int|TBA|
-|`IsNoDuplicates`|boolean|TBA|
-|`IsArchived`|boolean|TBA|
-|`RateType`|int|TBA|
-|`FreqCap`|int|TBA|
-|`IsCompanion`|boolean|TBA|
-|`CanPassback`|boolean|TBA|
-|`CapType`|int|TBA|
-|`Price`|int|TBA|
-|`IsActive`|boolean|TBA|
-|`FreqCapType`|int|TBA|
-|`CustomTargeting`|string|TBA|
-|`IsTrackingConversions`|boolean|TBA|
-|`FreqCapDuration`|int|TBA|
-|`PassbackSortOrder`|int|TBA|
-|`GoalType`|int|TBA|
-|`DailyCapAmount`|int|TBA|
-|`Name`|string|TBA|
-|`LifetimeCapAmount`|int|TBA|
-|`AdvertiserId`|int|TBA|
-|`Keywords`|string|TBA|
-|`EndDate`|string|TBA|
-|`AdIds`|array|TBA|
-|`Impressions`|int|TBA|
-|`CampaignId`|int|TBA|
+|`LastModifiedDate`|string|The date/time the flight was last updated|
+|`CustomFieldsJson`|string|An object of custom fields available for the flight and their values|
+|`StartDate`|string|The start date for the flight. YYYY-MM-DD HH:MM:SS|
+|`PriorityId`|int|The priority the flight belongs to|
+|`IsDeleted`|boolean|If the flight is set as deleted|
+|`Id`|int|The ID of the flight|
+|`IsNoDuplicates`|boolean|If the flight is set to not serve more than once per ad request|
+|`IsArchived`|boolean|If the flight is archived|
+|`RateType`|int|Enum value for the Rate of the flight|
+|`FreqCap`|int|The value of the frequency cap|
+|`IsCompanion`|boolean|If the all the ads in the flight must be served together|
+|`CanPassback`|boolean|If the flight can pass back to the next flight in an adChain|
+|`CapType`|int|Enum value for the Cap of the flight|
+|`Price`|int|The Price of the flight|
+|`IsActive`|boolean|If the flight is Active and available to serve|
+|`FreqCapType`|int|The unit of time for frequency capping|
+|`CustomTargeting`|string|A JSON custom targeting query|
+|`IsTrackingConversions`|boolean|If the flight is set to track conversions|
+|`FreqCapDuration`|int|How often a frequency cap should occur|
+|`PassbackSortOrder`|int|The order of the flight in its priority's adChain|
+|`GoalType`|int|Enum value for the Goal type of the flight|
+|`DailyCapAmount`|int|When a cap is set, the max events allowed per day|
+|`Name`|string|The name of the flight|
+|`LifetimeCapAmount`|int|When a cap is set, the max events allowed per the lifetime of the flight|
+|`AdvertiserId`|int|The advertiser the flight belongs to|
+|`Keywords`|string|The keyword targeting set on the flight|
+|`EndDate`|string|The end date for the flight. YYYY-MM-DD HH:MM:SS|
+|`AdIds`|array|The IDs of the ads associated with the flight|
+|`Impressions`|int|The Goal of the flight|
+|`CampaignId`|int|The campaign the flight belongs to|
 
 
 #### curl
