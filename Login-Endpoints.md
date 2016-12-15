@@ -64,6 +64,7 @@ This adds a new user to your account.
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
 ```
+login=
 {  
     "Id":19290,
     "Email":"ddraper@adzerk.com",
@@ -114,6 +115,7 @@ This updates the name, email address, or password of a user.
 You should submit the properties below wrapped in a 'login' object. For example, the following could be used to update a login:
 
 ```
+login=
 {  
     "Id":19290,
     "Email":"ddraper@adzerk.com",
