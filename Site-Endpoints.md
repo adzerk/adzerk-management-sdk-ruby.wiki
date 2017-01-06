@@ -1,6 +1,8 @@
-# Site Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#site) for the new page.     
 
-## List Sites
+##Deprecated instructions
+
+List Sites
 ***
 
 **GET https://api.adzerk.net/v1/site**
