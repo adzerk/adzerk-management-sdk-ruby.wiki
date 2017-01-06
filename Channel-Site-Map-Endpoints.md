@@ -1,6 +1,8 @@
-# Channel Site Map Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#channel-site-map) for the new page.     
 
-## List Channel Site Maps
+##Deprecated instructions
+
+List Channel Site Maps
 ***
 
 **GET https://api.adzerk.net/v1/channelSite**
