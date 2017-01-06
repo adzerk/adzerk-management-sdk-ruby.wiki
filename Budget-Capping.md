@@ -1,4 +1,8 @@
-#Budget Capping (Beta)
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#budget-capping) for the new page.     
+
+##Deprecated instructions
+
+Budget Capping (Beta)
 
 Budget caps will stop an ad from serving once a budget is reached. For example, if a flight is priced at $1.00 CPM and the budget is $1000, the flight will stop serving when Adzerk records 1 million impressions.  
 
