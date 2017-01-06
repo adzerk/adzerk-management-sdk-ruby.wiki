@@ -1,8 +1,10 @@
-# Geo-Targeting Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#geo-targeting-endpoints-1) for the new page.     
+
+##Deprecated instructions
 
 Geo-targeting endpoints target flights to serve to specific geographical locations.
 
-## Create Geo-Targeting
+Create Geo-Targeting
 ***
 
 **POST https://api.adzerk.net/v1/flight/1234/geotargeting**
