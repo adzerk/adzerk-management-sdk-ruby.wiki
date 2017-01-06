@@ -1,6 +1,8 @@
-# Flight Category Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#flight-categories-1) for the new page.     
 
-## Create a Category on a Flight
+##Deprecated instructions
+
+Create a Category on a Flight
 ***
 
 **POST https://api.adzerk.net/v1/flight/1234/category**
