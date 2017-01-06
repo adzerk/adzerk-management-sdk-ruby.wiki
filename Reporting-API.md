@@ -1,6 +1,8 @@
-# Reporting Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#reporting-api-overview) for the new page.     
 
-## Create a queued report
+##Deprecated instructions
+
+Create a queued report
 ***
 
 **POST https://api.adzerk.net/v1/report/queue**
