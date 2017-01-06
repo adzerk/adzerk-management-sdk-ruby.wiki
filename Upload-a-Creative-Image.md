@@ -1,7 +1,8 @@
-# Upload Creative Image
-***
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#upload-creative-image) for the new page.     
 
-**POST https://api.adzerk.net/v1/creative/12345/upload**
+##Deprecated instructions
+
+POST https://api.adzerk.net/v1/creative/12345/upload
 
 This endpoint attaches an image to a creative object.
 
