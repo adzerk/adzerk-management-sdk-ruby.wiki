@@ -1,6 +1,8 @@
-# Site and Zone Targeting Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#sitezone-targeting) for the new page.     
 
-## Create Site/Zone Targeting
+##Deprecated instructions
+
+Create Site/Zone Targeting
 ***
 
 **POST https://api.adzerk.net/v1/flight/1234/sitezonetargeting**
