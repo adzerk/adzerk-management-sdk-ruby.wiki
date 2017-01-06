@@ -1,8 +1,10 @@
-# Flight Filtering Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#flight-category) for the new page.     
 
-## Get flights in an account 
+##Deprecated instructions
 
-### Description
+Get flights in an account 
+
+Description
 
 The endpoint returns a stream of line-delimited JSON where each line of output is a single JSON object representing one flight.
 
