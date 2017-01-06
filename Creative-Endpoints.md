@@ -1,6 +1,8 @@
-# Creative Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#creative) for the new page.     
 
-## List Creatives
+##Deprecated instructions
+
+List Creatives
 ***
 
 **GET https://api.adzerk.net/v1/advertiser/1234/creatives**
