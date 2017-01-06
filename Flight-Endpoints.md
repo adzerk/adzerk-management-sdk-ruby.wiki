@@ -1,6 +1,8 @@
-# Flight Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#flight) for the new page.     
 
-## List Flights
+##Deprecated instructions
+
+List Flights
 ***
 
 **GET https://api.adzerk.net/v1/flight**
