@@ -1,8 +1,10 @@
-# Forecasting Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#forecasting-api) for the new page.     
+
+##Deprecated instructions
 
 Forecasts return a report that shows projected and booked impressions over a future time period. Forecasts are most useful for a sales team booking directly sold impressions.
 
-## Create a queued forecast
+ Create a queued forecast
 ***
 
 **POST https://api.adzerk.net/v1/forecast/queue**
