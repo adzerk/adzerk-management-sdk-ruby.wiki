@@ -1,4 +1,6 @@
-# Advertiser Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#advertiser) for the new page.     
+
+##Deprecated instructions
 
 ## List Advertisers
 ***
