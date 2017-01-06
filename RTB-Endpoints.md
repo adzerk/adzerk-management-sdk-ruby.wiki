@@ -1,4 +1,6 @@
-# RTB Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#rtb-endpoints) for the new page.     
+
+##Deprecated instructions
 
 Adzerk can integrate with real-time bidding providers to serve ads programmatically. Your account must be RTB enabled to use these features. If you aren't sure, check with your account manager.
 
