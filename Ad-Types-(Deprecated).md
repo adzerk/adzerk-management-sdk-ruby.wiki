@@ -1,4 +1,8 @@
-    Id  Name                Width     Height  
+We have updated our documentation! Check [here](http://dev.adzerk.com/reference#ad-types) for the new page.     
+
+#Deprecated instructions
+
+Id  Name                Width     Height  
     0   Unknown             0         0  
     1   Button 1 and Text   120       90  
     2   Button 1            120       90  
