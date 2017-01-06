@@ -1,9 +1,10 @@
-# Creative Flight Map (Ads)
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#creative-flight-map) for the new page.     
+
+##Deprecated instructions
 
 Creative flight maps link creatives to a specific flight, which enables them to serve. Once these are linked, the mapped objects are called **ads**.
 
-
-## List Ads
+List Ads
 ***
 
 This lists all the ads for a given flight.
