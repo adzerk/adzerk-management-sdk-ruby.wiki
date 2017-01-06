@@ -1,9 +1,10 @@
-# Priority Endpoint
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#priority) for the new page.     
+
+##Deprecated instructions
 
 Priorities belong to a channel. They determine the order of flights the ad engine attempts to serve, as well as the ad selection mechanism for the flight.
 
-
-## List Priorities
+List Priorities
 ***
 
 **GET https://api.adzerk.net/v1/priority**
