@@ -2,7 +2,7 @@
 
 ##Deprecated instructions
 
-## List Advertisers
+List Advertisers
 ***
 
 **GET https://api.adzerk.net/v1/advertiser**
