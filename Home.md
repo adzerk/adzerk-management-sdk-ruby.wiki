@@ -1,13 +1,11 @@
-Welcome to the documentation for the Adzerk Management and Reporting APIs.
-
-Looking for the documentation for the Native Ads API? That's [hosted in our Knowledge Base](http://help.adzerk.com/hc/en-us/sections/200425759-Native-Ads-API).
+Hello! We have officially deprecated the documentation on this page and moved it to a cleaner UI [here](http://dev.adzerk.com). 
 
 - [[Getting started with the Adzerk API]]  
 - [[Changelog]]
 
 ## Campaign Management
 
-- [[Advertiser Endpoints]]  
+- [Advertiser Endpoints](http://dev.adzerk.com/reference#advertiser)  
 - [[Campaign Endpoints]]  
 - [[Flight Endpoints]]  
 - [[Flight Category Endpoints]]  
