@@ -1,6 +1,6 @@
-We have updated our documentation! Check [here](http://dev.adzerk.com/reference#ad-types) for the new page.     
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#ad-types) for the new page.     
 
-#Deprecated instructions
+##Deprecated instructions
 
 Id  Name                Width     Height  
     0   Unknown             0         0  
