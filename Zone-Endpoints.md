@@ -1,6 +1,8 @@
-# Zone Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#zone) for the new page.     
 
-## List Zones
+##Deprecated instructions
+
+List Zones
 ***
 
 **GET https://api.adzerk.net/v1/zone**
