@@ -1,6 +1,8 @@
-# Campaign Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#campaign) for the new page.     
 
-## List Campaigns
+##Deprecated instructions
+
+List Campaigns
 ***
 
 **GET https://api.adzerk.net/v1/campaign**
