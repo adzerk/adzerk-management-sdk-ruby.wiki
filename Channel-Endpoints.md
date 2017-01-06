@@ -1,6 +1,8 @@
-# Channel Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#channel) for the new page.     
 
-## List Channels
+##Deprecated instructions
+
+List Channels
 ***
 
 **GET https://api.adzerk.net/v1/channel**
