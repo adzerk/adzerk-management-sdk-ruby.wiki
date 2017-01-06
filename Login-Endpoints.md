@@ -1,8 +1,10 @@
-# Login Endpoints
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#log-in-endpoints) for the new page.     
+
+##Deprecated instructions
 
 Logins are users in an Adzerk account.
 
-## List logins
+List logins
 ***
 
 **GET https://api.adzerk.net/v1/login**
