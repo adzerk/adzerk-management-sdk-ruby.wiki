@@ -1,8 +1,6 @@
 We have updated our documentation portal! Click [here](http://dev.adzerk.com/reference#ad-type) for the new article.
 
-**Deprecated Instructions**
-
-# Ad Type Endpoints
+#Deprecated Instructions
 
 ## List Ad Types (Network)
 ***
