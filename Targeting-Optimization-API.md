@@ -1,4 +1,6 @@
-# Targeting Optimization API
+#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#targeting-optimization-api) for the new page.     
+
+##Deprecated instructions
 
 Targeting optimization is a method of adjusting how eligible an ad is to serve in order to meet a performance goal, similar to eCPM Optimization. Unlike eCPM Optimization, targeting optimization enables you to set the desired goal outcome. 
 
