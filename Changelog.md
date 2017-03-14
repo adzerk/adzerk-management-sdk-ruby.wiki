@@ -1,3 +1,11 @@
+### 3/14/2017 (v0.11)
+
+- Updated dependencies:
+  - `json ~> 2.0` (was `>= 1.7.7`)
+  - `rest-client` updated to `= 2.0.1` to (was `= 1.6.9`)
+
+- Fixed a warning about the Content-Type being overridden to `application/x-www-form-urlencoded` when creating a creative.
+
 ### 12/8/2016 (v0.9)
 
 Up until now, the `create_report` function was using a deprecated Adzerk API endpoint, /v1/report.
