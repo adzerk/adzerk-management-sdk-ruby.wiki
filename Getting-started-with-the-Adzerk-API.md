@@ -1,6 +1,6 @@
 Welcome to the Adzerk Management API! Before we get started, be aware of several other resources that can help you develop on the Adzerk platform in addition to the API documentation:
 
-- The [Adzerk Knowledge Base](http://help.adzerk.com) explains Adzerk features and best practices in depth, and it also contains the documentation for our other APIs, such as the [Native Ads API](http://help.adzerk.com/hc/en-us/sections/200425759-Native-Ads-API).
+- The [Adzerk Knowledge Base](http://dev.adzerk.com) explains Adzerk features and best practices in depth, and it also contains the documentation for our other APIs, such as the [Native Ads API](http://dev.adzerk.com/reference#native-ads-api-overview).
 - If you have questions about the API or would like to open issues, the fastest way to get in touch with our team is by writing Adzerk support at "support" AT "adzerk" dot "com". You are welcome to open pull requests as well.
 
 ## Generating an API Key
