@@ -1,7 +1,7 @@
 Hello! We have **officially deprecated the documentation on this page** and moved it to a cleaner UI [here](http://dev.adzerk.com). The links below now redirect to our new API documentation page.
 
 - [[Getting started with the Adzerk API]]  
-- [[Changelog]]
+- [Changelog](https://github.com/adzerk/adzerk-api/blob/master/CHANGELOG.md)
 
 ## Campaign Management
 
