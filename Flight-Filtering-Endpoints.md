@@ -52,7 +52,7 @@ GET https://api.adzerk.net/v1/fast/flight
 
 - `curl -N https://api.adzerk.net/v1/fast/flight -H X-Adzerk-ApiKey:<API-KEY>`
 
-- `curl -N "https://api.adzerk.net/v1/fast/flight&beforeStartDate=2014-01-01&noEndDate=true&isActive=false" -H X-Adzerk-ApiKey:<API-KEY>`
+- `curl -N "https://api.adzerk.net/v1/fast/flight?beforeStartDate=2014-01-01&noEndDate=true&isActive=false" -H X-Adzerk-ApiKey:<API-KEY>`
 
 ### Example Responses
 
