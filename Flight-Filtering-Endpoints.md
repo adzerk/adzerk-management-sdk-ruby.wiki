@@ -1,6 +1,6 @@
-#We have updated our documentation! Check [here](http://dev.adzerk.com/reference#flight-category) for the new page.     
+# We have updated our documentation! Check [here](http://dev.adzerk.com/reference#flight-category) for the new page.     
 
-##Deprecated instructions
+## Deprecated instructions
 
 Get flights in an account 
 
