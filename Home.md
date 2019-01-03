@@ -1,1 +1,3 @@
-Hello! We have **officially deprecated the documentation on this page** and moved it to a cleaner UI [here](https://dev.adzerk.com).
+Hello! We have officially deprecated this page.
+
+**[Check out our new API Docshere](https://dev.adzerk.com/reference/native-ads-api)**.
